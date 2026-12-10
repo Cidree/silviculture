@@ -19,7 +19,7 @@ clean_num <- function(x) {
 sdimax_models <- raw_data %>%
   transmute(
     article_id   = "rodriguez-prado-2020",
-    title        = "Potential climatic inﬂuence on maximum stand carrying capacity for 15 Mediterranean coniferous and broadleaf species",
+    title        = "Potential climatic influence on maximum stand carrying capacity for 15 Mediterranean coniferous and broadleaf species",
     doi_url      = "https://doi.org/10.1016/j.foreco.2019.117824",
     country      = "Spain",
     species      = as.character(Species),

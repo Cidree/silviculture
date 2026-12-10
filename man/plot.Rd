@@ -2,12 +2,12 @@
 % Please edit documentation in R/sample-size.R
 \name{plot}
 \alias{plot}
-\alias{plot,silviculture::SampleSize-method}
+\alias{plot,silviculture::SimpleSampleSize-method}
 \title{Plot an object}
 \usage{
 plot(x, ..., min_error = 0.01, max_error = 0.5)
 
-## S7 method for class <silviculture::SampleSize>
+## S7 method for class <silviculture::SimpleSampleSize>
 plot(x, ..., min_error = 0.01, max_error = 0.5)
 }
 \arguments{

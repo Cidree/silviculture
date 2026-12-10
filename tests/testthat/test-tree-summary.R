@@ -53,8 +53,19 @@ test_that("silv_tree_summary handles volume predictions", {
     predict_volume = TRUE
   )
 
+  expected_vol <- silv_predict_snfi_volume(
+    province = df$province,
+    species  = df$species,
+    dbh      = df$diameter,
+    h        = df$height,
+    quiet    = TRUE
+  )
+
   expect_true(is.data.frame(res))
   expect_true(all(c("vcc", "vsc", "iavc") %in% names(res)))
+  expect_equal(res$vcc, expected_vol$vcc)
+  expect_equal(res$vsc, expected_vol$vsc)
+  expect_equal(res$iavc, expected_vol$iavc)
 })
 
 test_that("silv_tree_summary errors work properly", {

@@ -9,7 +9,7 @@ silv_summary_mortality(
   plot_id,
   dead,
   expan = NULL,
-  g = NULL,
+  g_ha = NULL,
   diameter = NULL,
   volume = NULL,
   volume_units = "dm3",
@@ -26,9 +26,9 @@ silv_summary_mortality(
 
 \item{expan}{Unquoted column name with the expansion factor (trees/ha). If \code{NULL}, it is assumed each row represents 1 tree/ha.}
 
-\item{g}{Unquoted column name with the basal area per tree (m²/ha). If \code{NULL}, \code{diameter} must be provided.}
+\item{g_ha}{Unquoted column name with the expanded tree basal area per hectare (m^2/ha). If \code{NULL}, \code{diameter} must be provided.}
 
-\item{diameter}{Unquoted column name with the diameter (cm). Used to calculate basal area if \code{g} is \code{NULL}.}
+\item{diameter}{Unquoted column name with the diameter (cm). Used to calculate basal area if \code{g_ha} is \code{NULL}.}
 
 \item{volume}{Unquoted column name with individual tree volume, optional.}
 

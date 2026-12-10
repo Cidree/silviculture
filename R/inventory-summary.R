@@ -6,7 +6,7 @@ Inventory <- S7::new_class(
   properties = list(
     dclass_metrics = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
     group_metrics = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
-    groups        = S7::new_property(S7::class_character, default = quote(data.frame()))
+    groups        = S7::new_property(S7::class_character, default = quote(character()))
   ),
 
   validator = function(self) {
@@ -231,7 +231,7 @@ silv_summary <- function(
   Inventory(
     dclass_metrics = dclass_group_metrics,
     group_metrics  = groups_metrics,
-    groups         = .groups
+    groups         = groups_vec
   )
 }
 
@@ -245,8 +245,8 @@ silv_summary <- function(
 #' @param plot_id Unquoted column name with the plot identifier
 #' @param species Unquoted column name with the species identifier
 #' @param expan Unquoted column name with the expansion factor (trees/ha). If `NULL`, it is assumed each row represents 1 tree/ha.
-#' @param g Unquoted column name with the basal area per tree (m²/ha). If `NULL`, `diameter` must be provided.
-#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g` is `NULL`.
+#' @param g_ha Unquoted column name with the expanded tree basal area per hectare (m^2/ha). If `NULL`, `diameter` must be provided.
+#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g_ha` is `NULL`.
 #' @param volume Unquoted column name with individual tree volume, optional.
 #' @param volume_units Character. Units of the individual tree volume (`"dm3"` or `"m3"`). Default is `"dm3"`.
 #' @param biomass Unquoted column name with individual tree biomass (kg), optional.
@@ -266,7 +266,7 @@ silv_summary_species <- function(
     plot_id,
     species,
     expan        = NULL,
-    g            = NULL,
+    g_ha         = NULL,
     diameter     = NULL,
     volume       = NULL,
     volume_units = "dm3",
@@ -280,7 +280,7 @@ silv_summary_species <- function(
   plot_id_sym  <- rlang::enquo(plot_id)
   species_sym  <- rlang::enquo(species)
   expan_sym    <- rlang::enquo(expan)
-  g_sym        <- rlang::enquo(g)
+  g_ha_sym     <- rlang::enquo(g_ha)
   diameter_sym <- rlang::enquo(diameter)
   volume_sym   <- rlang::enquo(volume)
   biomass_sym  <- rlang::enquo(biomass)
@@ -296,13 +296,13 @@ silv_summary_species <- function(
     data <- dplyr::mutate(data, .expan = !!expan_sym)
   }
   
-  if (rlang::quo_is_null(g_sym)) {
+  if (rlang::quo_is_null(g_ha_sym)) {
     if (rlang::quo_is_null(diameter_sym)) {
-      cli::cli_abort("Either {.arg g} or {.arg diameter} must be provided.")
+      cli::cli_abort("Either {.arg g_ha} or {.arg diameter} must be provided.")
     }
     data <- dplyr::mutate(data, .g = silv_stand_basal_area(diameter = !!diameter_sym, ntrees = .expan))
   } else {
-    data <- dplyr::mutate(data, .g = !!g_sym)
+    data <- dplyr::mutate(data, .g = !!g_ha_sym)
   }
 
   if (has_vol) {
@@ -370,8 +370,8 @@ silv_summary_species <- function(
 #' @param plot_id Unquoted column name with the plot identifier
 #' @param dead Unquoted column name indicating if the tree is dead (e.g., TRUE/FALSE or 1/0)
 #' @param expan Unquoted column name with the expansion factor (trees/ha). If `NULL`, it is assumed each row represents 1 tree/ha.
-#' @param g Unquoted column name with the basal area per tree (m²/ha). If `NULL`, `diameter` must be provided.
-#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g` is `NULL`.
+#' @param g_ha Unquoted column name with the expanded tree basal area per hectare (m^2/ha). If `NULL`, `diameter` must be provided.
+#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g_ha` is `NULL`.
 #' @param volume Unquoted column name with individual tree volume, optional.
 #' @param volume_units Character. Units of the individual tree volume (`"dm3"` or `"m3"`). Default is `"dm3"`.
 #' @param biomass Unquoted column name with individual tree biomass (kg), optional.
@@ -391,7 +391,7 @@ silv_summary_mortality <- function(
     plot_id,
     dead,
     expan        = NULL,
-    g            = NULL,
+    g_ha         = NULL,
     diameter     = NULL,
     volume       = NULL,
     volume_units = "dm3",
@@ -404,7 +404,7 @@ silv_summary_mortality <- function(
   plot_id_sym  <- rlang::enquo(plot_id)
   dead_sym     <- rlang::enquo(dead)
   expan_sym    <- rlang::enquo(expan)
-  g_sym        <- rlang::enquo(g)
+  g_ha_sym     <- rlang::enquo(g_ha)
   diameter_sym <- rlang::enquo(diameter)
   volume_sym   <- rlang::enquo(volume)
   biomass_sym  <- rlang::enquo(biomass)
@@ -420,13 +420,13 @@ silv_summary_mortality <- function(
     data <- dplyr::mutate(data, .expan = !!expan_sym)
   }
   
-  if (rlang::quo_is_null(g_sym)) {
+  if (rlang::quo_is_null(g_ha_sym)) {
     if (rlang::quo_is_null(diameter_sym)) {
-      cli::cli_abort("Either {.arg g} or {.arg diameter} must be provided.")
+      cli::cli_abort("Either {.arg g_ha} or {.arg diameter} must be provided.")
     }
     data <- dplyr::mutate(data, .g = silv_stand_basal_area(diameter = !!diameter_sym, ntrees = .expan))
   } else {
-    data <- dplyr::mutate(data, .g = !!g_sym)
+    data <- dplyr::mutate(data, .g = !!g_ha_sym)
   }
 
   if (has_vol) {

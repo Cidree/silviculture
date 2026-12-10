@@ -19,6 +19,15 @@ test_that("silv_summary calculates a full inventory summary without errors", {
   
   expected_cols <- c("plot_id", "species", "ntrees_ha", "h0", "g_ha", "dg", "spacing", "h_lorey", "slenderness")
   expect_true(all(expected_cols %in% names(gm)))
+
+  res_ungrouped <- silv_summary(
+    data = df,
+    diameter = diameter,
+    height = height,
+    plot_size = 10
+  )
+  expect_true(inherits(res_ungrouped, "S7_object"))
+  expect_equal(S7::prop(res_ungrouped, "groups"), character())
 })
 
 test_that("silv_summary_species calculates top species correctly", {
@@ -115,6 +124,13 @@ test_that("silv_summary_species and silv_summary_mortality support volume, bioma
     diameter = diameter, volume = vol, biomass = w, carbon = c
   )
   expect_true(all(c("V_alive", "V_dead", "W_alive", "W_dead", "C_alive", "C_dead") %in% names(res_mort)))
+
+  # g_ha argument works directly with silv_tree_summary()$g_ha
+  df_ts <- silv_tree_summary(df, diameter = diameter, height = height, plot_id = plot_id, plot_size = 10)
+  res_sp_gha <- silv_summary_species(df_ts, plot_id, species, expan, g_ha = g_ha, top_n = 3)
+  expect_equal(res_sp_gha$G_sp1, res_sp$G_sp1)
+  res_mort_gha <- silv_summary_mortality(df_ts, plot_id, is_dead, expan, g_ha = g_ha)
+  expect_equal(res_mort_gha$G_alive, res_mort$G_alive)
 })
 
 test_that("silv_treatment_thinning simulates thinning correctly", {

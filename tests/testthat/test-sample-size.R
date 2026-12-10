@@ -43,4 +43,20 @@ test_that("silv_sample_size_stratified works and returns correct object", {
     quiet = TRUE
   )
   expect_true(is.data.frame(res_prop))
+
+  # test non-"area" total_area column name (regression guard)
+  df_custom <- data.frame(
+    strata_id = rep(c("A", "B"), each = 4),
+    vol = c(10, 12, 15, 11, 20, 22, 25, 23),
+    stand_area = rep(c(50000, 100000), each = 4)
+  )
+  res_custom <- silv_sample_size_stratified(
+    data = df_custom,
+    x = vol,
+    strata = strata_id,
+    total_area = stand_area,
+    plot_size = 500,
+    quiet = TRUE
+  )
+  expect_true(inherits(res_custom, "S7_object") || is.data.frame(res_custom))
 })

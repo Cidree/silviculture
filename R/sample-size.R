@@ -2,7 +2,7 @@
 
 
 StratifiedSampleSize <- S7::new_class(
-  name    = "SampleSize",
+  name    = "StratifiedSampleSize",
   package = "silviculture",
   properties = list(
     results        = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
@@ -14,7 +14,7 @@ StratifiedSampleSize <- S7::new_class(
 
 
 SimpleSampleSize <- S7::new_class(
-  name    = "SampleSize",
+  name    = "SimpleSampleSize",
   package = "silviculture",
   properties = list(
     sampling_res  = S7::new_property(S7::class_list, default = quote(list())),
@@ -185,7 +185,8 @@ silv_sample_size_stratified <- function(
   ## store cost as a new variable (needed for message)
   cost <- data_summ$cost
   ## population size
-  max_n <- sum(data_summ$area) / plot_size  
+  area_vals <- dplyr::pull(data_summ, {{ total_area }})
+  max_n <- sum(area_vals) / plot_size  
   ## add population size to each stratum
   data_summ <- cbind(data_summ, max_n = max_n * data_summ$prop)
   ## calculate Student's t for selected CI
@@ -250,7 +251,7 @@ silv_sample_size_stratified <- function(
   ) |> ceiling()
   data_summ <- cbind(data_summ, n = final_n)
   ## 2.5. Calculate effort (n_parc per hectare)
-  sampling_effort <- (final_n / data_summ$area * 10000) |> round(1)
+  sampling_effort <- (final_n / dplyr::pull(data_summ, {{ total_area }}) * 10000) |> round(1)
   data_summ <- cbind(data_summ, sampling_effort = sampling_effort)
   # 3. Calculate errors 
   ## 3.1. Typical error - estimation of SD of the estimation error (by stratum)
@@ -557,6 +558,8 @@ plot <- S7::new_generic("plot", "x", function(x, ..., min_error = .01, max_error
 #'
 #' @export
 S7::method(plot, SimpleSampleSize) <- function(x, ..., min_error = .01, max_error = .5) {
+
+  rlang::check_installed("ggplot2", reason = "to plot SimpleSampleSize objects")
 
   ## create intervals
   intervals_vec <- seq(min_error, max_error, by = 0.01)

@@ -588,8 +588,8 @@ silv_tree_coordinates <- function(
     cli::cli_abort("Invalid {.arg bearing_units}. Use one of {.val {c('degree', 'grad', 'radian')}}")
   )
   
-  x_rel <- d_m * cos(b_rad)
-  y_rel <- d_m * sin(b_rad)
+  x_rel <- d_m * sin(b_rad)
+  y_rel <- d_m * cos(b_rad)
   
   res <- tibble::tibble(x_rel = x_rel, y_rel = y_rel)
   

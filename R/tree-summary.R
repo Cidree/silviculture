@@ -169,7 +169,7 @@ silv_tree_summary <- function(
     vol_res <- silv_predict_snfi_volume(
       province = prov_vals,
       species  = sp_vals,
-      dbh      = d_vals * 10, # mm
+      dbh      = d_vals,
       h        = h_vals,
       quiet    = TRUE
     )

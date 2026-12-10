@@ -158,13 +158,17 @@ test_that("silv_tree_expansion_factor works", {
 
 # 10. silv_tree_coordinates ----------------------------------------------------
 test_that("silv_tree_coordinates works", {
-  coords <- silv_tree_coordinates(10, 0, bearing_units = "radian")
-  expect_equal(coords$x_rel, 10)
-  expect_equal(coords$y_rel, 0)
-  
+  coords_n <- silv_tree_coordinates(10, 0, bearing_units = "radian")
+  expect_equal(coords_n$x_rel, 0)
+  expect_equal(coords_n$y_rel, 10)
+
+  coords_e <- silv_tree_coordinates(10, 100, bearing_units = "grad")
+  expect_equal(coords_e$x_rel, 10)
+  expect_equal(coords_e$y_rel, 0, tolerance = 1e-12)
+
   coords_abs <- silv_tree_coordinates(10, 0, x_center = 100, y_center = 200, bearing_units = "radian")
-  expect_equal(coords_abs$x_abs, 110)
-  expect_equal(coords_abs$y_abs, 200)
+  expect_equal(coords_abs$x_abs, 100)
+  expect_equal(coords_abs$y_abs, 210)
 })
 
 # 11. silv_tree_crown_ratio ----------------------------------------------------
