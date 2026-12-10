@@ -20,43 +20,43 @@ silv_sample_size_stratified(
 )
 }
 \arguments{
-\item{data}{a \code{data.frame} of pilot inventory data}
+\item{data}{A \code{data.frame} of pilot inventory data.}
 
-\item{x}{name of the variable in \code{data} that was measured (e.g. basal area, volume)}
+\item{x}{Unquoted column name of the measured variable in \code{data} (e.g., basal area in \code{m^2/ha}, volume in \code{m^3/ha}).}
 
-\item{strata}{name of the variable in \code{data} with the name of the stratum}
+\item{strata}{Unquoted column name of the stratum identifier.}
 
-\item{total_area}{name of the variable in \code{data} with the area of the stratum}
+\item{total_area}{Unquoted column name of the stratum surface area in \code{m^2}.}
 
-\item{plot_size}{a numeric vector of length one with plot size in squared meters}
+\item{plot_size}{Numeric scalar with sampling plot area in \code{m^2}.}
 
-\item{method}{a charater vector of length one with the id of the method. Available
-options are \code{optimal}, \code{cost}, and \code{prop}. See details}
+\item{method}{Character scalar specifying the allocation method: \code{"optimal"}
+(default), \code{"cost"}, or \code{"prop"}. See Details.}
 
-\item{cost}{name of the variable in \code{data} with the average cost of measuring one plot
-of the stratum. Used with \code{method = 'cost'} for sample size, and for message output in
-other methods}
+\item{cost}{Unquoted column name with the average cost of measuring one plot
+in each stratum. Used when \code{method = "cost"} and for cost summaries in other methods.}
 
-\item{max_error}{maximum allowed relative error}
+\item{max_error}{Numeric scalar. Maximum allowed relative error as a proportion
+in \verb{(0, 1)} (default: \code{0.05}).}
 
-\item{conf_level}{confidence level}
+\item{conf_level}{Numeric scalar. Confidence level in \verb{(0, 1)} (default: \code{0.95}).}
 
-\item{max_iter}{maximum number of iteration to find the plot size}
+\item{max_iter}{Integer scalar. Maximum number of convergence iterations (default: \code{1000}).}
 
-\item{currency}{currency to be shown in console output when using \code{method = 'cost'}}
+\item{currency}{Character scalar. Currency label printed in console output when \code{cost} is supplied (default: \code{"EUR"}).}
 
-\item{quiet}{if \code{TRUE}, messages will be supressed}
+\item{quiet}{Logical. If \code{TRUE}, console messages are suppressed.}
 }
 \value{
 S7 \code{StratifiedSampleSize} object with:
 \itemize{
 \item \strong{results}: \code{data.frame} with the main results by stratum
-\item \strong{strata_error}: \code{data.frame} with maximum absolute error \eqn{\mp} C.I (max_abs_error,
-x_min, x_max), and the esimator of the typical error \eqn{\mp} C.I (sampling error, x_ci_lo,
-x_ci_hi)
-\item \strong{sampling_error}: \code{data.frame} with the maximum absolute error \eqn{\mp} C.I (max_abs_error,
-x_min, x_max), and the typical sampling error of the weighted mean \eqn{\mp} C.I (sampling error,
-x_ci_lo, x_ci_hi)
+\item \strong{strata_error}: \code{data.frame} with maximum absolute error \eqn{\mp} C.I (\code{max_abs_error},
+\code{x_min}, \code{x_max}), and the estimator of the sampling error \eqn{\mp} C.I (\code{sampling_error}, \code{x_ci_lo},
+\code{x_ci_hi})
+\item \strong{sampling_error}: \code{data.frame} with the maximum absolute error \eqn{\mp} C.I (\code{max_abs_error},
+\code{x_min}, \code{x_max}), and the sampling error of the weighted mean \eqn{\mp} C.I (\code{sampling_error},
+\code{x_ci_lo}, \code{x_ci_hi})
 \item \strong{sampling_opts}: \code{list} with function options
 }
 }
@@ -77,15 +77,15 @@ a variable such as basal area maybe in 5 pilot plots of \emph{P. sylvestris} and
 \itemize{
 \item \strong{Optimal Allocation with Constant Cost}: using \code{method = 'optimal'}. The sampling units
 are distributed within the different strata taking into account the size (e.g. 100 ha vs 200
-ha) and the heterogeinity (e.g. differences in basal area). It minimizes the number of
+ha) and the heterogeneity (e.g. differences in basal area). It minimizes the number of
 sampling units.
 }
 
 \eqn{n = \frac{t^2_{n - m} \cdot (\sum^{j = m}_{j = 1} P_j \cdot s_j)^2 }{\epsilon^2 + \frac{t^2_{n - m} \cdot \sum^{j = m}_{j = 1} P_j \cdot s_j^2}{N}}}
 \itemize{
 \item \strong{Optimal Allocation with Variable Cost}: using \code{method = 'cost'}. This method needs to know
-the cost of a sampling unit in each strata. It will minimize the cost of the inventory,
-taking into account the size, the heterogeinity, and the cost of the sampling unit of the strata.
+the cost of a sampling unit in each stratum. It will minimize the cost of the inventory,
+taking into account the size, the heterogeneity, and the cost of the sampling unit of the strata.
 }
 
 \eqn{n = \frac{t^2_{n-m} \cdot (\sum^{j = m}_{j = 1} \cdot P_j \cdot s_j \cdot \sqrt{c_j}) \cdot (\sum^{j = m}_{j = 1} \cdot \frac{P_j \cdot s_j}{\sqrt{c_j}})}{\epsilon^2 + \frac{t^2_{n - m} \cdot \sum^{j = m}_{j = 1} P_j \cdot s_j^2}{N}}}
@@ -106,7 +106,7 @@ Where:
 \item \strong{\eqn{s_j^2}}: variance of \code{x}
 \item \strong{N}: population size (number of plots of \code{plot_size} that fit in \code{total_area})
 \item \strong{\eqn{\epsilon}}: maximum allowed absolute error. Calculated from \code{x} and \code{max_error}
-\item \strong{N}: the size of the pilot inventory
+\item \strong{m}: number of strata (\code{nrow(data_summ)})
 }
 }
 \examples{

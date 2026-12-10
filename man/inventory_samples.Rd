@@ -5,12 +5,18 @@
 \alias{inventory_samples}
 \title{Forest inventory samples}
 \format{
-A \code{tibble}
+A \code{tibble} with 162 rows and 4 variables:
+\describe{
+\item{plot_id}{Integer. Unique plot identifier.}
+\item{species}{Integer. Spanish National Forest Inventory (SNFI) numeric species code.}
+\item{diameter}{Numeric. Tree diameter at breast height (DBH, \code{d}) in \code{cm}.}
+\item{height}{Numeric. Total tree height (\code{h}) in \code{m}.}
+}
 }
 \usage{
 inventory_samples
 }
 \description{
-Inventory data from Spanish National Forest Inventory
+Sample tree-level forest inventory data from the Spanish National Forest Inventory.
 }
 \keyword{datasets}

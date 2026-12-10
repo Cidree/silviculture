@@ -26,44 +26,54 @@ silv_tree_summary(
 )
 }
 \arguments{
-\item{data}{A data frame or tibble with tree-level records.}
+\item{data}{A \code{data.frame} or \code{tibble} with tree-level records.}
 
-\item{diameter}{Unquoted column name with the tree diameter (in cm).}
+\item{diameter}{Unquoted column name with tree DBH (\code{d}) in \code{cm}.}
 
-\item{height}{Unquoted column name with the tree height (in m), optional.}
+\item{height}{Unquoted column name with total tree height (\code{h}) in \code{m}, optional.}
 
 \item{plot_id}{Unquoted column name with the plot identifier, optional.}
 
-\item{species}{Unquoted column name with the tree species identifier/name, optional.}
+\item{species}{Unquoted column name with tree species identifier (scientific name or SNFI code), optional.}
 
-\item{expan}{Unquoted column name with the expansion factor (trees/ha), optional.}
+\item{expan}{Unquoted column name with the tree expansion factor (\code{trees/ha}), optional.}
 
-\item{plot_size}{Numeric. Size of the sampling plot (radius in meters if circular, area in m² if rectangular).}
+\item{plot_size}{Numeric scalar or length-2 vector in \code{m} (radius if \code{"circular"},
+side lengths if \code{"rectangular"}). Ignored when \code{plot_shape = "snfi"} or \code{expan} is supplied.}
 
-\item{plot_shape}{Character. Shape of the sampling plot (\code{"circular"} or \code{"rectangular"}). Default is \code{"circular"}.}
+\item{plot_shape}{Character. Sampling plot geometry: \code{"circular"} (default),
+\code{"rectangular"}, or \code{"snfi"} (concentric SNFI plots).}
 
-\item{dmin}{Numeric. Minimum diameter for diametric classes (default: 7.5).}
+\item{dmin}{Numeric scalar. Minimum DBH threshold in \code{cm} for diameter classes (default: \code{7.5}).}
 
-\item{dmax}{Numeric. Maximum diameter for diametric classes (default: NULL).}
+\item{dmax}{Numeric scalar. Maximum DBH threshold in \code{cm} for diameter classes (default: \code{NULL}).}
 
-\item{class_length}{Numeric. Width of diametric classes (default: 5).}
+\item{class_length}{Numeric scalar. Width of diameter classes in \code{cm} (default: \code{5}).}
 
-\item{include_lowest}{Logical. Whether to include lowest bound in classes (default: TRUE).}
+\item{include_lowest}{Logical. Whether to use left-closed intervals \verb{[d1, d2)} (default: \code{TRUE}).}
 
-\item{compute_bal}{Logical. If TRUE and \code{plot_id} is supplied, computes BAL and BAS (default: FALSE).}
+\item{compute_bal}{Logical. If \code{TRUE} and \code{plot_id} is supplied, computes \code{bal} and \code{bas} in \code{m^2/ha} (default: \code{FALSE}).}
 
-\item{predict_volume}{Logical. If TRUE, predicts SNFI volume (vcc, vsc, iavc) using \code{\link[=silv_predict_snfi_volume]{silv_predict_snfi_volume()}} (default: FALSE).}
+\item{predict_volume}{Logical. If \code{TRUE}, predicts SNFI tree volume (\code{vcc}, \code{vsc}, \code{vle} in \code{dm^3};
+\code{iavc} in \code{dm^3/year}) using \code{\link[=silv_predict_snfi_volume]{silv_predict_snfi_volume()}} (default: \code{FALSE}).}
 
-\item{province}{Unquoted column name or scalar string/integer with the province code/name for volume prediction.}
+\item{province}{Unquoted column name or scalar string/integer with the SNFI province code/name.}
 
-\item{predict_biomass}{Logical. If TRUE, predicts tree biomass using \code{\link[=silv_predict_biomass_auto]{silv_predict_biomass_auto()}} (default: FALSE).}
+\item{predict_biomass}{Logical. If \code{TRUE}, predicts tree biomass (\code{biomass}, in \code{kg})
+using \code{\link[=silv_predict_biomass_auto]{silv_predict_biomass_auto()}} (default: \code{FALSE}).}
 
 \item{biomass_component}{Character. Tree component to predict for biomass (default: \code{"tree"}).}
 
-\item{predict_carbon}{Logical. If TRUE, predicts tree carbon content using \code{\link[=silv_predict_carbon_auto]{silv_predict_carbon_auto()}} (default: FALSE).}
+\item{predict_carbon}{Logical. If \code{TRUE}, predicts tree carbon stock (\code{carbon}, in \code{kg})
+using \code{\link[=silv_predict_carbon_auto]{silv_predict_carbon_auto()}} (default: \code{FALSE}).}
 }
 \value{
-The original data frame enriched with computed tree-level metrics.
+The input \code{data.frame} enriched with computed tree-level columns:
+\code{dclass} (\code{cm}), \code{g} (individual tree basal area in \code{m^2}), and (when
+applicable) \code{expan} (\code{trees/ha}), \code{g_ha} (\code{m^2/ha}), \code{slenderness}
+(\code{100 * height [m] / diameter [cm]}), \code{bal} and \code{bas} (\code{m^2/ha}), SNFI volume
+columns (\code{vcc}, \code{vsc}, \code{vle} in \code{dm^3}; \code{iavc} in \code{dm^3/year}; \code{snfi_version}),
+\code{biomass} (\code{kg}) and \code{biomass_model}, and \code{carbon} (\code{kg}) and \code{carbon_model}.
 }
 \description{
 Computes individual tree-level dendrometric metrics, diametric classes,

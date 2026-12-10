@@ -15,25 +15,26 @@ silv_treatment_thinning(
 )
 }
 \arguments{
-\item{data}{A data frame, or silviculture::Inventory object. See details.}
+\item{data}{A \code{data.frame} or \code{silviculture::Inventory} object. See Details.}
 
-\item{var}{A variable used for calculating the thinning. Typically used variables
-basal area, number of trees, or volume}
+\item{var}{Unquoted column name of the variable used to determine the thinning target
+(e.g., basal area \code{g_ha} in \code{m^2/ha}, density \code{ntrees_ha} in \code{trees/ha}, or volume \code{v_ha} in \code{m^3/ha}).}
 
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{thinning}{Charater string specifying the thinning type. Available options
-are \code{below} and \code{above}}
+\item{thinning}{Character string specifying the thinning type: \code{"below"} (default)
+or \code{"above"}.}
 
-\item{perc}{Numeric value between 0 and 1 specifying the percentage of \code{var}
-to extract}
+\item{perc}{Numeric scalar in \verb{[0, 1]} specifying the proportion of \code{var} to extract
+(default: \code{0.3}).}
 
-\item{.groups}{A character vector with variables to group by (e.g. plot id, tree
-species, etc). Ignored when using a \code{silviculture::Inventory} object}
+\item{.groups}{Character vector of grouping variables (e.g., \code{c("plot_id", "species")}).
+Ignored when \code{data} is a \code{silviculture::Inventory} object.}
 }
 \value{
 A \code{silviculture::Thinning} object with three items:

@@ -2,33 +2,38 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_basal_area}
 \alias{silv_stand_basal_area}
-\title{Calculates Basal Area}
+\title{Calculate stand basal area (\code{G})}
 \usage{
 silv_stand_basal_area(diameter, ntrees = NULL, units = "cm")
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{units}{The units of the diameter (one of \code{mm}, \code{cm}, \code{dm}, or \code{m})}
+\item{units}{Character. Measurement units of \code{diameter} (\code{"mm"}, \code{"cm"},
+\code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 }
 \value{
-A numeric vector
+A numeric vector of basal area in \code{m^2} (or \code{m^2/ha} when \code{ntrees}
+represents trees per hectare).
 }
 \description{
-Calculates Basal Area in square meters.
+Calculates basal area in square meters (\code{m^2}) or square meters per hectare
+(\code{m^2/ha}, \code{G}) when \code{ntrees} gives trees per hectare.
 }
 \details{
-The function uses the next formula:
+The function uses the formula:
 
 \eqn{G = \frac{\pi}{40000} \cdot D^2 \cdot \text{ntrees}}
 
-where G is the basal area in \eqn{m^2}, and D is the diameter in \code{cm}. If ntrees
-in the number of trees per hectare, then the result will be \eqn{m^2/ha}. It is
-recommended to use the squared mean diameter calculated with \code{\link[=silv_stand_qmean_diameter]{silv_stand_qmean_diameter()}}.
+where \code{G} is the basal area in \eqn{m^2}, and \code{D} is the diameter in \code{cm}. If
+\code{ntrees} is the number of trees per hectare (\code{N}, trees/ha), then the result is
+in \eqn{m^2/ha}. For grouped diameter classes, it is recommended to use the
+quadratic mean diameter (\code{dg}) calculated with \code{\link[=silv_stand_qmean_diameter]{silv_stand_qmean_diameter()}}.
 
 Note that if \code{ntrees = NULL}, the output of the function will be exactly
 the same as in \code{\link[=silv_tree_basal_area]{silv_tree_basal_area()}}.

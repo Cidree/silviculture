@@ -22,22 +22,21 @@ ModelBiomass <- S7::new_class(
 #' Computes the biomass of a tree species using species-specific allometric
 #' equations (in kg). Currently, only equations for Spain are available.
 #'
-#' @param diameter A numeric vector of tree diameters at breast height (in cm).
-#' @param height A numeric vector of tree heights (in m).
-#' @param model A function. A function with the structure \code{eq_biomass_*()} with
-#' additional arguments depending on the model used.
-#' @param ntrees An optional numeric value indicating the number of trees in
-#' this diameter-height class. Defaults to 1 if \code{NULL}.
-#' @param rcd An optional numeric vector of root collar diameters (in cm). Required
+#' @param diameter A numeric vector of tree diameters at breast height (DBH, `d`, in `cm`).
+#' @param height A numeric vector of total tree heights (`h`, in `m`).
+#' @param model A `ModelBiomass` object created by one of the `eq_biomass_*()` functions.
+#' @param ntrees An optional numeric vector indicating the number of trees (`N`) in
+#' this diameter-height class. Defaults to `1` if `NULL`.
+#' @param rcd An optional numeric vector of root collar diameters (`rcd` / `d0`, in `cm`). Required
 #' for \code{\link{eq_biomass_menendez_2022}}, which uses root collar diameter
-#' instead of diameter at breast height. Defaults to \code{diameter} if \code{NULL}.
+#' instead of diameter at breast height. Defaults to `diameter` if `NULL`.
 #' @param bp An optional numeric vector of biomass packing values (in m\ifelse{html}{\out{<sup>3</sup>}}{$^3$}). Required
 #' for a subset of species in \code{\link{eq_biomass_menendez_2022}} (e.g.
 #' \emph{Pinus halepensis}, \emph{Pinus nigra}, \emph{Quercus suber},
 #' \emph{Evergreen broadleaves}).
 #' @param quiet A logical value. If \code{TRUE}, suppresses any informational messages.
 #'
-#' @return A numeric vector with predicted tree biomass (kg).
+#' @return A numeric vector with predicted tree dry biomass (`w`, in `kg`).
 #'
 #' @export
 #'
@@ -454,10 +453,10 @@ eq_biomass_ruiz_peinado_2012 <- function(species, component = "stem", return_rms
 #' See Details for available species.
 #' @param component A character string specifying the tree component for biomass
 #' calculation (e.g., "tree", "stem", "branches"). See Details.
-#' @param return_r2 A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' @param return_r2 A logical value. If TRUE, the function returns the coefficient
+#' of determination (\eqn{R^2}) of the selected model instead of the biomass value.
 #' @param return_rmse A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' mean squared error (RMSE, in `kg`) of the selected model instead of the biomass value.
 #'
 #' @return A ModelBiomass object containing the configured model parameters and expressions.
 #'
@@ -579,8 +578,8 @@ eq_biomass_dieguez_aranda_2009 <- function(species, component = "stem", return_r
 #' See Details for available species.
 #' @param component A character string specifying the tree component for biomass
 #' calculation (e.g., "tree", "stem", "branches"). See Details.
-#' @param return_r2 A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' @param return_r2 A logical value. If TRUE, the function returns the coefficient
+#' of determination (\eqn{R^2}) of the selected model instead of the biomass value.
 #'
 #' @return A ModelBiomass object containing the configured model parameters and expressions.
 #'
@@ -710,10 +709,10 @@ eq_biomass_montero_2005 <- function(species, component = "stem", return_r2 = FAL
 #' See Details for available species.
 #' @param component A character string specifying the tree component for biomass
 #' calculation (e.g., "stem", "branches"). See Details.
-#' @param return_r2 A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' @param return_r2 A logical value. If TRUE, the function returns the coefficient
+#' of determination (\eqn{R^2}) of the selected model instead of the biomass value.
 #' @param return_rmse A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' mean squared error (RMSE, in `kg`) of the selected model instead of the biomass value.
 #'
 #' @return A ModelBiomass object containing the configured model parameters and expressions.
 #'
@@ -818,10 +817,10 @@ eq_biomass_manrique_2017 <- function(species, component = "AGB", return_r2 = FAL
 #' @param species A character string specifying the scientific name of the tree
 #' species. It can be a column name if all the species are included in this model.
 #' See Details for available species.
-#' @param return_r2 A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' @param return_r2 A logical value. If TRUE, the function returns the coefficient
+#' of determination (\eqn{R^2}) of the selected model instead of the biomass value.
 #' @param return_rmse A logical value. If TRUE, the function returns the root
-#' mean squared error (RMSE) of the selected model instead of the biomass value.
+#' mean squared error (RMSE, in `kg`) of the selected model instead of the biomass value.
 #'
 #' @return A ModelBiomass object containing the configured model parameters and expressions.
 #'
@@ -1023,13 +1022,13 @@ eq_biomass_cudjoe_2024 <- function(species, component = "AGB", return_rmse = FAL
 #' falls back to the \code{\link{eq_biomass_montero_2005}} model.
 #'
 #' @param species A character vector specifying the scientific names of the tree species.
-#' @param diameter A numeric vector of tree diameters at breast height (in cm).
-#' @param height An optional numeric vector of tree heights (in m). Defaults to \code{NULL}.
+#' @param diameter A numeric vector of tree diameters at breast height (DBH, `d`, in `cm`).
+#' @param height An optional numeric vector of total tree heights (`h`, in `m`). Defaults to \code{NULL}.
 #' @param component A character string specifying the tree component for biomass
-#'   calculation (e.g., "tree", "stem", "branches"). Defaults to \code{"tree"}.
-#' @param ntrees An optional numeric vector indicating the number of trees in
-#'   each class. Defaults to \code{NULL} (equivalent to 1 tree per entry).
-#' @param rcd An optional numeric vector of root collar diameters (in cm). Required
+#'   calculation (e.g., `"tree"`, `"stem"`, `"branches"`). Defaults to `"tree"`.
+#' @param ntrees An optional numeric vector indicating the number of trees (`N`) in
+#'   each class. Defaults to \code{NULL} (equivalent to `1` tree per entry).
+#' @param rcd An optional numeric vector of root collar diameters (`rcd` / `d0`, in `cm`). Required
 #'   for young plantation equations (\code{\link{eq_biomass_menendez_2022}}).
 #' @param bp An optional numeric vector of biomass packing values (in m\ifelse{html}{\out{<sup>3</sup>}}{$^3$}). Required
 #'   for some species in young plantation equations.
@@ -1039,7 +1038,7 @@ eq_biomass_cudjoe_2024 <- function(species, component = "AGB", return_rmse = FAL
 #'
 #' @return A \code{data.frame} containing two columns:
 #'   \itemize{
-#'     \item \code{biomass}: Numeric vector of predicted biomass values (in kg).
+#'     \item \code{biomass}: Numeric vector of predicted dry biomass values (`w`, in `kg`).
 #'     \item \code{biomass_model}: Character vector specifying the model ID used.
 #'   }
 #'
@@ -1225,18 +1224,18 @@ silv_predict_biomass_auto <- function(
 #' roots) for the given trees in a single call, returning a wide data frame.
 #'
 #' @param species A character vector specifying the scientific names of the tree species.
-#' @param diameter A numeric vector of tree diameters at breast height (in cm).
-#' @param height An optional numeric vector of tree heights (in m). Defaults to \code{NULL}.
-#' @param model_fn A function or character string. The constructer function of the model
+#' @param diameter A numeric vector of tree diameters at breast height (DBH, `d`, in `cm`).
+#' @param height An optional numeric vector of total tree heights (`h`, in `m`). Defaults to \code{NULL}.
+#' @param model_fn A function or character string. The constructor function of the model
 #'   (e.g., \code{eq_biomass_ruiz_peinado_2011}) or the model ID string (e.g., \code{"ruiz-peinado-2011"}).
-#' @param ntrees An optional numeric vector indicating the number of trees in
+#' @param ntrees An optional numeric vector indicating the number of trees (`N`) in
 #'   each class. Defaults to \code{NULL}.
-#' @param rcd An optional numeric vector of root collar diameters (in cm).
+#' @param rcd An optional numeric vector of root collar diameters (`rcd` / `d0`, in `cm`).
 #' @param bp An optional numeric vector of biomass packing values (in m\ifelse{html}{\out{<sup>3</sup>}}{$^3$}).
 #' @param quiet A logical value. If \code{TRUE}, suppresses any informational messages.
 #'
-#' @return A \code{data.frame} with the columns \code{species}, \code{diameter} (cm),
-#'   \code{height} (m, if provided), and one additional numeric column (in kg) for each
+#' @return A \code{data.frame} with the columns \code{species}, \code{diameter} (`cm`),
+#'   \code{height} (`m`, if provided), and one additional numeric column (in `kg`) for each
 #'   individual biomass component available for the selected species and model.
 #'
 #' @export

@@ -2,22 +2,27 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_slenderness}
 \alias{silv_stand_slenderness}
-\title{Calculates the Stand Slenderness Index}
+\title{Calculate stand slenderness index}
 \usage{
 silv_stand_slenderness(height, diameter)
 }
 \arguments{
-\item{height}{Numeric vector of tree heights}
+\item{height}{Numeric vector of total tree heights (\code{h}, from ground level to
+apex) in \code{m}.}
 
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 }
 \value{
-A numeric vector representing the slenderness index.
+A numeric vector representing the stand slenderness index (dimensionless
+\code{H / D} ratio scaled to \verb{\%}, i.e., \code{100 * height [m] / diameter [cm]}).
 }
 \description{
-The Stand Slenderness Index is defined as the ratio of height to diameter,
-multiplied by 100. It can be applied to mean height and quadratic mean diameter,
-or dominant height and dominant diameter.
+The stand slenderness index is defined as \code{(H / D) * 100}, where \code{H} is
+height in \code{m} and \code{D} is diameter in \code{cm} (equivalent to the dimensionless
+ratio \code{H / D} expressed as a percentage). It can be applied to mean height and
+quadratic mean diameter (\code{dg}), or to dominant height (\code{Ho}) and dominant
+diameter (\code{Do}).
 }
 \details{
 The formula used is:

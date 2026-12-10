@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_coordinates}
 \alias{silv_tree_coordinates}
-\title{Calculate Relative and Absolute Tree Coordinates}
+\title{Calculate relative and absolute tree coordinates}
 \usage{
 silv_tree_coordinates(
   distance,
@@ -14,24 +14,30 @@ silv_tree_coordinates(
 )
 }
 \arguments{
-\item{distance}{Distance from plot center.}
+\item{distance}{Numeric vector of horizontal distances from plot center to tree
+(default in \code{m}).}
 
-\item{bearing}{Bearing from plot center.}
+\item{bearing}{Numeric vector of clockwise azimuthal bearings measured from North
+(\code{0} = North, \code{90} deg / \code{100} grad = East).}
 
-\item{x_center}{Plot center X coordinate (optional).}
+\item{x_center}{Numeric scalar or vector with plot center X coordinate (e.g., UTM Easting in \code{m}), optional.}
 
-\item{y_center}{Plot center Y coordinate (optional).}
+\item{y_center}{Numeric scalar or vector with plot center Y coordinate (e.g., UTM Northing in \code{m}), optional.}
 
-\item{dist_units}{Units of the distance (one of \code{mm}, \code{cm}, \code{dm}, \code{m}).}
+\item{dist_units}{Character. Units of \code{distance} (\code{"mm"}, \code{"cm"}, \code{"dm"}, or \code{"m"}). Default is \code{"m"}.}
 
-\item{bearing_units}{Units of the bearing (\code{degree}, \code{grad}, \code{radian}).}
+\item{bearing_units}{Character. Angular units of \code{bearing}: \code{"grad"} (centesimal gradians, 0–400, default),
+\code{"degree"} (0–360), or \code{"radian"} (0–2*pi).}
 }
 \value{
-A data frame with relative coordinates (\code{x_rel}, \code{y_rel}) and, if plot
-centers are provided, absolute coordinates (\code{x_abs}, \code{y_abs}).
+A \code{tibble} with relative Cartesian coordinates (\code{x_rel}, \code{y_rel}, in \code{m})
+and, if \code{x_center} and \code{y_center} are provided, absolute coordinates (\code{x_abs}, \code{y_abs}, in \code{m}).
 }
 \description{
-Calculate Relative and Absolute Tree Coordinates
+Converts polar plot measurements (horizontal \code{distance} and clockwise
+azimuthal \code{bearing} from North) into Cartesian coordinates (\code{x_rel}, \code{y_rel})
+relative to the plot center, and optionally into absolute coordinates
+(\code{x_abs}, \code{y_abs}) when \code{x_center} and \code{y_center} are supplied.
 }
 \examples{
 silv_tree_coordinates(distance = 10, bearing = 100)

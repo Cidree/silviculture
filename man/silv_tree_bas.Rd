@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_bas}
 \alias{silv_tree_bas}
-\title{Calculate Basal Area Smaller (BAS)}
+\title{Calculate Basal Area of Smaller trees (\code{bas})}
 \usage{
 silv_tree_bas(
   data,
@@ -15,23 +15,25 @@ silv_tree_bas(
 )
 }
 \arguments{
-\item{data}{A data frame containing tree measurements.}
+\item{data}{A data frame containing tree-level measurements.}
 
 \item{plot_id}{Unquoted column name with the plot identifier.}
 
-\item{tree_id}{Unquoted column name with the tree identifier.}
+\item{tree_id}{Unquoted column name with the unique tree identifier within the plot.}
 
-\item{diameter}{Unquoted column name with the DBH (optional).}
+\item{diameter}{Unquoted column name with tree DBH (\code{d}, default in \code{cm}). Optional if \code{basal_area_ha} is supplied.}
 
-\item{expansion_factor}{Unquoted column name with the expansion factor (optional).}
+\item{expansion_factor}{Unquoted column name with the tree expansion factor (\code{expan}, trees/ha). Optional if \code{basal_area_ha} is supplied.}
 
-\item{basal_area_ha}{Unquoted column name with the basal area per hectare. If provided, \code{diameter} and \code{expansion_factor} are ignored.}
+\item{basal_area_ha}{Unquoted column name with already expanded tree basal area (\code{g_ha}, in \code{m^2/ha}). If provided, \code{expansion_factor} is ignored and \code{diameter} is only used for sorting.}
 
-\item{units}{The units of the diameter.}
+\item{units}{Character. Measurement units of \code{diameter} (\code{"mm"}, \code{"cm"}, \code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 }
 \value{
-A numeric vector with the BAS for each tree.
+A numeric vector with \code{bas} values in \code{m^2/ha} for each tree.
 }
 \description{
-Calculates the Basal Area Smaller (BAS) for each tree in each plot.
+Calculates the Basal Area of Smaller trees (\code{bas}, in \code{m^2/ha}) for each tree
+within each plot, i.e., the cumulative expanded basal area of trees smaller
+in DBH than the subject tree.
 }

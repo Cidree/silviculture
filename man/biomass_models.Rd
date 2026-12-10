@@ -5,13 +5,31 @@
 \alias{biomass_models}
 \title{Biomass models}
 \format{
-A \code{tibble}
+A \code{tibble} with 427 rows and 15 variables:
+\describe{
+\item{article_id}{Character. Short identifier of the source article (e.g., \code{"ruiz-peinado-2011"}).}
+\item{title}{Character. Full title of the source article.}
+\item{doi_url}{Character. DOI or reference URL of the source article.}
+\item{country}{Character. Country where the study was conducted.}
+\item{region}{Character. Region within the country.}
+\item{species}{Character. Scientific name of the tree species (or functional group).}
+\item{tree_age}{Character. Stand age group (\code{"mature"} or \code{"young"}).}
+\item{stand_composition}{Character. Stand composition (\code{"pure"} or \code{"mixed"}).}
+\item{biomass_group}{Character. Biomass group (\code{"AGB"} or \code{"BGB"}, or \code{NA} for pre-summed total tree).}
+\item{tree_group}{Character. Structural tree group (e.g., \code{"stem"}, \code{"branches"}, \code{"roots"}, \code{"tree"}).}
+\item{tree_component}{Character. Specific tree component (e.g., \code{"stem"}, \code{"thick branches"}, \code{"leaves"}, \code{"roots"}).}
+\item{expression}{Character. R arithmetic expression predicting dry biomass in \code{kg} from \code{d} (\code{cm}), \code{h} (\code{m}), \code{rcd} (\code{cm}), or \code{bp} (\code{m^3}).}
+\item{r2}{Numeric. Coefficient of determination (\eqn{R^2}) of the fitted model, if reported.}
+\item{rmse}{Numeric. Root mean square error (RMSE, in \code{kg}) of the fitted model, if reported.}
+\item{obs}{Character. Additional observations on input variables and units.}
+}
 }
 \usage{
 biomass_models
 }
 \description{
-Biomass models available in \code{silviculture} package. If you would like
-to suggest new models, please open a new issue.
+Allometric biomass equations available in the \code{silviculture} package
+(output biomass in \code{kg}). If you would like to suggest new models, please
+open a new issue.
 }
 \keyword{datasets}

@@ -2,20 +2,22 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_circumference}
 \alias{silv_tree_circumference}
-\title{Calculate Tree Circumference}
+\title{Calculate normal trunk circumference}
 \usage{
 silv_tree_circumference(diameter, units = "cm")
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{units}{The units of the diameter (one of \code{mm}, \code{cm}, \code{dm}, or \code{m}).}
+\item{units}{Character. Measurement units of \code{diameter} (\code{"mm"}, \code{"cm"},
+\code{"dm"}, or \code{"m"}). Output is returned in the same units as \code{diameter}.}
 }
 \value{
-A numeric vector with the circumference in the same units.
+A numeric vector of normal circumferences in the same units as \code{diameter} (default: \code{cm}).
 }
 \description{
-Calculate Tree Circumference
+Computes the normal trunk circumference (\code{diameter * pi}) at breast height (1.30 m).
 }
 \examples{
 silv_tree_circumference(20)

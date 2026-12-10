@@ -197,11 +197,11 @@
 #' @param species A character or numeric vector. Species scientific name (e.g.
 #'   `"Pinus radiata"`) or SNFI species code (e.g. `28`). See
 #'   [silv_snfi_species()].
-#' @param dbh A numeric vector of diameter at breast height in **cm**.
-#' @param h A numeric vector of tree heights in **m**. Optional for some
+#' @param dbh Numeric vector of diameters at breast height (DBH, `d`) in `cm` (converted to `mm` internally).
+#' @param h Numeric vector of total tree heights (`h`) in `m`. Optional for some
 #'   models (e.g. SNFI3 model 14), but required by most VCC equations.
-#' @param dnm A numeric vector of mean plot diameter in **cm**. Required only
-#'   when the IAVC equation uses model 13.
+#' @param dnm Numeric vector of stand mean diameter (`d_mean`) in `cm` (converted to `mm` internally).
+#'   Required only when the IAVC equation uses model 13.
 #' @param quality A character or numeric vector. Quality/shape class (`1`-`6`).
 #'   Use `"default"` (the default) to select the first available class.
 #' @param quiet A logical value. If `TRUE`, suppresses citation messages.
@@ -209,10 +209,10 @@
 #'
 #' @return A `data.frame` with one row per input tree and five columns:
 #' \describe{
-#'   \item{`vcc`}{Merchantable volume **with** bark (dm^3).}
-#'   \item{`vsc`}{Merchantable volume **without** bark (dm^3).}
-#'   \item{`iavc`}{Annual volume increment with bark (dm^3).}
-#'   \item{`vle`}{Coarse firewood volume (dm^3).}
+#'   \item{`vcc`}{Merchantable volume **with** bark (`dm^3`).}
+#'   \item{`vsc`}{Merchantable volume **without** bark (`dm^3`).}
+#'   \item{`iavc`}{Annual volume increment with bark (`dm^3/year`).}
+#'   \item{`vle`}{Coarse firewood volume (`dm^3`).}
 #'   \item{`snfi_version`}{Dataset used: `"SNFI4"` or `"SNFI3"`.}
 #' }
 #' Any component for which parameters are missing or a required input is
@@ -232,16 +232,16 @@
 #' |---|---|
 #' | VCC | 1, 11 |
 #' | VSC | 7 |
-#' | IAVC | 8, 13, 14, 16, 17, 18, 19, 20, 21, 25 |
-#' | VLE | 10, 12 |
+#' | IAVC | 8, 12, 13, 14, 16, 17, 18, 19, 20, 21, 25 |
+#' | VLE | 10, 12, 21 |
 #'
 #' Full model equations are available in Anexo 19 of the MITECO SIG
 #' documentation (see References).
 #'
 #' ## Units
 #'
-#' Inputs: `dbh` and `dnm` in **cm** (converted to mm internally),
-#' `h` in **m**. All outputs in **dm^3**.
+#' Inputs: `dbh` and `dnm` in `cm` (converted to `mm` internally), `h` in `m`.
+#' Outputs: `vcc`, `vsc`, and `vle` in `dm^3`; `iavc` in `dm^3/year`.
 #'
 #' @references
 #' MITECO. 4th Spanish National Forest Inventory - SIG database codes.

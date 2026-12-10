@@ -1,2 +1,3 @@
-#' @param plot_size A numeric vector of length one for circular radius in meters;
-#'    or a numeric vector of length two for each side of a rectangular plot shape
+#' @param plot_size Numeric vector of length 1 giving the radius in `m` for
+#'   `"circular"` plots, or numeric vector of length 2 giving the side lengths
+#'   in `m` for `"rectangular"` plots.

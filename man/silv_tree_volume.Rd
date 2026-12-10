@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_volume}
 \alias{silv_tree_volume}
-\title{Calculate Tree Volume}
+\title{Calculate individual tree or log volume (\code{v})}
 \usage{
 silv_tree_volume(
   diameter_base = NULL,
@@ -15,33 +15,33 @@ silv_tree_volume(
 )
 }
 \arguments{
-\item{diameter_base}{A numeric vector. The diameter at the base of the tree
-(required for Pressler, Smalian, and Newton formulas).}
+\item{diameter_base}{Numeric vector of base diameters in \code{cm} (required for
+\code{"pressler"} if \code{diameter} is not supplied, \code{"smalian"}, and \code{"newton"}).}
 
-\item{diameter_top}{A numeric vector. The diameter at the top of the tree
-(required for Smalian and Newton formulas).}
+\item{diameter_top}{Numeric vector of top diameters in \code{cm} (required for
+\code{"smalian"} and \code{"newton"}).}
 
-\item{diameter_center}{A numeric vector. The diameter at the center of the
-tree (required for Huber and Newton formulas).}
+\item{diameter_center}{Numeric vector of mid-section diameters in \code{cm}
+(required for \code{"huber"} and \code{"newton"}).}
 
-\item{diameter}{A numeric vector. The diameter at breast height (used in
-Pressler formula if provided instead of \code{diameter_base}).}
+\item{diameter}{Numeric vector of diameters at breast height (DBH, \code{d}) in
+\code{cm} (used by \code{"pressler"} when \code{diameter_base} is not supplied).}
 
-\item{height}{A numeric vector. The tree or log height (required for all formulas).}
+\item{height}{Numeric vector of tree or log heights (\code{h}) in \code{m} (required for
+all formulas; for \code{"pressler"}, the Pressler directrix height in \code{m}).}
 
-\item{formula}{Character. The volume formula to use. Options: \code{"pressler"},
-\code{"huber"}, \code{"smalian"}, \code{"newton"}. Default is \code{"pressler"}.}
+\item{formula}{Character. Volume formula to use: \code{"pressler"} (default),
+\code{"huber"}, \code{"smalian"}, or \code{"newton"}.}
 
-\item{ntrees}{A numeric vector with number of trees of the same dimensions.
-Default is 1.}
+\item{ntrees}{Numeric vector with the number of trees of the same dimensions
+(\code{N}). Defaults to \code{1} if \code{NULL}.}
 }
 \value{
-A numeric value representing the tree volume.
+A numeric vector of volumes (\code{v}) in \code{m^3}.
 }
 \description{
-This function calculates the volume of a tree or logs using different formulas:
-Pressler, Huber, Smalian, and Newton. The appropriate diameter and height
-parameters must be provided depending on the selected formula.
+Calculates the stem or log volume in cubic meters (\code{m^3}) using Pressler,
+Huber, Smalian, or Newton formulas.
 }
 \examples{
 silv_tree_volume(diameter_base = 30, height = 20, formula = "pressler")

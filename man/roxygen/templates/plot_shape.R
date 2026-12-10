@@ -1,1 +1,2 @@
-#' @param plot_shape The shape of the sampling plot. Either `circular` or `rectangular`
+#' @param plot_shape Character string specifying the sampling plot geometry.
+#'   Either `"circular"` or `"rectangular"`.

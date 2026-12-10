@@ -1,12 +1,14 @@
-#' Calculates number of trees per hectare
+#' Calculate number of trees per hectare (`N`)
 #'
-#' Calculates number of trees per hectare for a given plot size and shape
+#' Calculates stand density (`N`, in `trees/ha`) from tree counts in a sampling
+#' plot of a given size and shape.
 #'
-#' @param ntrees A numeric vector representing the number of trees in a sampling plot
+#' @param ntrees Numeric vector representing the number of measured trees in a
+#'   sampling plot.
 #' @template plot_size
 #' @template plot_shape
 #'
-#' @return A numeric vector
+#' @return A numeric vector of stand density (`N`) in `trees/ha`.
 #' @export
 #'
 #' @examples
@@ -47,23 +49,28 @@ silv_density_ntrees_ha <- function(ntrees,
 ## https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5270993.pdf
 ## https://academic.oup.com/forestry/article-abstract/85/1/27/643571?redirectedFrom=fulltext&login=false
 
-#' Calculates the Stand Density Index
+#' Calculate Reineke's Stand Density Index (`SDI`)
 #'
-#' The Stand Density Index (SDI) is the relationship between the average tree size and
-#' density of trees per hectare.
+#' Computes Reineke's Stand Density Index (`SDI`, dimensionless), relating stand
+#' density (`N`, trees/ha) and quadratic mean diameter (`dg`, cm) standardized
+#' to a reference diameter of `25.4 cm`.
 #'
 #' @template ntrees
 #' @template dg
-#' @param beta The Stand Density Index exponent (default is \code{1.605}).
+#' @param beta Numeric scalar or vector. Stand Density Index exponent (default is
+#'   `1.605`, corresponding to Reineke's slope \code{r = -1.605}; sign is handled
+#'   automatically via `-abs(beta)`).
 #'
-#' @return A numeric vector representing the absolute SDI.
+#' @return A numeric vector representing the dimensionless absolute `SDI`.
 #' @export
 #'
 #' @details
-#' The SDI has different interpretations depending on the species, location, and also
-#' the management type (even-aged, uneven-aged...). The value of maximum SDI must
-#' be determined from the literature and used carefully. The \code{beta} exponent allows
-#' adjustments for different species or mixed stands.
+#' Calculated as \eqn{SDI = N \cdot (25.4 / dg)^{-|\beta|}} where `N` is in
+#' `trees/ha` and `dg` is in `cm`. The SDI has different interpretations depending
+#' on the species, location, and management type (even-aged, uneven-aged...).
+#' The value of maximum SDI (`SDImax`) must be determined from the literature
+#' and used carefully. The `beta` exponent allows adjustments for different
+#' species or mixed stands.
 #'
 #' @references Reineke, L. H. (1933). Perfecting a stand-density index for even-aged forests.
 #'   Journal of Agricultural Research, 46(7), 627-638. URL: https://research.fs.usda.gov/download/treesearch/60134.pdf
@@ -270,25 +277,26 @@ silv_density_sdi <- function(
 #'
 #' @template ntrees
 #' @template dg
-#' @param species A character string or vector of tree species (e.g., `"Pinus sylvestris"`).
-#' @param country A character string or vector of the country (e.g., `"Spain"`).
+#' @param species Character string or vector of scientific species names (e.g., `"Pinus sylvestris"`).
+#' @param country Character string or vector of country names (e.g., `"Spain"`).
 #'   Defaults to `NULL` (no country specified).
-#' @param region A character string or vector of the region (e.g., `"Castilla y León"`).
+#' @param region Character string or vector of region names (e.g., `"Castilla y León"`).
 #'   Defaults to `NULL` (no region specified).
-#' @param classify A logical value indicating whether to automatically calculate `SDImax` 
-#'   and classify the values (default is `FALSE`).
-#' @param climatic_model Character. The specific climate-dependent model name (e.g. `"P1"`, `"MXT3"`).
-#'   Passed to \code{\link{silv_density_sdimax}} when \code{classify = TRUE}.
-#' @param clim_value Numeric vector. Values of the climatic variable corresponding to the selected
-#'   climate model. Passed to \code{\link{silv_density_sdimax}} when \code{classify = TRUE}.
+#' @param classify Logical. Whether to automatically calculate `SDImax` and
+#'   classify relative stand density (default is `FALSE`).
+#' @param climatic_model Character. Specific climate-dependent model name (e.g., `"P1"`, `"MXT3"`).
+#'   Passed to [silv_density_sdimax()] when `classify = TRUE`.
+#' @param clim_value Numeric vector of climatic variable values corresponding to
+#'   `climatic_model` (e.g., precipitation in `mm` or temperature). Passed to
+#'   [silv_density_sdimax()] when `classify = TRUE`.
 #' @param quiet Logical. If `FALSE`, informs the user about fallbacks to genus or default models.
 #'
-#' @return A `data.frame` with the columns:
-#'   - `sdi`: The computed absolute Stand Density Index.
-#'   - `beta`: The beta exponent used for the calculation.
-#'   - `sdi_model`: The model used for beta exponent.
-#'   - `sdimax`: (If `classify = TRUE`) The maximum SDI for the species.
-#'   - `sdi_class`: (If `classify = TRUE`) The density classification.
+#' @return A `data.frame` with columns:
+#'   - `sdi`: Dimensionless absolute Stand Density Index (`SDI`).
+#'   - `beta`: Reineke beta exponent (slope) used in the calculation.
+#'   - `sdi_model`: Reference and geographic scope of the `beta` exponent used.
+#'   - `sdimax`: (If `classify = TRUE`) Dimensionless maximum SDI (`SDImax`) for the species.
+#'   - `sdi_class`: (If `classify = TRUE`) Qualitative density class based on relative SDI.
 #'
 #' @name silv_density_sdi_auto
 #'
@@ -456,24 +464,25 @@ silv_density_sdi_auto <- function(
 }
 
 
-#' Classifies the Stand Density Index
+#' Classify Stand Density Index (`SDI`)
 #'
-#' Classifies the Stand Density Index (SDI) into density classes or calculates the relative SDI
-#' percentage based on USDA thresholds.
+#' Classifies Stand Density Index (`sdi`, dimensionless) into qualitative density
+#' classes or calculates relative SDI (`%` of `max_sdi`) based on USDA thresholds.
 #'
-#' @param sdi A numeric vector representing the Stand Density Index.
-#' @param max_sdi A numeric vector representing the maximum SDI for the species/site.
-#' @param classify A logical value indicating whether to classify the values into density classes
-#'   (default is \code{TRUE}). If \code{FALSE}, it returns the relative SDI as a percentage.
+#' @param sdi Numeric vector representing the dimensionless absolute Stand Density Index (`SDI`).
+#' @param max_sdi Numeric vector representing the dimensionless maximum SDI (`SDImax`) for the species/site.
+#' @param classify Logical. Whether to classify values into density classes
+#'   (default is `TRUE`). If `FALSE`, returns relative SDI as a percentage (`%`, `0-100`).
 #'
-#' @return A character vector with the density classes if \code{classify = TRUE}, or a numeric vector
-#'   with the relative SDI percentage if \code{classify = FALSE}.
+#' @return A character vector with density classes when `classify = TRUE`, or a
+#'   numeric vector of relative SDI percentages (`%`) when `classify = FALSE`.
 #' @export
 #'
 #' @details
-#' The option \code{classify = TRUE} will use the \code{max_sdi} value to classify the SDI into
-#' four competitive and growth conditions: low density (<24%), moderate density (24-35%),
-#' high density (34-55%), and extremely high density (>55%).
+#' When `classify = TRUE`, relative SDI (`(sdi / max_sdi) * 100`, in `%`) is
+#' classified into four competitive and growth conditions: low density (`<= 24%`),
+#' moderate density (`> 24%` and `<= 34%`), high density (`> 34%` and `<= 55%`),
+#' and extremely high density (`> 55%`).
 #'
 #' @references USDA Forest Service. (n.d.). Stand Density Index.
 #'   https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5270993.pdf
@@ -516,25 +525,27 @@ silv_density_sdi_class <- function(
 }
 
 
-#' Hart or Hart-Becking spacing index
+#' Hart or Hart-Becking spacing index (`S`)
 #'
-#' Calculates the Hart Index or the Hart-Becking Index for even-aged stands
+#' Calculates the Hart or Hart-Becking spacing index (`S_hart`, in `%`) for
+#' even-aged stands.
 #'
 #' @template h0
 #' @template ntrees
-#' @param which A character with the name of the index (either `hart` or `hart-brecking`).
-#'    See details
+#' @param which Character. Spacing index formula: `"hart"` (default, square
+#'   planting pattern) or `"hart-becking"` (staggered triangular planting pattern).
+#'   See Details.
 #'
-#' @return A numeric vector
+#' @return A numeric vector of Hart-Becking spacing indices (`S`) in `%`.
 #' @export
 #'
 #' @details
-#' The spacing index can be used to determine whether a thinning is needed or not,
-#' and also to determine how intense it should be.
+#' The spacing index (`%`) can be used to determine whether a thinning is needed
+#' and to evaluate its intensity.
 #'
-#' - \bold{Hart Index}: it assumes even-aged stands with square planting pattern.
+#' - \bold{Hart Index} (`"hart"`): assumes even-aged stands with square planting pattern.
 #'
-#' - \bold{Hart-Brecking Index}: it assumes triangular planting pattern.
+#' - \bold{Hart-Becking Index} (`"hart-becking"`): assumes staggered (triangular) planting pattern.
 #'
 #'
 #' @references Assmann, E. (1970) The principles of forest yield study: Studies in the
@@ -571,19 +582,21 @@ silv_density_hart <- function(
   )
 }
 
-#' Calculates the Maximum Stand Density Index (SDImax)
+#' Calculate Maximum Stand Density Index (`SDImax`)
 #'
-#' The Maximum Stand Density Index (SDImax) represents the maximum stand carrying capacity,
-#' calculated using coefficients from Rodríguez de Prado (2020) by default.
+#' Computes the Maximum Stand Density Index (`SDImax`, dimensionless),
+#' representing maximum stand carrying capacity, using coefficients from
+#' Rodríguez de Prado (2020) by default.
 #'
-#' @param species Character vector. Scientific names of the tree species.
-#' @param model Character. The source article or model database (default is \code{"rodriguez-prado-2020"}).
-#' @param climatic_model Character. The specific climate-dependent model name (e.g. \code{"P1"}, \code{"MXT3"}).
-#'   Required if \code{clim_value} is provided, and must not be \code{"basic"}.
-#' @param clim_value Numeric vector. Values of the climatic variable corresponding to the selected
-#'   climate model. If \code{NULL} (default), the reference model (\code{"basic"}) is calculated.
+#' @param species Character vector of scientific names of the tree species.
+#' @param model Character. Source article or model database (default is `"rodriguez-prado-2020"`).
+#' @param climatic_model Character. Specific climate-dependent model name (e.g., `"P1"`, `"MXT3"`).
+#'   Required if `clim_value` is provided, and must not be `"basic"`.
+#' @param clim_value Numeric vector of climatic variable values corresponding to
+#'   `climatic_model` (units depend on the selected climatic predictor in
+#'   [sdimax_models]). If `NULL` (default), the reference model (`"basic"`) is computed.
 #'
-#' @return A numeric vector representing the SDImax for each species.
+#' @return A numeric vector representing the dimensionless `SDImax` for each species.
 #' @export
 #'
 #' @details

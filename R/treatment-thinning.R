@@ -23,17 +23,17 @@ Thinning <- S7::new_class(
 #' based on specified criteria. Supports both thinning from below (removing smaller trees)
 #' and thinning from above (removing larger trees) approaches.
 #'
-#' @param data A data frame, or silviculture::Inventory object. See details.
-#' @param var A variable used for calculating the thinning. Typically used variables
-#' basal area, number of trees, or volume
+#' @param data A `data.frame` or `silviculture::Inventory` object. See Details.
+#' @param var Unquoted column name of the variable used to determine the thinning target
+#'   (e.g., basal area `g_ha` in `m^2/ha`, density `ntrees_ha` in `trees/ha`, or volume `v_ha` in `m^3/ha`).
 #' @template diameter
 #' @template ntrees
-#' @param thinning Charater string specifying the thinning type. Available options
-#' are `below` and `above`
-#' @param perc Numeric value between 0 and 1 specifying the percentage of `var`
-#' to extract
-#' @param .groups A character vector with variables to group by (e.g. plot id, tree
-#' species, etc). Ignored when using a `silviculture::Inventory` object
+#' @param thinning Character string specifying the thinning type: `"below"` (default)
+#'   or `"above"`.
+#' @param perc Numeric scalar in `[0, 1]` specifying the proportion of `var` to extract
+#'   (default: `0.3`).
+#' @param .groups Character vector of grouping variables (e.g., `c("plot_id", "species")`).
+#'   Ignored when `data` is a `silviculture::Inventory` object.
 #'
 #' @details
 #' This function implements common silvicultural thinning practices:

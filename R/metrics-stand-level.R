@@ -1,23 +1,27 @@
 
-#' Calculates Basal Area
+#' Calculate stand basal area (`G`)
 #'
-#' Calculates Basal Area in square meters.
+#' Calculates basal area in square meters (`m^2`) or square meters per hectare
+#' (`m^2/ha`, `G`) when `ntrees` gives trees per hectare.
 #'
 #' @template diameter
 #' @template ntrees
-#' @param units The units of the diameter (one of `mm`, `cm`, `dm`, or `m`)
+#' @param units Character. Measurement units of `diameter` (`"mm"`, `"cm"`,
+#'   `"dm"`, or `"m"`). Default is `"cm"`.
 #'
-#' @return A numeric vector
+#' @return A numeric vector of basal area in `m^2` (or `m^2/ha` when `ntrees`
+#'   represents trees per hectare).
 #' @export
 #'
 #' @details
-#' The function uses the next formula:
+#' The function uses the formula:
 #'
 #' \eqn{G = \frac{\pi}{40000} \cdot D^2 \cdot \text{ntrees}}
 #'
-#' where G is the basal area in \eqn{m^2}, and D is the diameter in `cm`. If ntrees 
-#' in the number of trees per hectare, then the result will be \eqn{m^2/ha}. It is 
-#' recommended to use the squared mean diameter calculated with [silv_stand_qmean_diameter()].
+#' where `G` is the basal area in \eqn{m^2}, and `D` is the diameter in `cm`. If
+#' `ntrees` is the number of trees per hectare (`N`, trees/ha), then the result is
+#' in \eqn{m^2/ha}. For grouped diameter classes, it is recommended to use the
+#' quadratic mean diameter (`dg`) calculated with [silv_stand_qmean_diameter()].
 #' 
 #' Note that if \code{ntrees = NULL}, the output of the function will be exactly
 #' the same as in [silv_tree_basal_area()].
@@ -71,33 +75,35 @@ silv_stand_basal_area <- function(
 
 
 
-#' Calculates the dominant height
+#' Calculate stand dominant height (`h0` / `Ho`)
 #'
-#' Calculates the dominant height using the Assman equation or the Hart equation
+#' Calculates stand dominant height (`h0` / `Ho`, in `m`) using the Assmann
+#' or Hart definition.
 #'
 #' @template diameter
 #' @template height
 #' @template ntrees
-#' @param which The method to calculate the dominant height (see details)
+#' @param which Character. Method to calculate dominant height: `"assman"` (default,
+#'   Assmann's definition) or `"hart"`. See Details.
 #'
 #' @details
-#' The dominant height \eqn{H_0} is the mean height of dominant trees, which is
-#' less affected than overall mean height by thinning or other treatments.
+#' The dominant height \eqn{H_0} (`Ho`, in `m`) is the mean height of dominant
+#' trees, which is less affected than overall mean height by thinning or other treatments.
 #'
-#' - \bold{Assman}: calculates the \eqn{H_0} as the mean height of the 100 thickest
-#' trees per hectare
+#' - \bold{Assmann} (`which = "assman"`): calculates \eqn{H_0} as the mean height
+#' of the 100 thickest trees per hectare.
 #'
-#' - \bold{Hart}: calculates the \eqn{H_0} as the mean height of the 100 tallest
-#' trees per hectare
-#' 
+#' - \bold{Hart} (`which = "hart"`): calculates \eqn{H_0} as the mean height of the
+#' 100 tallest trees per hectare.
+#'
 #' When \code{ntrees = NULL}, the function will assume that each diameter and height
-#' belongs to only one tree. If you have data aggregated by hectare, you'll use the
-#' number of trees per hectare in this argument.
+#' belongs to only one tree. If you have data aggregated by hectare, supply the
+#' number of trees per hectare (`trees/ha`) in this argument.
 #'
 #' @references Assmann, E. (1970) The principles of forest yield study: Studies in the
 #' organic production, structure, increment, and yield of forest stands. Pergamon Press, Oxford.
 #'
-#' @return A numeric vector
+#' @return A numeric vector of dominant heights (`h0`) in `m`.
 #' @export
 #' @include utils-not-exported.R
 #'
@@ -181,26 +187,28 @@ silv_stand_dominant_height <- function(
 
 
 
-#' Calculates the dominant diameter
+#' Calculate stand dominant diameter (`d0` / `Do`)
 #'
-#' Calculates the dominant diameter using Assman and Friedrich method, or
-#' Weise method
+#' Calculates stand dominant diameter (`d0` / `Do`, in `cm`) using the Assmann
+#' and Friedrich method or the Weise method.
 #'
 #' @template diameter
 #' @template ntrees
-#' @param which The method to calculate the dominant diameter (see details)
+#' @param which Character. Method to calculate dominant diameter: `"assman"` (default,
+#'   Assmann's definition) or `"weise"`. See Details.
 #'
 #' @details
-#' The dominant diameter \eqn{D_0} is the mean diameter of the 100 thickest trees per
-#' hectare. Therefore, `diameter` and `ntrees` should be vectors of the same length.
-#' 
-#' - \bold{Assman}: calculates the \eqn{D_0} as the mean diameter of the 100 thickest
-#' trees per hectare
+#' The dominant diameter \eqn{D_0} (`Do`, in `cm`) is the mean diameter of dominant
+#' trees per hectare. Therefore, `diameter` (`cm`) and `ntrees` (`trees/ha`) should
+#' be vectors of the same length.
 #'
-#' - \bold{Weise}: calculates the \eqn{D_0} as the quadratic mean diameter of the
-#' 20% thickest trees per hectare
+#' - \bold{Assmann} (`which = "assman"`): calculates \eqn{D_0} as the mean diameter
+#' of the 100 thickest trees per hectare.
 #'
-#' @return A numeric vector
+#' - \bold{Weise} (`which = "weise"`): calculates \eqn{D_0} as the quadratic mean
+#' diameter of the 20% thickest trees per hectare.
+#'
+#' @return A numeric vector of dominant diameters (`d0`) in `cm`.
 #' @export
 #' @include utils-not-exported.R
 #'
@@ -279,15 +287,15 @@ silv_stand_dominant_diameter <- function(
 
 
 
-#' Calculates Lorey's Height
+#' Calculate Lorey's mean height (`h_lorey` / `hL`)
 #'
-#' Tree's mean height weighted by basal area
+#' Calculates the stand mean height weighted by basal area (`h_L`, in `m`).
 #'
 #' @template height
 #' @template g
 #' @template ntrees
 #'
-#' @return A numeric vector
+#' @return A numeric vector of Lorey's mean heights (`h_lorey`) in `m`.
 #' @export
 #'
 #' @details
@@ -333,12 +341,15 @@ silv_stand_lorey_height <- function(
 
 
 
-#' Calculates the quadratic mean diameter (QMD)
+#' Calculate quadratic mean diameter (`dg`)
+#'
+#' Computes the stand quadratic mean diameter (`dg`, in `cm`), optionally
+#' weighted by tree counts or trees per hectare (`ntrees`).
 #'
 #' @template diameter
 #' @template ntrees
 #'
-#' @return A numeric vector
+#' @return A numeric vector of quadratic mean diameters (`dg`) in `cm`.
 #' @export
 #'
 #' @examples
@@ -390,20 +401,25 @@ silv_stand_qmean_diameter <- function(
 }
 
 
-#' Calculates the Site Factor (SF)
+#' Calculate Site Factor / Stand Form (`SF`)
 #'
-#' The site factor is a variable used in growth equations based on the
-#' dominant height and dominant dbh.
+#' Computes the Site Factor (`SF`, also known as Stand Form, in `m`), a
+#' diameter-height based site quality index used in growth models for mixed,
+#' uneven-aged, or unknown-age stands, following Aguirre et al. (2022).
 #'
-#' @param species Character vector. Scientific names of the tree species.
-#' @param d0 Numeric vector. Dominant diameter.
-#' @param h0 Numeric vector. Dominant height.
+#' @param species Character vector of scientific names of the tree species (e.g., `"Pinus sylvestris"`).
+#' @param d0 Numeric vector of stand dominant diameters (`Do`) in `cm`.
+#' @param h0 Numeric vector of stand dominant heights (`Ho`) in `m`.
 #'
-#' @return A numeric vector representing the Site Factor. `NA` for unsupported species.
+#' @return A numeric vector representing the Site Factor (`SF`, expected dominant
+#'   height in `m` at reference diameter `d_ref`), or `NA_real_` for unsupported species.
 #' @export
 #'
 #' @references
-#' Aguirre, A., et al. (2022).
+#' Aguirre, A., Moreno-Fernández, D., Alberdi, I., Hernández, L., Adame, P.,
+#' Cañellas, I., & Montes, F. (2022). Mapping forest site quality at national
+#' level. Forest Ecology and Management, 508, 120043.
+#' \doi{10.1016/j.foreco.2022.120043}
 #'
 #' @examples
 #' silv_site_factor(species = "Pinus sylvestris", d0 = 25, h0 = 15)
@@ -480,16 +496,19 @@ silv_site_factor <- function(species, d0, h0) {
 }
 
 
-#' Calculates the Stand Slenderness Index
+#' Calculate stand slenderness index
 #'
-#' The Stand Slenderness Index is defined as the ratio of height to diameter,
-#' multiplied by 100. It can be applied to mean height and quadratic mean diameter,
-#' or dominant height and dominant diameter.
+#' The stand slenderness index is defined as `(H / D) * 100`, where `H` is
+#' height in `m` and `D` is diameter in `cm` (equivalent to the dimensionless
+#' ratio `H / D` expressed as a percentage). It can be applied to mean height and
+#' quadratic mean diameter (`dg`), or to dominant height (`Ho`) and dominant
+#' diameter (`Do`).
 #'
 #' @template height
 #' @template diameter
 #'
-#' @return A numeric vector representing the slenderness index.
+#' @return A numeric vector representing the stand slenderness index (dimensionless
+#'   `H / D` ratio scaled to `%`, i.e., `100 * height [m] / diameter [cm]`).
 #' @export
 #'
 #' @details

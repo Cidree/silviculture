@@ -35,12 +35,12 @@ carbon_models
 }
 \description{
 Carbon content percentages per biomass component available in the
-\code{silviculture} package, compiled from Díeguez-Aranda et al. (2009)
+\code{silviculture} package, compiled from Diéguez-Aranda et al. (2009)
 and Montero et al. (2005). If you would like to suggest new models, please
 open a new issue.
 }
 \references{
-Díeguez-Aranda, U., Rojo Alboreca, A., Castedo-Dorado, F., Álvarez
+Diéguez-Aranda, U., Rojo Alboreca, A., Castedo-Dorado, F., Álvarez
 González, J.G., Barrio-Anta, M., Crecente-Campo, F., González González,
 J.M., Pérez-Cruzado, C., Rodríguez Soalleiro, R., López-Sánchez, C.A.,
 Balboa-Murias, M.A., Gorgoso Varela, J.J., Sánchez Rodríguez, F. (2009).

@@ -2,32 +2,34 @@
 % Please edit documentation in R/metrics-stand-density.R
 \name{silv_density_hart}
 \alias{silv_density_hart}
-\title{Hart or Hart-Becking spacing index}
+\title{Hart or Hart-Becking spacing index (\code{S})}
 \usage{
 silv_density_hart(h0, ntrees, which = c("hart", "hart-becking"))
 }
 \arguments{
-\item{h0}{Numeric vector with dominant height}
+\item{h0}{Numeric vector of stand dominant heights (\code{h0} / \code{Ho}) in \code{m}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{which}{A character with the name of the index (either \code{hart} or \code{hart-brecking}).
-See details}
+\item{which}{Character. Spacing index formula: \code{"hart"} (default, square
+planting pattern) or \code{"hart-becking"} (staggered triangular planting pattern).
+See Details.}
 }
 \value{
-A numeric vector
+A numeric vector of Hart-Becking spacing indices (\code{S}) in \verb{\%}.
 }
 \description{
-Calculates the Hart Index or the Hart-Becking Index for even-aged stands
+Calculates the Hart or Hart-Becking spacing index (\code{S_hart}, in \verb{\%}) for
+even-aged stands.
 }
 \details{
-The spacing index can be used to determine whether a thinning is needed or not,
-and also to determine how intense it should be.
+The spacing index (\verb{\%}) can be used to determine whether a thinning is needed
+and to evaluate its intensity.
 \itemize{
-\item \bold{Hart Index}: it assumes even-aged stands with square planting pattern.
-\item \bold{Hart-Brecking Index}: it assumes triangular planting pattern.
+\item \bold{Hart Index} (\code{"hart"}): assumes even-aged stands with square planting pattern.
+\item \bold{Hart-Becking Index} (\code{"hart-becking"}): assumes staggered (triangular) planting pattern.
 }
 }
 \examples{

@@ -19,11 +19,11 @@ See Details for available species.}
 \item{component}{A character string specifying the tree component for biomass
 calculation (e.g., "stem", "branches"). See Details.}
 
-\item{return_r2}{A logical value. If TRUE, the function returns the root
-mean squared error (RMSE) of the selected model instead of the biomass value.}
+\item{return_r2}{A logical value. If TRUE, the function returns the coefficient
+of determination (\eqn{R^2}) of the selected model instead of the biomass value.}
 
 \item{return_rmse}{A logical value. If TRUE, the function returns the root
-mean squared error (RMSE) of the selected model instead of the biomass value.}
+mean squared error (RMSE, in \code{kg}) of the selected model instead of the biomass value.}
 }
 \value{
 A ModelBiomass object containing the configured model parameters and expressions.

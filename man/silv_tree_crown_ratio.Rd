@@ -2,20 +2,21 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_crown_ratio}
 \alias{silv_tree_crown_ratio}
-\title{Calculate Tree Crown Ratio}
+\title{Calculate live crown ratio (\code{cr})}
 \usage{
 silv_tree_crown_ratio(height, height_base_crown)
 }
 \arguments{
-\item{height}{Total tree height.}
+\item{height}{Numeric vector of total tree heights (\code{h}) in \code{m}.}
 
-\item{height_base_crown}{Height to the base of the live crown.}
+\item{height_base_crown}{Numeric vector of heights to the base of the live crown (\code{hcb}) in \code{m}.}
 }
 \value{
-A numeric vector with the crown ratio.
+A numeric vector of dimensionless live crown ratios in \verb{[0, 1]}
+(multiply by \code{100} to express as percentage).
 }
 \description{
-Calculate Tree Crown Ratio
+Computes the individual tree live crown ratio as \code{(height - height_base_crown) / height}.
 }
 \examples{
 silv_tree_crown_ratio(height = 20, height_base_crown = 8)

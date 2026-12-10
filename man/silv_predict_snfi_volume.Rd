@@ -22,13 +22,13 @@ silv_predict_snfi_volume(
 \code{"Pinus radiata"}) or SNFI species code (e.g. \code{28}). See
 \code{\link[=silv_snfi_species]{silv_snfi_species()}}.}
 
-\item{dbh}{A numeric vector of diameter at breast height in \strong{cm}.}
+\item{dbh}{Numeric vector of diameters at breast height (DBH, \code{d}) in \code{cm} (converted to \code{mm} internally).}
 
-\item{h}{A numeric vector of tree heights in \strong{m}. Optional for some
+\item{h}{Numeric vector of total tree heights (\code{h}) in \code{m}. Optional for some
 models (e.g. SNFI3 model 14), but required by most VCC equations.}
 
-\item{dnm}{A numeric vector of mean plot diameter in \strong{cm}. Required only
-when the IAVC equation uses model 13.}
+\item{dnm}{Numeric vector of stand mean diameter (\code{d_mean}) in \code{cm} (converted to \code{mm} internally).
+Required only when the IAVC equation uses model 13.}
 
 \item{quality}{A character or numeric vector. Quality/shape class (\code{1}-\code{6}).
 Use \code{"default"} (the default) to select the first available class.}
@@ -39,10 +39,10 @@ Defaults to \code{FALSE}.}
 \value{
 A \code{data.frame} with one row per input tree and five columns:
 \describe{
-\item{\code{vcc}}{Merchantable volume \strong{with} bark (dm^3).}
-\item{\code{vsc}}{Merchantable volume \strong{without} bark (dm^3).}
-\item{\code{iavc}}{Annual volume increment with bark (dm^3).}
-\item{\code{vle}}{Coarse firewood volume (dm^3).}
+\item{\code{vcc}}{Merchantable volume \strong{with} bark (\code{dm^3}).}
+\item{\code{vsc}}{Merchantable volume \strong{without} bark (\code{dm^3}).}
+\item{\code{iavc}}{Annual volume increment with bark (\code{dm^3/year}).}
+\item{\code{vle}}{Coarse firewood volume (\code{dm^3}).}
 \item{\code{snfi_version}}{Dataset used: \code{"SNFI4"} or \code{"SNFI3"}.}
 }
 Any component for which parameters are missing or a required input is
@@ -66,8 +66,8 @@ standard provincial tables.
    Component \tab Models used \cr
    VCC \tab 1, 11 \cr
    VSC \tab 7 \cr
-   IAVC \tab 8, 13, 14, 16, 17, 18, 19, 20, 21, 25 \cr
-   VLE \tab 10, 12 \cr
+   IAVC \tab 8, 12, 13, 14, 16, 17, 18, 19, 20, 21, 25 \cr
+   VLE \tab 10, 12, 21 \cr
 }
 
 
@@ -77,8 +77,8 @@ documentation (see References).
 
 \subsection{Units}{
 
-Inputs: \code{dbh} and \code{dnm} in \strong{cm} (converted to mm internally),
-\code{h} in \strong{m}. All outputs in \strong{dm^3}.
+Inputs: \code{dbh} and \code{dnm} in \code{cm} (converted to \code{mm} internally), \code{h} in \code{m}.
+Outputs: \code{vcc}, \code{vsc}, and \code{vle} in \code{dm^3}; \code{iavc} in \code{dm^3/year}.
 }
 }
 \examples{

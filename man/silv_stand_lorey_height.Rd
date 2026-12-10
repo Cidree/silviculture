@@ -2,24 +2,26 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_lorey_height}
 \alias{silv_stand_lorey_height}
-\title{Calculates Lorey's Height}
+\title{Calculate Lorey's mean height (\code{h_lorey} / \code{hL})}
 \usage{
 silv_stand_lorey_height(height, g, ntrees = NULL)
 }
 \arguments{
-\item{height}{Numeric vector of tree heights}
+\item{height}{Numeric vector of total tree heights (\code{h}, from ground level to
+apex) in \code{m}.}
 
-\item{g}{Numeric vector of basal areas}
+\item{g}{Numeric vector of individual tree basal areas (\code{g}) in \code{m^2} (or
+expanded stand basal area in \code{m^2/ha} when weighted by \code{ntrees}).}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 }
 \value{
-A numeric vector
+A numeric vector of Lorey's mean heights (\code{h_lorey}) in \code{m}.
 }
 \description{
-Tree's mean height weighted by basal area
+Calculates the stand mean height weighted by basal area (\code{h_L}, in \code{m}).
 }
 \details{
 The function calculates Lorey's mean height according to:

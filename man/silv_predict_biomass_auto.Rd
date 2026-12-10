@@ -20,17 +20,17 @@ silv_predict_biomass_auto(
 \arguments{
 \item{species}{A character vector specifying the scientific names of the tree species.}
 
-\item{diameter}{A numeric vector of tree diameters at breast height (in cm).}
+\item{diameter}{A numeric vector of tree diameters at breast height (DBH, \code{d}, in \code{cm}).}
 
-\item{height}{An optional numeric vector of tree heights (in m). Defaults to \code{NULL}.}
+\item{height}{An optional numeric vector of total tree heights (\code{h}, in \code{m}). Defaults to \code{NULL}.}
 
 \item{component}{A character string specifying the tree component for biomass
-calculation (e.g., "tree", "stem", "branches"). Defaults to \code{"tree"}.}
+calculation (e.g., \code{"tree"}, \code{"stem"}, \code{"branches"}). Defaults to \code{"tree"}.}
 
-\item{ntrees}{An optional numeric vector indicating the number of trees in
-each class. Defaults to \code{NULL} (equivalent to 1 tree per entry).}
+\item{ntrees}{An optional numeric vector indicating the number of trees (\code{N}) in
+each class. Defaults to \code{NULL} (equivalent to \code{1} tree per entry).}
 
-\item{rcd}{An optional numeric vector of root collar diameters (in cm). Required
+\item{rcd}{An optional numeric vector of root collar diameters (\code{rcd} / \code{d0}, in \code{cm}). Required
 for young plantation equations (\code{\link{eq_biomass_menendez_2022}}).}
 
 \item{bp}{An optional numeric vector of biomass packing values (in m\ifelse{html}{\out{<sup>3</sup>}}{$^3$}). Required
@@ -44,7 +44,7 @@ Defaults to \code{c("ruiz-peinado-2011", "ruiz-peinado-2012", "montero-2005", "d
 \value{
 A \code{data.frame} containing two columns:
 \itemize{
-\item \code{biomass}: Numeric vector of predicted biomass values (in kg).
+\item \code{biomass}: Numeric vector of predicted dry biomass values (\code{w}, in \code{kg}).
 \item \code{biomass_model}: Character vector specifying the model ID used.
 }
 }

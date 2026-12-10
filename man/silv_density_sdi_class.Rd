@@ -2,30 +2,31 @@
 % Please edit documentation in R/metrics-stand-density.R
 \name{silv_density_sdi_class}
 \alias{silv_density_sdi_class}
-\title{Classifies the Stand Density Index}
+\title{Classify Stand Density Index (\code{SDI})}
 \usage{
 silv_density_sdi_class(sdi, max_sdi, classify = TRUE)
 }
 \arguments{
-\item{sdi}{A numeric vector representing the Stand Density Index.}
+\item{sdi}{Numeric vector representing the dimensionless absolute Stand Density Index (\code{SDI}).}
 
-\item{max_sdi}{A numeric vector representing the maximum SDI for the species/site.}
+\item{max_sdi}{Numeric vector representing the dimensionless maximum SDI (\code{SDImax}) for the species/site.}
 
-\item{classify}{A logical value indicating whether to classify the values into density classes
-(default is \code{TRUE}). If \code{FALSE}, it returns the relative SDI as a percentage.}
+\item{classify}{Logical. Whether to classify values into density classes
+(default is \code{TRUE}). If \code{FALSE}, returns relative SDI as a percentage (\verb{\%}, \code{0-100}).}
 }
 \value{
-A character vector with the density classes if \code{classify = TRUE}, or a numeric vector
-with the relative SDI percentage if \code{classify = FALSE}.
+A character vector with density classes when \code{classify = TRUE}, or a
+numeric vector of relative SDI percentages (\verb{\%}) when \code{classify = FALSE}.
 }
 \description{
-Classifies the Stand Density Index (SDI) into density classes or calculates the relative SDI
-percentage based on USDA thresholds.
+Classifies Stand Density Index (\code{sdi}, dimensionless) into qualitative density
+classes or calculates relative SDI (\verb{\%} of \code{max_sdi}) based on USDA thresholds.
 }
 \details{
-The option \code{classify = TRUE} will use the \code{max_sdi} value to classify the SDI into
-four competitive and growth conditions: low density (<24\%), moderate density (24-35\%),
-high density (34-55\%), and extremely high density (>55\%).
+When \code{classify = TRUE}, relative SDI (\code{(sdi / max_sdi) * 100}, in \verb{\%}) is
+classified into four competitive and growth conditions: low density (\verb{<= 24\%}),
+moderate density (\verb{> 24\%} and \verb{<= 34\%}), high density (\verb{> 34\%} and \verb{<= 55\%}),
+and extremely high density (\verb{> 55\%}).
 }
 \examples{
 ## calculate SDI for a Pinus sylvestris stand (max 990)

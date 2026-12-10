@@ -18,32 +18,38 @@ silv_summary_mortality(
 )
 }
 \arguments{
-\item{data}{A data frame or tibble of tree-level data}
+\item{data}{A \code{data.frame} or \code{tibble} of tree-level data.}
 
-\item{plot_id}{Unquoted column name with the plot identifier}
+\item{plot_id}{Unquoted column name with the plot identifier.}
 
-\item{dead}{Unquoted column name indicating if the tree is dead (e.g., TRUE/FALSE or 1/0)}
+\item{dead}{Unquoted column name indicating whether the tree is dead (\code{TRUE}/\code{FALSE} or \code{1}/\code{0}).}
 
-\item{expan}{Unquoted column name with the expansion factor (trees/ha). If \code{NULL}, it is assumed each row represents 1 tree/ha.}
+\item{expan}{Unquoted column name with the tree expansion factor (\code{trees/ha}).
+If \code{NULL}, each row is assumed to represent \code{1} tree/ha.}
 
-\item{g_ha}{Unquoted column name with the expanded tree basal area per hectare (m^2/ha). If \code{NULL}, \code{diameter} must be provided.}
+\item{g_ha}{Unquoted column name with the expanded tree basal area per hectare
+(\code{m^2/ha}, e.g., \code{g_ha} from \code{\link[=silv_tree_summary]{silv_tree_summary()}}). If \code{NULL}, \code{diameter} must be provided.}
 
-\item{diameter}{Unquoted column name with the diameter (cm). Used to calculate basal area if \code{g_ha} is \code{NULL}.}
+\item{diameter}{Unquoted column name with tree DBH (\code{d}, in \code{cm}). Used to calculate
+expanded basal area (\code{m^2/ha}) if \code{g_ha} is \code{NULL}.}
 
-\item{volume}{Unquoted column name with individual tree volume, optional.}
+\item{volume}{Unquoted column name with individual tree volume (\code{dm^3} or \code{m^3}), optional.}
 
-\item{volume_units}{Character. Units of the individual tree volume (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
+\item{volume_units}{Character. Units of individual tree \code{volume} (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
 
-\item{biomass}{Unquoted column name with individual tree biomass (kg), optional.}
+\item{biomass}{Unquoted column name with individual tree biomass (\code{kg}), optional.}
 
-\item{carbon}{Unquoted column name with individual tree carbon (kg), optional.}
+\item{carbon}{Unquoted column name with individual tree carbon (\code{kg}), optional.}
 }
 \value{
-A tibble with plot-level mortality summaries.
+A \code{tibble} with plot-level mortality summaries (\code{N_alive}/\code{N_dead} in \code{trees/ha},
+\code{G_alive}/\code{G_dead} in \code{m^2/ha}, and optional \code{V_alive}/\code{V_dead} in \code{m^3/ha},
+\code{W_alive}/\code{W_dead} in \code{t/ha}, \code{C_alive}/\code{C_dead} in \code{t/ha}).
 }
 \description{
-Calculates the number of trees, basal area, and optional volume, biomass, and carbon per hectare
-for live and dead trees in a plot.
+Calculates stand density (\code{N}, trees/ha), basal area (\code{G}, \code{m^2/ha}), and optional
+volume (\code{V}, \code{m^3/ha}), biomass (\code{W}, \code{t/ha}), and carbon (\code{C}, \code{t/ha}) per hectare
+partitioned between alive and dead trees in each plot.
 }
 \examples{
 library(dplyr)

@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_basal_area_ha}
 \alias{silv_tree_basal_area_ha}
-\title{Calculate Tree Basal Area per Hectare}
+\title{Calculate tree basal area per hectare (\code{ba_ha} / \code{g_ha})}
 \usage{
 silv_tree_basal_area_ha(
   diameter = NULL,
@@ -12,19 +12,24 @@ silv_tree_basal_area_ha(
 )
 }
 \arguments{
-\item{diameter}{A numeric vector of tree DBH. Optional if \code{basal_area} is provided.}
+\item{diameter}{Numeric vector of tree DBH (\code{d}) in \code{units} (default: \code{cm}).
+Optional if \code{basal_area} is provided.}
 
-\item{basal_area}{A numeric vector of tree basal area in m2. Optional if \code{diameter} is provided.}
+\item{basal_area}{Numeric vector of individual tree basal area (\code{g}) in \code{m^2}.
+Optional if \code{diameter} is provided.}
 
-\item{expansion_factor}{A numeric vector representing the tree expansion factor.}
+\item{expansion_factor}{Numeric vector representing the tree expansion factor
+(\code{expan}, trees/ha represented by each measured tree).}
 
-\item{units}{The units of the diameter (one of \code{mm}, \code{cm}, \code{dm}, or \code{m}).}
+\item{units}{Character. Measurement units of \code{diameter} (\code{"mm"}, \code{"cm"},
+\code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 }
 \value{
-A numeric vector with the basal area per hectare (m2/ha).
+A numeric vector of expanded tree basal area per hectare (\code{g_ha}) in \code{m^2/ha}.
 }
 \description{
-Calculates the tree basal area expanded to hectare.
+Expands individual tree basal area (\code{g}, in \code{m^2}) to stand level per hectare
+(\code{m^2/ha}) using the tree expansion factor (\code{expan}).
 }
 \examples{
 silv_tree_basal_area_ha(diameter = 20, expansion_factor = 127)

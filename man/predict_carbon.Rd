@@ -23,7 +23,7 @@ silv_predict_carbon_auto(
 )
 }
 \arguments{
-\item{biomass}{A numeric vector of predicted biomass (in kg).}
+\item{biomass}{A numeric vector of predicted tree dry biomass (\code{w}, in \code{kg}).}
 
 \item{species}{A character vector of tree species (e.g., \code{"Pinus pinaster"}).}
 
@@ -40,12 +40,12 @@ percentages for aggregate groups like \code{"AGB"}.}
 Default is \code{c("montero-2005", "dieguez-aranda-2009")}.}
 }
 \value{
-For \code{silv_predict_carbon()}: A numeric vector of predicted carbon (in kg).
+For \code{silv_predict_carbon()}: A numeric vector of predicted carbon content (\code{c}, in \code{kg}).
 Returns \code{NA} if the species/component combination is not supported by the model.
 
 For \code{silv_predict_carbon_auto()}: A \code{data.frame} with two columns:
 \itemize{
-\item \code{carbon}: The predicted carbon (in kg).
+\item \code{carbon}: The predicted carbon content (\code{c}, in \code{kg}).
 \item \code{carbon_model}: The model and species level used (e.g., \code{"montero-2005"} or \code{"montero-2005 (genus fallback)"}).
 }
 }

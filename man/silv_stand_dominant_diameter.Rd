@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_dominant_diameter}
 \alias{silv_stand_dominant_diameter}
-\title{Calculates the dominant diameter}
+\title{Calculate stand dominant diameter (\code{d0} / \code{Do})}
 \usage{
 silv_stand_dominant_diameter(
   diameter,
@@ -11,29 +11,32 @@ silv_stand_dominant_diameter(
 )
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{which}{The method to calculate the dominant diameter (see details)}
+\item{which}{Character. Method to calculate dominant diameter: \code{"assman"} (default,
+Assmann's definition) or \code{"weise"}. See Details.}
 }
 \value{
-A numeric vector
+A numeric vector of dominant diameters (\code{d0}) in \code{cm}.
 }
 \description{
-Calculates the dominant diameter using Assman and Friedrich method, or
-Weise method
+Calculates stand dominant diameter (\code{d0} / \code{Do}, in \code{cm}) using the Assmann
+and Friedrich method or the Weise method.
 }
 \details{
-The dominant diameter \eqn{D_0} is the mean diameter of the 100 thickest trees per
-hectare. Therefore, \code{diameter} and \code{ntrees} should be vectors of the same length.
+The dominant diameter \eqn{D_0} (\code{Do}, in \code{cm}) is the mean diameter of dominant
+trees per hectare. Therefore, \code{diameter} (\code{cm}) and \code{ntrees} (\code{trees/ha}) should
+be vectors of the same length.
 \itemize{
-\item \bold{Assman}: calculates the \eqn{D_0} as the mean diameter of the 100 thickest
-trees per hectare
-\item \bold{Weise}: calculates the \eqn{D_0} as the quadratic mean diameter of the
-20\% thickest trees per hectare
+\item \bold{Assmann} (\code{which = "assman"}): calculates \eqn{D_0} as the mean diameter
+of the 100 thickest trees per hectare.
+\item \bold{Weise} (\code{which = "weise"}): calculates \eqn{D_0} as the quadratic mean
+diameter of the 20\% thickest trees per hectare.
 }
 }
 \examples{

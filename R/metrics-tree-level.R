@@ -1,15 +1,17 @@
 
 
-#' Classify diameters in classes
+#' Classify diameters into diameter classes
 #'
-#' Classifies the measured diameters into classes of a specified length
+#' Classifies measured diameters at breast height (DBH, `d`) into diameter classes
+#' (`dclass`) of a specified width.
 #'
 #' @template diameter
 #' @template dclass_params
-#' @param return_intervals If FALSE, it returns the intervals. Otherwise (the
-#'    default), it returns the class center
+#' @param return_intervals Logical. If `FALSE` (the default), returns numeric
+#'   class centers in `cm`. If `TRUE`, returns a factor of class intervals.
 #'
-#' @return A numeric vector
+#' @return A numeric vector of class centers (`dclass`) in `cm`, or a factor of
+#'   class intervals if `return_intervals = TRUE`.
 #' @export
 #'
 #' @examples
@@ -85,14 +87,16 @@ silv_tree_dclass <- function(
 
 
 
-#' Calculates Basal Area
+#' Calculate individual tree basal area (`g`)
 #'
-#' Calculates Basal Area in square meters.
+#' Calculates the cross-sectional trunk area (`g`) at breast height (1.30 m) in
+#' square meters (`m^2`) for individual trees.
 #'
 #' @template diameter
-#' @param units The units of the diameter (one of `mm`, `cm`, `dm`, or `m`)
+#' @param units Character. Measurement units of `diameter` (`"mm"`, `"cm"`,
+#'   `"dm"`, or `"m"`). Default is `"cm"`.
 #'
-#' @return A numeric vector
+#' @return A numeric vector of individual tree basal areas (`g`) in `m^2`.
 #' @export
 #'
 #' @details
@@ -133,27 +137,27 @@ silv_tree_basal_area <- function(
 
 
 
-#' Calculate Tree Volume
+#' Calculate individual tree or log volume (`v`)
 #'
-#' This function calculates the volume of a tree or logs using different formulas:
-#' Pressler, Huber, Smalian, and Newton. The appropriate diameter and height
-#' parameters must be provided depending on the selected formula.
+#' Calculates the stem or log volume in cubic meters (`m^3`) using Pressler,
+#' Huber, Smalian, or Newton formulas.
 #'
-#' @param diameter_base A numeric vector. The diameter at the base of the tree
-#' (required for Pressler, Smalian, and Newton formulas).
-#' @param diameter_top A numeric vector. The diameter at the top of the tree
-#' (required for Smalian and Newton formulas).
-#' @param diameter_center A numeric vector. The diameter at the center of the
-#' tree (required for Huber and Newton formulas).
-#' @param diameter A numeric vector. The diameter at breast height (used in
-#' Pressler formula if provided instead of `diameter_base`).
-#' @param height A numeric vector. The tree or log height (required for all formulas).
-#' @param formula Character. The volume formula to use. Options: `"pressler"`,
-#' `"huber"`, `"smalian"`, `"newton"`. Default is `"pressler"`.
-#' @param ntrees A numeric vector with number of trees of the same dimensions.
-#' Default is 1.
+#' @param diameter_base Numeric vector of base diameters in `cm` (required for
+#'   `"pressler"` if `diameter` is not supplied, `"smalian"`, and `"newton"`).
+#' @param diameter_top Numeric vector of top diameters in `cm` (required for
+#'   `"smalian"` and `"newton"`).
+#' @param diameter_center Numeric vector of mid-section diameters in `cm`
+#'   (required for `"huber"` and `"newton"`).
+#' @param diameter Numeric vector of diameters at breast height (DBH, `d`) in
+#'   `cm` (used by `"pressler"` when `diameter_base` is not supplied).
+#' @param height Numeric vector of tree or log heights (`h`) in `m` (required for
+#'   all formulas; for `"pressler"`, the Pressler directrix height in `m`).
+#' @param formula Character. Volume formula to use: `"pressler"` (default),
+#'   `"huber"`, `"smalian"`, or `"newton"`.
+#' @param ntrees Numeric vector with the number of trees of the same dimensions
+#'   (`N`). Defaults to `1` if `NULL`.
 #'
-#' @return A numeric value representing the tree volume.
+#' @return A numeric vector of volumes (`v`) in `m^3`.
 #' @examples
 #' silv_tree_volume(diameter_base = 30, height = 20, formula = "pressler")
 #' silv_tree_volume(diameter_center = 25, height = 15, formula = "huber")
@@ -227,17 +231,20 @@ silv_tree_volume <- function(
 }
 
 
-#' Calculate Mean DBH or derive it from Perimeter
+#' Calculate mean DBH (`d`) or derive it from circumference
 #'
-#' Calculates the mean diameter at breast height (DBH) from two perpendicular
-#' measurements or derives it from the perimeter.
+#' Calculates the arithmetic mean diameter at breast height (DBH, `d`) from two
+#' perpendicular cross-caliper measurements (`dbh_1`, `dbh_2`), or derives DBH
+#' from trunk circumference at 1.30 m (`perimeter`).
 #'
-#' @param dbh1 A numeric vector with the first DBH measurement.
-#' @param dbh2 A numeric vector with the second DBH measurement.
-#' @param perimeter A numeric vector with the perimeter measurement.
-#' @param units The units of the inputs (one of `mm`, `cm`, `dm`, or `m`).
+#' @param dbh1 Numeric vector with the first caliper DBH measurement (`d_1`, e.g., in `cm`).
+#' @param dbh2 Numeric vector with the second perpendicular caliper DBH measurement (`d_2`, e.g., in `cm`).
+#' @param perimeter Numeric vector with trunk circumference at 1.30 m (e.g., in `cm`).
+#' @param units Character. Measurement units of inputs (`"mm"`, `"cm"`, `"dm"`,
+#'   or `"m"`). Kept for interface consistency; output is returned in the same
+#'   units as the input.
 #'
-#' @return A numeric vector with the mean DBH.
+#' @return A numeric vector with the mean DBH (`d`) in the same units as the inputs.
 #' @export
 #'
 #' @examples
@@ -265,12 +272,15 @@ silv_tree_mean_dbh <- function(
   cli::cli_abort("You must provide either {.arg perimeter} or both {.arg dbh1} and {.arg dbh2}.")
 }
 
-#' Calculate Tree Circumference
+#' Calculate normal trunk circumference
+#'
+#' Computes the normal trunk circumference (`diameter * pi`) at breast height (1.30 m).
 #'
 #' @template diameter
-#' @param units The units of the diameter (one of `mm`, `cm`, `dm`, or `m`).
+#' @param units Character. Measurement units of `diameter` (`"mm"`, `"cm"`,
+#'   `"dm"`, or `"m"`). Output is returned in the same units as `diameter`.
 #'
-#' @return A numeric vector with the circumference in the same units.
+#' @return A numeric vector of normal circumferences in the same units as `diameter` (default: `cm`).
 #' @export
 #'
 #' @examples
@@ -283,16 +293,21 @@ silv_tree_circumference <- function(
   return(diameter * pi)
 }
 
-#' Calculate Tree Basal Area per Hectare
+#' Calculate tree basal area per hectare (`ba_ha` / `g_ha`)
 #'
-#' Calculates the tree basal area expanded to hectare.
+#' Expands individual tree basal area (`g`, in `m^2`) to stand level per hectare
+#' (`m^2/ha`) using the tree expansion factor (`expan`).
 #'
-#' @param diameter A numeric vector of tree DBH. Optional if `basal_area` is provided.
-#' @param basal_area A numeric vector of tree basal area in m2. Optional if `diameter` is provided.
-#' @param expansion_factor A numeric vector representing the tree expansion factor.
-#' @param units The units of the diameter (one of `mm`, `cm`, `dm`, or `m`).
+#' @param diameter Numeric vector of tree DBH (`d`) in `units` (default: `cm`).
+#'   Optional if `basal_area` is provided.
+#' @param basal_area Numeric vector of individual tree basal area (`g`) in `m^2`.
+#'   Optional if `diameter` is provided.
+#' @param expansion_factor Numeric vector representing the tree expansion factor
+#'   (`expan`, trees/ha represented by each measured tree).
+#' @param units Character. Measurement units of `diameter` (`"mm"`, `"cm"`,
+#'   `"dm"`, or `"m"`). Default is `"cm"`.
 #'
-#' @return A numeric vector with the basal area per hectare (m2/ha).
+#' @return A numeric vector of expanded tree basal area per hectare (`g_ha`) in `m^2/ha`.
 #' @export
 #'
 #' @examples
@@ -317,19 +332,21 @@ silv_tree_basal_area_ha <- function(
   return(basal_area * expansion_factor)
 }
 
-#' Calculate Basal Area Larger (BAL)
+#' Calculate Basal Area of Larger trees (`bal`)
 #'
-#' Calculates the Basal Area Larger (BAL) for each tree in each plot.
+#' Calculates the Basal Area of Larger trees (`bal`, in `m^2/ha`) for each tree
+#' within each plot, i.e., the cumulative expanded basal area of trees strictly
+#' larger in DBH than the subject tree.
 #'
-#' @param data A data frame containing tree measurements.
+#' @param data A data frame containing tree-level measurements.
 #' @param plot_id Unquoted column name with the plot identifier.
-#' @param tree_id Unquoted column name with the tree identifier.
-#' @param diameter Unquoted column name with the DBH (optional).
-#' @param expansion_factor Unquoted column name with the expansion factor (optional).
-#' @param basal_area_ha Unquoted column name with the basal area per hectare. If provided, `diameter` and `expansion_factor` are ignored.
-#' @param units The units of the diameter.
+#' @param tree_id Unquoted column name with the unique tree identifier within the plot.
+#' @param diameter Unquoted column name with tree DBH (`d`, default in `cm`). Optional if `basal_area_ha` is supplied.
+#' @param expansion_factor Unquoted column name with the tree expansion factor (`expan`, trees/ha). Optional if `basal_area_ha` is supplied.
+#' @param basal_area_ha Unquoted column name with already expanded tree basal area (`g_ha`, in `m^2/ha`). If provided, `expansion_factor` is ignored and `diameter` is only used for sorting.
+#' @param units Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or `"m"`). Default is `"cm"`.
 #'
-#' @return A numeric vector with the BAL for each tree. 
+#' @return A numeric vector with `bal` values in `m^2/ha` for each tree.
 #' @export
 #'
 #' @importFrom rlang enquo as_name !! sym quo_is_null
@@ -391,13 +408,15 @@ silv_tree_bal <- function(
   return(res)
 }
 
-#' Calculate Basal Area Smaller (BAS)
+#' Calculate Basal Area of Smaller trees (`bas`)
 #'
-#' Calculates the Basal Area Smaller (BAS) for each tree in each plot.
+#' Calculates the Basal Area of Smaller trees (`bas`, in `m^2/ha`) for each tree
+#' within each plot, i.e., the cumulative expanded basal area of trees smaller
+#' in DBH than the subject tree.
 #'
 #' @inheritParams silv_tree_bal
 #'
-#' @return A numeric vector with the BAS for each tree.
+#' @return A numeric vector with `bas` values in `m^2/ha` for each tree.
 #' @export
 silv_tree_bas <- function(
   data,
@@ -450,14 +469,18 @@ silv_tree_bas <- function(
   return(res)
 }
 
-#' Calculate Tree Slenderness
+#' Calculate individual tree slenderness coefficient
 #'
-#' @param diameter A numeric vector of tree DBH.
-#' @param height A numeric vector of tree height.
-#' @param d_units Units of the diameter.
-#' @param h_units Units of the height.
+#' Computes the individual tree slenderness coefficient (`h / d`) after
+#' converting `height` and `diameter` to the same length unit (`cm`).
 #'
-#' @return A numeric vector with the tree slenderness.
+#' @param diameter Numeric vector of tree DBH (`d`, default in `cm`).
+#' @param height Numeric vector of total tree height (`h`, default in `m`).
+#' @param d_units Character. Units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or `"m"`). Default is `"cm"`.
+#' @param h_units Character. Units of `height` (`"mm"`, `"cm"`, `"dm"`, or `"m"`). Default is `"m"`.
+#'
+#' @return A numeric vector of dimensionless slenderness ratios (`h_cm / d_cm`,
+#'   numerically equivalent to `(h_m / d_cm) * 100`).
 #' @export
 #'
 #' @examples
@@ -490,17 +513,22 @@ silv_tree_slenderness <- function(
   return(h_cm / d_cm)
 }
 
-#' Calculate Tree Expansion Factor
+#' Calculate tree expansion factor (`expan`)
 #'
-#' Calculates the tree expansion factor according to the plot type (fixed area or SNFI concentric plots).
+#' Calculates the tree expansion factor (`expan`, number of trees per hectare
+#' represented by each sampled tree) for fixed-area plots or Spanish National
+#' Forest Inventory (SNFI) concentric circular plots.
 #'
-#' @param type Plot type, either `"fixed_area"` or `"snfi"`.
-#' @param plot_area Plot area (required for `"fixed_area"`).
-#' @param diameter Tree DBH (required for `"snfi"`).
-#' @param d_units Units of the diameter.
-#' @param a_units Units of the plot area (one of `m2` or `ha`).
+#' @param type Character. Plot sampling design: `"fixed_area"` (default) or `"snfi"`.
+#' @param plot_area Numeric vector with plot surface area in `m^2` (or `ha` if
+#'   `a_units = "ha"`). Required when `type = "fixed_area"`.
+#' @param diameter Numeric vector of tree DBH (`d`, default in `cm`). Required
+#'   when `type = "snfi"`, where concentric subplot radii are 5 m (`7.5 <= d < 12.5` cm),
+#'   10 m (`12.5 <= d < 22.5` cm), 15 m (`22.5 <= d < 42.5` cm), and 25 m (`d >= 42.5` cm).
+#' @param d_units Character. Units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or `"m"`). Default is `"cm"`.
+#' @param a_units Character. Units of `plot_area` (`"m2"` or `"ha"`). Default is `"m2"`.
 #'
-#' @return A numeric vector with the expansion factor.
+#' @return A numeric vector with the tree expansion factor (`expan`, in `trees/ha`).
 #' @export
 #'
 #' @examples
@@ -546,17 +574,25 @@ silv_tree_expansion_factor <- function(
   }
 }
 
-#' Calculate Relative and Absolute Tree Coordinates
+#' Calculate relative and absolute tree coordinates
 #'
-#' @param distance Distance from plot center.
-#' @param bearing Bearing from plot center.
-#' @param x_center Plot center X coordinate (optional).
-#' @param y_center Plot center Y coordinate (optional).
-#' @param dist_units Units of the distance (one of `mm`, `cm`, `dm`, `m`).
-#' @param bearing_units Units of the bearing (`degree`, `grad`, `radian`).
+#' Converts polar plot measurements (horizontal `distance` and clockwise
+#' azimuthal `bearing` from North) into Cartesian coordinates (`x_rel`, `y_rel`)
+#' relative to the plot center, and optionally into absolute coordinates
+#' (`x_abs`, `y_abs`) when `x_center` and `y_center` are supplied.
 #'
-#' @return A data frame with relative coordinates (`x_rel`, `y_rel`) and, if plot 
-#' centers are provided, absolute coordinates (`x_abs`, `y_abs`).
+#' @param distance Numeric vector of horizontal distances from plot center to tree
+#'   (default in `m`).
+#' @param bearing Numeric vector of clockwise azimuthal bearings measured from North
+#'   (`0` = North, `90` deg / `100` grad = East).
+#' @param x_center Numeric scalar or vector with plot center X coordinate (e.g., UTM Easting in `m`), optional.
+#' @param y_center Numeric scalar or vector with plot center Y coordinate (e.g., UTM Northing in `m`), optional.
+#' @param dist_units Character. Units of `distance` (`"mm"`, `"cm"`, `"dm"`, or `"m"`). Default is `"m"`.
+#' @param bearing_units Character. Angular units of `bearing`: `"grad"` (centesimal gradians, 0–400, default),
+#'   `"degree"` (0–360), or `"radian"` (0–2*pi).
+#'
+#' @return A `tibble` with relative Cartesian coordinates (`x_rel`, `y_rel`, in `m`)
+#'   and, if `x_center` and `y_center` are provided, absolute coordinates (`x_abs`, `y_abs`, in `m`).
 #' @export
 #' @importFrom tibble tibble
 #'
@@ -601,12 +637,15 @@ silv_tree_coordinates <- function(
   return(res)
 }
 
-#' Calculate Tree Crown Ratio
+#' Calculate live crown ratio (`cr`)
 #'
-#' @param height Total tree height.
-#' @param height_base_crown Height to the base of the live crown.
+#' Computes the individual tree live crown ratio as `(height - height_base_crown) / height`.
 #'
-#' @return A numeric vector with the crown ratio.
+#' @param height Numeric vector of total tree heights (`h`) in `m`.
+#' @param height_base_crown Numeric vector of heights to the base of the live crown (`hcb`) in `m`.
+#'
+#' @return A numeric vector of dimensionless live crown ratios in `[0, 1]`
+#'   (multiply by `100` to express as percentage).
 #' @export
 #'
 #' @examples

@@ -20,14 +20,14 @@ ModelHD <- S7::new_class(
 #' Estimates total tree height (m) using height-diameter (h-d) equations. Currently, only models developed 
 #' for Spain are available.
 #'
-#' @param diameter Numeric vector with diameters in cm (DBH).
-#' @param model A ModelHD object. An object configured via the \code{eq_hd_*()} family of functions.
-#' Defaults to \code{eq_hd_vazquez_veloso_2025("All the species")}.
-#' @param quiet A logical value. If TRUE, suppresses any informational messages.
+#' @param diameter Numeric vector of tree diameters at breast height (DBH, `d`) in `cm`.
+#' @param model A `ModelHD` object configured via the `eq_hd_*()` family of functions.
+#'   Defaults to `eq_hd_vazquez_veloso_2025("All the species")`.
+#' @param quiet Logical. If `TRUE`, suppresses informational messages.
 #'
 #' @details
-#' The function estimates total tree height (in meters) using diameter at breast height (in centimeters), 
-#' and may require additional information depending on the specific model. See each model’s documentation for details.
+#' The function estimates total tree height (`h`, in `m`) using diameter at breast height (`d`, in `cm`), 
+#' and may require additional information depending on the specific model. See each model's documentation for details.
 #' 
 #' @references References for the models available:
 #' - **[eq_hd_vazquez_veloso_2025()]**: Vázquez-Veloso, A., Yang, S.-I., Bullock, B.P., Bravo, F., 2025. One model to rule them all: 
@@ -110,7 +110,7 @@ silv_predict_height <- function(diameter,
 #' species. It can be a column name if all the species are included in this model.
 #' See Details for available species. If not specified, it takes the value "All the species", which corresponds 
 #' to a generic model applicable to all species.
-#' @param bioregion The biogeopgrahic region of the species. Available options are:
+#' @param bioregion The biogeographic region of the species. Available options are:
 #' \code{mediterranean}, \code{atlantic}, \code{alpine}, and \code{macaronesian}. If not specified,
 #' it takes the value \code{mediterranean}, which is the most common region in Spain. You can check the 
 #' distribution of regions here: https://ars.els-cdn.com/content/image/1-s2.0-S037811272500489X-gr1.jpg

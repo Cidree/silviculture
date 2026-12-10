@@ -2,22 +2,24 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_qmean_diameter}
 \alias{silv_stand_qmean_diameter}
-\title{Calculates the quadratic mean diameter (QMD)}
+\title{Calculate quadratic mean diameter (\code{dg})}
 \usage{
 silv_stand_qmean_diameter(diameter, ntrees = NULL)
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 }
 \value{
-A numeric vector
+A numeric vector of quadratic mean diameters (\code{dg}) in \code{cm}.
 }
 \description{
-Calculates the quadratic mean diameter (QMD)
+Computes the stand quadratic mean diameter (\code{dg}, in \code{cm}), optionally
+weighted by tree counts or trees per hectare (\code{ntrees}).
 }
 \examples{
 ## calculate dg for inventory data grouped by plot_id and species
