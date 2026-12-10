@@ -14,7 +14,7 @@ authors:
 repository-code: "https://github.com/Cidree/silviculture"
 url: "https://cidree.github.io/silviculture/"
 license: GPL-3.0-or-later
-version: 0.2.0
+version: 0.3.0
 references:
   - type: generic
     title: "silviculture: An R Package for Forest Inventory and Silvicultural Workflows"
