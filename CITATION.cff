@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "silviculture: Utility Functions for Forest Inventory and Silviculture"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Adrián
+    family-names: Cidre González
+    email: adrian.cidre@gmail.com
+    orcid: "https://orcid.org/0000-0002-3310-3052"
+  - given-names: Aitor
+    family-names: Vázquez Veloso
+    email: aitor.vazquez.veloso@uva.es
+    orcid: "https://orcid.org/0000-0003-0227-506X"
+repository-code: "https://github.com/Cidree/silviculture"
+url: "https://cidree.github.io/silviculture/"
+license: GPL-3.0-or-later
+version: 0.2.0
+references:
+  - type: generic
+    title: "silviculture: An R Package for Forest Inventory and Silvicultural Workflows"
+    authors:
+      - given-names: Adrián
+        family-names: Cidre-González
+        orcid: "https://orcid.org/0000-0002-3310-3052"
+      - given-names: Aitor
+        family-names: Vázquez-Veloso
+        orcid: "https://orcid.org/0000-0003-0227-506X"
+    year: 2025
+    doi: "10.13140/RG.2.2.28098.75205"
+    publisher:
+      name: ResearchGate

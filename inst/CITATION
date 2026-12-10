@@ -1,18 +1,39 @@
 citHeader("To cite silviculture in publications use:")
 
+year <- sub("-.*", "", meta$Date)
+if (length(year) == 0L || !nzchar(year)) {
+  year <- format(Sys.Date(), "%Y")
+}
+note <- sprintf("R package version %s", meta$Version)
+
 bibentry(
-  bibtype  = "Manual",
-  title    = "silviculture: R package silviculture",
-  author   = person("Adrián", "Cidre-González", 
-                    email = "adrian.cidre@gmail.com",
-                    role = c("aut", "cre"),
-                    comment = c(ORCID = "0000-0002-3310-3052")),
-  year     = "2025",
-  note     = "R package version 0.1.0",
-  url      = "https://github.com/Cidree/silviculture",
-  
-  textVersion = paste("Cidre-González, A. (2025).",
-                     "silviculture: R package silviculture.",
-                     "R package version 0.1.0.",
-                     "https://github.com/Cidree/silviculture")
+  bibtype = "Manual",
+  title   = "silviculture: Utility Functions for Forest Inventory and Silviculture",
+  author  = c(
+    person("Adrián", "Cidre González",
+           email = "adrian.cidre@gmail.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3310-3052")),
+    person("Aitor", "Vázquez Veloso",
+           email = "aitor.vazquez.veloso@uva.es",
+           role = "aut",
+           comment = c(ORCID = "0000-0003-0227-506X"))
+  ),
+  year    = year,
+  note    = note,
+  url     = "https://cidree.github.io/silviculture/"
+)
+
+bibentry(
+  bibtype      = "Misc",
+  title        = "silviculture: An R Package for Forest Inventory and Silvicultural Workflows",
+  author       = c(
+    person("Adrián", "Cidre-González",
+           comment = c(ORCID = "0000-0002-3310-3052")),
+    person("Aitor", "Vázquez-Veloso",
+           comment = c(ORCID = "0000-0003-0227-506X"))
+  ),
+  year         = "2025",
+  howpublished = "Poster, ResearchGate",
+  doi          = "10.13140/RG.2.2.28098.75205"
 )

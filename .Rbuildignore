@@ -20,3 +20,4 @@ internal-data/*
 ^inst/volume/SNFI4_volume_coefficients$
 ^inst/volume/SFNI4_volume_equations\.py$
 ^inst/volume/volume_equations\.xlsx$
+^CITATION\.cff$
