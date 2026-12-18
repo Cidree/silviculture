@@ -17,16 +17,16 @@ silv_predict_height(
 
 - diameter:
 
-  Numeric vector with diameters in cm (DBH).
+  Numeric vector of tree diameters at breast height (DBH, `d`) in `cm`.
 
 - model:
 
-  A ModelHD object. An object configured via the `eq_hd_*()` family of
-  functions. Defaults to `eq_hd_vazquez_veloso_2025("All the species")`.
+  A `ModelHD` object configured via the `eq_hd_*()` family of functions.
+  Defaults to `eq_hd_vazquez_veloso_2025("All the species")`.
 
 - quiet:
 
-  A logical value. If TRUE, suppresses any informational messages.
+  Logical. If `TRUE`, suppresses informational messages.
 
 ## Value
 
@@ -34,9 +34,9 @@ A numeric vector with predicted heights (m).
 
 ## Details
 
-The function estimates total tree height (in meters) using diameter at
-breast height (in centimeters), and may require additional information
-depending on the specific model. See each model’s documentation for
+The function estimates total tree height (`h`, in `m`) using diameter at
+breast height (`d`, in `cm`), and may require additional information
+depending on the specific model. See each model's documentation for
 details.
 
 ## References

@@ -1,7 +1,9 @@
-# Calculates the Site Factor (SF)
+# Calculate Site Factor / Stand Form (`SF`)
 
-The site factor is a variable used in growth equations based on the
-dominant height and dominant dbh.
+Computes the Site Factor (`SF`, also known as Stand Form, in `m`), a
+diameter-height based site quality index used in growth models for
+mixed, uneven-aged, or unknown-age stands, following Aguirre et al.
+(2022).
 
 ## Usage
 
@@ -13,24 +15,29 @@ silv_site_factor(species, d0, h0)
 
 - species:
 
-  Character vector. Scientific names of the tree species.
+  Character vector of scientific names of the tree species (e.g.,
+  `"Pinus sylvestris"`).
 
 - d0:
 
-  Numeric vector. Dominant diameter.
+  Numeric vector of stand dominant diameters (`Do`) in `cm`.
 
 - h0:
 
-  Numeric vector. Dominant height.
+  Numeric vector of stand dominant heights (`Ho`) in `m`.
 
 ## Value
 
-A numeric vector representing the Site Factor. `NA` for unsupported
-species.
+A numeric vector representing the Site Factor (`SF`, expected dominant
+height in `m` at reference diameter `d_ref`), or `NA_real_` for
+unsupported species.
 
 ## References
 
-Aguirre, A., et al. (2022).
+Aguirre, A., Moreno-Fernández, D., Alberdi, I., Hernández, L., Adame,
+P., Cañellas, I., & Montes, F. (2022). Mapping forest site quality at
+national level. Forest Ecology and Management, 508, 120043.
+[doi:10.1016/j.foreco.2022.120043](https://doi.org/10.1016/j.foreco.2022.120043)
 
 ## Examples
 

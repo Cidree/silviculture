@@ -1,6 +1,7 @@
-# Calculate Tree Slenderness
+# Calculate individual tree slenderness coefficient
 
-Calculate Tree Slenderness
+Computes the individual tree slenderness coefficient (`h / d`) after
+converting `height` and `diameter` to the same length unit (`cm`).
 
 ## Usage
 
@@ -12,23 +13,26 @@ silv_tree_slenderness(diameter, height, d_units = "cm", h_units = "m")
 
 - diameter:
 
-  A numeric vector of tree DBH.
+  Numeric vector of tree DBH (`d`, default in `cm`).
 
 - height:
 
-  A numeric vector of tree height.
+  Numeric vector of total tree height (`h`, default in `m`).
 
 - d_units:
 
-  Units of the diameter.
+  Character. Units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or `"m"`).
+  Default is `"cm"`.
 
 - h_units:
 
-  Units of the height.
+  Character. Units of `height` (`"mm"`, `"cm"`, `"dm"`, or `"m"`).
+  Default is `"m"`.
 
 ## Value
 
-A numeric vector with the tree slenderness.
+A numeric vector of dimensionless slenderness ratios (`h_cm / d_cm`,
+numerically equivalent to `(h_m / d_cm) * 100`).
 
 ## Examples
 

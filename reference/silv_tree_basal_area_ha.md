@@ -1,6 +1,7 @@
-# Calculate Tree Basal Area per Hectare
+# Calculate tree basal area per hectare (`ba_ha` / `g_ha`)
 
-Calculates the tree basal area expanded to hectare.
+Expands individual tree basal area (`g`, in `m^2`) to stand level per
+hectare (`m^2/ha`) using the tree expansion factor (`expan`).
 
 ## Usage
 
@@ -17,24 +18,28 @@ silv_tree_basal_area_ha(
 
 - diameter:
 
-  A numeric vector of tree DBH. Optional if `basal_area` is provided.
+  Numeric vector of tree DBH (`d`) in `units` (default: `cm`). Optional
+  if `basal_area` is provided.
 
 - basal_area:
 
-  A numeric vector of tree basal area in m2. Optional if `diameter` is
-  provided.
+  Numeric vector of individual tree basal area (`g`) in `m^2`. Optional
+  if `diameter` is provided.
 
 - expansion_factor:
 
-  A numeric vector representing the tree expansion factor.
+  Numeric vector representing the tree expansion factor (`expan`,
+  trees/ha represented by each measured tree).
 
 - units:
 
-  The units of the diameter (one of `mm`, `cm`, `dm`, or `m`).
+  Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Default is `"cm"`.
 
 ## Value
 
-A numeric vector with the basal area per hectare (m2/ha).
+A numeric vector of expanded tree basal area per hectare (`g_ha`) in
+`m^2/ha`.
 
 ## Examples
 

@@ -1,6 +1,7 @@
-# Calculates the quadratic mean diameter (QMD)
+# Calculate quadratic mean diameter (`dg`)
 
-Calculates the quadratic mean diameter (QMD)
+Computes the stand quadratic mean diameter (`dg`, in `cm`), optionally
+weighted by tree counts or trees per hectare (`ntrees`).
 
 ## Usage
 
@@ -12,17 +13,18 @@ silv_stand_qmean_diameter(diameter, ntrees = NULL)
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 ## Value
 
-A numeric vector
+A numeric vector of quadratic mean diameters (`dg`) in `cm`.
 
 ## Examples
 

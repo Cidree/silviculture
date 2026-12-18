@@ -86,12 +86,12 @@ eq_biomass_cudjoe_2024("mixed", "AGB")
 #>  @ equation  : chr "cudjoe-2024"
 #>  @ species   : chr "Pinus sylvestris x Quercus petraea"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  3 obs. of  2 variables:
+#>  @ expression: 'data.frame': 3 obs. of  2 variables:
 #>  .. $ expression: chr  "0.1714*(-1) + 0.2388 * h" "0.7843 + 0.0952 * h" "1.8675*(-1) + 0.1974 * h"
 #>  .. $ species   : chr  "Pinus sylvestris x Quercus petraea" "Pinus sylvestris x Quercus petraea" "Pinus sylvestris x Quercus petraea"
 #>  @ url       : chr "https://doi.org/10.1016/j.scitotenv.2024.176061"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 4
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 4
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:3] "stem" "thick branches" "medium branches and small branches"
 #>  .. $ r2         : num [1:3] NA NA NA

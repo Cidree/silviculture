@@ -76,13 +76,13 @@ silv_sample_size(
 #> ℹ A minimum of 18 inventory plots are needed for a maximum sampling error of 5% (95% CI [35.08, 38.77]).
 #> ℹ The sampling effort will be 1.2 plots/ha
 #> ℹ Note that these calculations assume that you will do a simple random sampling
-#> <silviculture::SampleSize>
-#>  @ sampling_res :List of 4
+#> <silviculture::SimpleSampleSize>
+#>  @ sampling_res : List of 4
 #>  .. $ min_plots      : num 18
 #>  .. $ ci_lo          : num 35.1
 #>  .. $ ci_up          : num 38.8
 #>  .. $ sampling_effort: num 1.2
-#>  @ sampling_opts:List of 5
+#>  @ sampling_opts: List of 5
 #>  .. $ pilot_plots: num [1:4] 33 37.5 42 35.2
 #>  .. $ plot_size  : num 625
 #>  .. $ total_area : num 150000

@@ -30,7 +30,7 @@ eq_hd_vazquez_veloso_2025(
 
 - bioregion:
 
-  The biogeopgrahic region of the species. Available options are:
+  The biogeographic region of the species. Available options are:
   `mediterranean`, `atlantic`, `alpine`, and `macaronesian`. If not
   specified, it takes the value `mediterranean`, which is the most
   common region in Spain. You can check the distribution of regions

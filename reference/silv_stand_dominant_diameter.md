@@ -1,7 +1,7 @@
-# Calculates the dominant diameter
+# Calculate stand dominant diameter (`d0` / `Do`)
 
-Calculates the dominant diameter using Assman and Friedrich method, or
-Weise method
+Calculates stand dominant diameter (`d0` / `Do`, in `cm`) using the
+Assmann and Friedrich method or the Weise method.
 
 ## Usage
 
@@ -17,33 +17,35 @@ silv_stand_dominant_diameter(
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - which:
 
-  The method to calculate the dominant diameter (see details)
+  Character. Method to calculate dominant diameter: `"assman"` (default,
+  Assmann's definition) or `"weise"`. See Details.
 
 ## Value
 
-A numeric vector
+A numeric vector of dominant diameters (`d0`) in `cm`.
 
 ## Details
 
-The dominant diameter \\D_0\\ is the mean diameter of the 100 thickest
-trees per hectare. Therefore, `diameter` and `ntrees` should be vectors
-of the same length.
+The dominant diameter \\D_0\\ (`Do`, in `cm`) is the mean diameter of
+dominant trees per hectare. Therefore, `diameter` (`cm`) and `ntrees`
+(`trees/ha`) should be vectors of the same length.
 
-- **Assman**: calculates the \\D_0\\ as the mean diameter of the 100
-  thickest trees per hectare
+- **Assmann** (`which = "assman"`): calculates \\D_0\\ as the mean
+  diameter of the 100 thickest trees per hectare.
 
-- **Weise**: calculates the \\D_0\\ as the quadratic mean diameter of
-  the 20% thickest trees per hectare
+- **Weise** (`which = "weise"`): calculates \\D_0\\ as the quadratic
+  mean diameter of the 20% thickest trees per hectare.
 
 ## Examples
 

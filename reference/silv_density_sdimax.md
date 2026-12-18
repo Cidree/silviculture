@@ -1,8 +1,8 @@
-# Calculates the Maximum Stand Density Index (SDImax)
+# Calculate Maximum Stand Density Index (`SDImax`)
 
-The Maximum Stand Density Index (SDImax) represents the maximum stand
-carrying capacity, calculated using coefficients from Rodríguez de Prado
-(2020) by default.
+Computes the Maximum Stand Density Index (`SDImax`, dimensionless),
+representing maximum stand carrying capacity, using coefficients from
+Rodríguez de Prado (2020) by default.
 
 ## Usage
 
@@ -19,28 +19,30 @@ silv_density_sdimax(
 
 - species:
 
-  Character vector. Scientific names of the tree species.
+  Character vector of scientific names of the tree species.
 
 - model:
 
-  Character. The source article or model database (default is
+  Character. Source article or model database (default is
   `"rodriguez-prado-2020"`).
 
 - climatic_model:
 
-  Character. The specific climate-dependent model name (e.g. `"P1"`,
+  Character. Specific climate-dependent model name (e.g., `"P1"`,
   `"MXT3"`). Required if `clim_value` is provided, and must not be
   `"basic"`.
 
 - clim_value:
 
-  Numeric vector. Values of the climatic variable corresponding to the
-  selected climate model. If `NULL` (default), the reference model
-  (`"basic"`) is calculated.
+  Numeric vector of climatic variable values corresponding to
+  `climatic_model` (units depend on the selected climatic predictor in
+  [sdimax_models](https://cidree.github.io/silviculture/reference/sdimax_models.md)).
+  If `NULL` (default), the reference model (`"basic"`) is computed.
 
 ## Value
 
-A numeric vector representing the SDImax for each species.
+A numeric vector representing the dimensionless `SDImax` for each
+species.
 
 ## Details
 

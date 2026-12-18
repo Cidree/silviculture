@@ -1,6 +1,7 @@
-# Calculates number of trees per hectare
+# Calculate number of trees per hectare (`N`)
 
-Calculates number of trees per hectare for a given plot size and shape
+Calculates stand density (`N`, in `trees/ha`) from tree counts in a
+sampling plot of a given size and shape.
 
 ## Usage
 
@@ -12,20 +13,23 @@ silv_density_ntrees_ha(ntrees, plot_size, plot_shape = "circular")
 
 - ntrees:
 
-  A numeric vector representing the number of trees in a sampling plot
+  Numeric vector representing the number of measured trees in a sampling
+  plot.
 
 - plot_size:
 
-  A numeric vector of length one for circular radius in meters; or a
-  numeric vector of length two for each side of a rectangular plot shape
+  Numeric vector of length 1 giving the radius in `m` for `"circular"`
+  plots, or numeric vector of length 2 giving the side lengths in `m`
+  for `"rectangular"` plots.
 
 - plot_shape:
 
-  The shape of the sampling plot. Either `circular` or `rectangular`
+  Character string specifying the sampling plot geometry. Either
+  `"circular"` or `"rectangular"`.
 
 ## Value
 
-A numeric vector
+A numeric vector of stand density (`N`) in `trees/ha`.
 
 ## Examples
 

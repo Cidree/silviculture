@@ -1,6 +1,6 @@
-# Calculates Lorey's Height
+# Calculate Lorey's mean height (`h_lorey` / `hL`)
 
-Tree's mean height weighted by basal area
+Calculates the stand mean height weighted by basal area (`h_L`, in `m`).
 
 ## Usage
 
@@ -12,21 +12,23 @@ silv_stand_lorey_height(height, g, ntrees = NULL)
 
 - height:
 
-  Numeric vector of tree heights
+  Numeric vector of total tree heights (`h`, from ground level to apex)
+  in `m`.
 
 - g:
 
-  Numeric vector of basal areas
+  Numeric vector of individual tree basal areas (`g`) in `m^2` (or
+  expanded stand basal area in `m^2/ha` when weighted by `ntrees`).
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 ## Value
 
-A numeric vector
+A numeric vector of Lorey's mean heights (`h_lorey`) in `m`.
 
 ## Details
 

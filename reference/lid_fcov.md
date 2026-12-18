@@ -15,21 +15,22 @@ lid_fcov(z, rn, th = 5)
 
 - z:
 
-  A numeric vector representing the heights of LiDAR returns
+  Numeric vector of LiDAR return heights above ground (`Z`) in `m`.
 
 - rn:
 
-  An integer vector indicating the return number for each LiDAR point.
-  First returns are identified by a value of `1`
+  Integer vector indicating the return number for each LiDAR point.
+  First returns are identified by `1L`.
 
 - th:
 
-  a numeric vector of length one specifying the height threshold
+  Numeric scalar specifying the height threshold in `m` (default: `5`).
 
 ## Value
 
-A numeric value representing the forest fraction cover, which is the
-proportion of first returns with heights greater than 5 meters.
+A numeric scalar representing the forest fraction cover (`Fcov`) as a
+dimensionless proportion in `[0, 1]` (proportion of first returns above
+`th`).
 
 ## Examples
 

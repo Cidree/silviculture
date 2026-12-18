@@ -1,6 +1,7 @@
-# Calculate Tree Circumference
+# Calculate normal trunk circumference
 
-Calculate Tree Circumference
+Computes the normal trunk circumference (`diameter * pi`) at breast
+height (1.30 m).
 
 ## Usage
 
@@ -12,15 +13,18 @@ silv_tree_circumference(diameter, units = "cm")
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - units:
 
-  The units of the diameter (one of `mm`, `cm`, `dm`, or `m`).
+  Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Output is returned in the same units as `diameter`.
 
 ## Value
 
-A numeric vector with the circumference in the same units.
+A numeric vector of normal circumferences in the same units as
+`diameter` (default: `cm`).
 
 ## Examples
 

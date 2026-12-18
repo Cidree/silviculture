@@ -23,37 +23,40 @@ silv_treatment_thinning(
 
 - data:
 
-  A data frame, or silviculture::Inventory object. See details.
+  A `data.frame` or `silviculture::Inventory` object. See Details.
 
 - var:
 
-  A variable used for calculating the thinning. Typically used variables
-  basal area, number of trees, or volume
+  Unquoted column name of the variable used to determine the thinning
+  target (e.g., basal area `g_ha` in `m^2/ha`, density `ntrees_ha` in
+  `trees/ha`, or volume `v_ha` in `m^3/ha`).
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - thinning:
 
-  Charater string specifying the thinning type. Available options are
-  `below` and `above`
+  Character string specifying the thinning type: `"below"` (default) or
+  `"above"`.
 
 - perc:
 
-  Numeric value between 0 and 1 specifying the percentage of `var` to
-  extract
+  Numeric scalar in `[0, 1]` specifying the proportion of `var` to
+  extract (default: `0.3`).
 
 - .groups:
 
-  A character vector with variables to group by (e.g. plot id, tree
-  species, etc). Ignored when using a `silviculture::Inventory` object
+  Character vector of grouping variables (e.g.,
+  `c("plot_id", "species")`). Ignored when `data` is a
+  `silviculture::Inventory` object.
 
 ## Value
 
@@ -114,7 +117,7 @@ silv_treatment_thinning(
   perc     = 0.3
 )
 #> <silviculture::Thinning>
-#>  @ data         : tibble [57 × 11] (S3: tbl_df/tbl/data.frame)
+#>  @ data         :  tibble [57 × 11] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id          : int [1:57] 7 7 7 7 7 7 7 8 8 8 ...
 #>  $ species          : int [1:57] 27 27 27 27 27 27 27 28 28 81 ...
 #>  $ dclass           : num [1:57] 25 35 45 50 55 60 120 55 60 10 ...
@@ -126,7 +129,7 @@ silv_treatment_thinning(
 #>  $ g_ha             : num [1:57] 0.25 0.49 1.62 3 6.05 4.32 5.76 1.21 1.44 0.12 ...
 #>  $ g_ha_extract     : num [1:57] 0.25 0.49 1.62 3 1.09 ...
 #>  $ ntrees_ha_extract: num [1:57] 5.09 5.09 10.19 15.28 4.58 ...
-#>  @ group_metrics: tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
+#>  @ group_metrics:  tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id    : int [1:14] 7 8 8 8 8 10 10 10 10 53 ...
 #>  $ species    : int [1:14] 27 28 81 83 294 27 72 81 83 27 ...
 #>  $ d_mean     : num [1:14] 54.7 57.5 15 14.3 14 ...
@@ -143,7 +146,7 @@ silv_treatment_thinning(
 #>  $ g_ha       : num [1:14] 21.49 2.65 0.84 0.64 0.4 ...
 #>  $ spacing    : num [1:14] 63.6 179 249.2 295.3 294 ...
 #>  $ slenderness: num [1:14] 30.1 30.4 38.8 37.5 47.7 ...
-#>  @ thinning_opts:List of 5
+#>  @ thinning_opts: List of 5
 #>  .. $ var_name   : chr "g_ha_extract"
 #>  .. $ dclass_name: chr "dclass"
 #>  .. $ thinning   : chr "below"
@@ -160,7 +163,7 @@ silv_treatment_thinning(
   perc     = 0.2
 )
 #> <silviculture::Thinning>
-#>  @ data         : tibble [57 × 11] (S3: tbl_df/tbl/data.frame)
+#>  @ data         :  tibble [57 × 11] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id          : int [1:57] 7 7 7 7 7 7 7 8 8 8 ...
 #>  $ species          : int [1:57] 27 27 27 27 27 27 27 28 28 81 ...
 #>  $ dclass           : num [1:57] 120 60 55 50 45 35 25 60 55 30 ...
@@ -172,7 +175,7 @@ silv_treatment_thinning(
 #>  $ g_ha             : num [1:57] 5.76 4.32 6.05 3 1.62 0.49 0.25 1.44 1.21 0.36 ...
 #>  $ g_ha_extract     : num [1:57] 4.3 0 0 0 0 ...
 #>  $ ntrees_ha_extract: num [1:57] 3.8 0 0 0 0 ...
-#>  @ group_metrics: tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
+#>  @ group_metrics:  tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id    : int [1:14] 7 8 8 8 8 10 10 10 10 53 ...
 #>  $ species    : int [1:14] 27 28 81 83 294 27 72 81 83 27 ...
 #>  $ d_mean     : num [1:14] 54.7 57.5 15 14.3 14 ...
@@ -189,7 +192,7 @@ silv_treatment_thinning(
 #>  $ g_ha       : num [1:14] 21.49 2.65 0.84 0.64 0.4 ...
 #>  $ spacing    : num [1:14] 63.6 179 249.2 295.3 294 ...
 #>  $ slenderness: num [1:14] 30.1 30.4 38.8 37.5 47.7 ...
-#>  @ thinning_opts:List of 5
+#>  @ thinning_opts: List of 5
 #>  .. $ var_name   : chr "g_ha_extract"
 #>  .. $ dclass_name: chr "dclass"
 #>  .. $ thinning   : chr "above"

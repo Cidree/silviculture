@@ -34,17 +34,18 @@ silv_predict_snfi_volume(
 
 - dbh:
 
-  A numeric vector of diameter at breast height in **cm**.
+  Numeric vector of diameters at breast height (DBH, `d`) in `cm`
+  (converted to `mm` internally).
 
 - h:
 
-  A numeric vector of tree heights in **m**. Optional for some models
-  (e.g. SNFI3 model 14), but required by most VCC equations.
+  Numeric vector of total tree heights (`h`) in `m`. Optional for some
+  models (e.g. SNFI3 model 14), but required by most VCC equations.
 
 - dnm:
 
-  A numeric vector of mean plot diameter in **cm**. Required only when
-  the IAVC equation uses model 13.
+  Numeric vector of stand mean diameter (`d_mean`) in `cm` (converted to
+  `mm` internally). Required only when the IAVC equation uses model 13.
 
 - quality:
 
@@ -62,19 +63,19 @@ A `data.frame` with one row per input tree and five columns:
 
 - `vcc`:
 
-  Merchantable volume **with** bark (dm^3).
+  Merchantable volume **with** bark (`dm^3`).
 
 - `vsc`:
 
-  Merchantable volume **without** bark (dm^3).
+  Merchantable volume **without** bark (`dm^3`).
 
 - `iavc`:
 
-  Annual volume increment with bark (dm^3).
+  Annual volume increment with bark (`dm^3/year`).
 
 - `vle`:
 
-  Coarse firewood volume (dm^3).
+  Coarse firewood volume (`dm^3`).
 
 - `snfi_version`:
 
@@ -94,21 +95,21 @@ present in the standard provincial tables.
 
 ### Equation models
 
-|           |                                       |
-|-----------|---------------------------------------|
-| Component | Models used                           |
-| VCC       | 1, 11                                 |
-| VSC       | 7                                     |
-| IAVC      | 8, 13, 14, 16, 17, 18, 19, 20, 21, 25 |
-| VLE       | 10, 12                                |
+|           |                                           |
+|-----------|-------------------------------------------|
+| Component | Models used                               |
+| VCC       | 1, 11                                     |
+| VSC       | 7                                         |
+| IAVC      | 8, 12, 13, 14, 16, 17, 18, 19, 20, 21, 25 |
+| VLE       | 10, 12, 21                                |
 
 Full model equations are available in Anexo 19 of the MITECO SIG
 documentation (see References).
 
 ### Units
 
-Inputs: `dbh` and `dnm` in **cm** (converted to mm internally), `h` in
-**m**. All outputs in **dm^3**.
+Inputs: `dbh` and `dnm` in `cm` (converted to `mm` internally), `h` in
+`m`. Outputs: `vcc`, `vsc`, and `vle` in `dm^3`; `iavc` in `dm^3/year`.
 
 ## References
 

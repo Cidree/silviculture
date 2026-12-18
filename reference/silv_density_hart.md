@@ -1,6 +1,7 @@
-# Hart or Hart-Becking spacing index
+# Hart or Hart-Becking spacing index (`S`)
 
-Calculates the Hart Index or the Hart-Becking Index for even-aged stands
+Calculates the Hart or Hart-Becking spacing index (`S_hart`, in `%`) for
+even-aged stands.
 
 ## Usage
 
@@ -12,32 +13,34 @@ silv_density_hart(h0, ntrees, which = c("hart", "hart-becking"))
 
 - h0:
 
-  Numeric vector with dominant height
+  Numeric vector of stand dominant heights (`h0` / `Ho`) in `m`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - which:
 
-  A character with the name of the index (either `hart` or
-  `hart-brecking`). See details
+  Character. Spacing index formula: `"hart"` (default, square planting
+  pattern) or `"hart-becking"` (staggered triangular planting pattern).
+  See Details.
 
 ## Value
 
-A numeric vector
+A numeric vector of Hart-Becking spacing indices (`S`) in `%`.
 
 ## Details
 
-The spacing index can be used to determine whether a thinning is needed
-or not, and also to determine how intense it should be.
+The spacing index (`%`) can be used to determine whether a thinning is
+needed and to evaluate its intensity.
 
-- **Hart Index**: it assumes even-aged stands with square planting
-  pattern.
+- **Hart Index** (`"hart"`): assumes even-aged stands with square
+  planting pattern.
 
-- **Hart-Brecking Index**: it assumes triangular planting pattern.
+- **Hart-Becking Index** (`"hart-becking"`): assumes staggered
+  (triangular) planting pattern.
 
 ## References
 

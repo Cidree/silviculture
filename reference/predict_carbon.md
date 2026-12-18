@@ -34,7 +34,7 @@ silv_predict_carbon_auto(
 
 - biomass:
 
-  A numeric vector of predicted biomass (in kg).
+  A numeric vector of predicted tree dry biomass (`w`, in `kg`).
 
 - species:
 
@@ -66,13 +66,13 @@ silv_predict_carbon_auto(
 
 ## Value
 
-For `silv_predict_carbon()`: A numeric vector of predicted carbon (in
-kg). Returns `NA` if the species/component combination is not supported
-by the model.
+For `silv_predict_carbon()`: A numeric vector of predicted carbon
+content (`c`, in `kg`). Returns `NA` if the species/component
+combination is not supported by the model.
 
 For `silv_predict_carbon_auto()`: A `data.frame` with two columns:
 
-- `carbon`: The predicted carbon (in kg).
+- `carbon`: The predicted carbon content (`c`, in `kg`).
 
 - `carbon_model`: The model and species level used (e.g.,
   `"montero-2005"` or `"montero-2005 (genus fallback)"`).

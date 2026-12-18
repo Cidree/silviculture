@@ -1,7 +1,7 @@
-# Calculates the dominant height
+# Calculate stand dominant height (`h0` / `Ho`)
 
-Calculates the dominant height using the Assman equation or the Hart
-equation
+Calculates stand dominant height (`h0` / `Ho`, in `m`) using the Assmann
+or Hart definition.
 
 ## Usage
 
@@ -18,41 +18,44 @@ silv_stand_dominant_height(
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - height:
 
-  Numeric vector of tree heights
+  Numeric vector of total tree heights (`h`, from ground level to apex)
+  in `m`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - which:
 
-  The method to calculate the dominant height (see details)
+  Character. Method to calculate dominant height: `"assman"` (default,
+  Assmann's definition) or `"hart"`. See Details.
 
 ## Value
 
-A numeric vector
+A numeric vector of dominant heights (`h0`) in `m`.
 
 ## Details
 
-The dominant height \\H_0\\ is the mean height of dominant trees, which
-is less affected than overall mean height by thinning or other
-treatments.
+The dominant height \\H_0\\ (`Ho`, in `m`) is the mean height of
+dominant trees, which is less affected than overall mean height by
+thinning or other treatments.
 
-- **Assman**: calculates the \\H_0\\ as the mean height of the 100
-  thickest trees per hectare
+- **Assmann** (`which = "assman"`): calculates \\H_0\\ as the mean
+  height of the 100 thickest trees per hectare.
 
-- **Hart**: calculates the \\H_0\\ as the mean height of the 100 tallest
-  trees per hectare
+- **Hart** (`which = "hart"`): calculates \\H_0\\ as the mean height of
+  the 100 tallest trees per hectare.
 
 When `ntrees = NULL`, the function will assume that each diameter and
 height belongs to only one tree. If you have data aggregated by hectare,
-you'll use the number of trees per hectare in this argument.
+supply the number of trees per hectare (`trees/ha`) in this argument.
 
 ## References
 

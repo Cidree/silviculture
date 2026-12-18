@@ -7,7 +7,7 @@ Generic for plotting objects.
 ``` r
 plot(x, ..., min_error = 0.01, max_error = 0.5)
 
-## S7 method for class <silviculture::SampleSize>
+## S7 method for class <silviculture::SimpleSampleSize>
 plot(x, ..., min_error = 0.01, max_error = 0.5)
 ```
 

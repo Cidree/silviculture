@@ -96,12 +96,12 @@ eq_biomass_ruiz_peinado_2011("Pinus pinaster", "AGB")
 #>  @ equation  : chr "ruiz-peinado-2011"
 #>  @ species   : chr "Pinus pinaster"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  3 obs. of  2 variables:
+#>  @ expression: 'data.frame': 3 obs. of  2 variables:
 #>  .. $ expression: chr  "0.0278 * d^2.115 * h^0.618" "0.000381 * d^3.141" "0.0129 * d^2.320"
 #>  .. $ species   : chr  "Pinus pinaster" "Pinus pinaster" "Pinus pinaster"
 #>  @ url       : chr "https://doi.org/10.5424/fs/2011201-11643"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 3
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 3
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:3] "stem" "thick and medium branches" "small branches and leaves"
 #>  .. $ rmse       : num [1:3] 14.47 7.04 7.67

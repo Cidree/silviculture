@@ -1,6 +1,7 @@
-# Calculates Basal Area
+# Calculate stand basal area (`G`)
 
-Calculates Basal Area in square meters.
+Calculates basal area in square meters (`m^2`) or square meters per
+hectare (`m^2/ha`, `G`) when `ntrees` gives trees per hectare.
 
 ## Usage
 
@@ -12,32 +13,35 @@ silv_stand_basal_area(diameter, ntrees = NULL, units = "cm")
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - units:
 
-  The units of the diameter (one of `mm`, `cm`, `dm`, or `m`)
+  Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Default is `"cm"`.
 
 ## Value
 
-A numeric vector
+A numeric vector of basal area in `m^2` (or `m^2/ha` when `ntrees`
+represents trees per hectare).
 
 ## Details
 
-The function uses the next formula:
+The function uses the formula:
 
 \\G = \frac{\pi}{40000} \cdot D^2 \cdot \text{ntrees}\\
 
-where G is the basal area in \\m^2\\, and D is the diameter in `cm`. If
-ntrees in the number of trees per hectare, then the result will be
-\\m^2/ha\\. It is recommended to use the squared mean diameter
-calculated with
+where `G` is the basal area in \\m^2\\, and `D` is the diameter in `cm`.
+If `ntrees` is the number of trees per hectare (`N`, trees/ha), then the
+result is in \\m^2/ha\\. For grouped diameter classes, it is recommended
+to use the quadratic mean diameter (`dg`) calculated with
 [`silv_stand_qmean_diameter()`](https://cidree.github.io/silviculture/reference/silv_stand_qmean_diameter.md).
 
 Note that if `ntrees = NULL`, the output of the function will be exactly

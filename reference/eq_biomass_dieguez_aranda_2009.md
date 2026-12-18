@@ -28,13 +28,15 @@ eq_biomass_dieguez_aranda_2009(
 
 - return_r2:
 
-  A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  A logical value. If TRUE, the function returns the coefficient of
+  determination (\\R^2\\) of the selected model instead of the biomass
+  value.
 
 - return_rmse:
 
   A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  error (RMSE, in `kg`) of the selected model instead of the biomass
+  value.
 
 ## Value
 
@@ -111,12 +113,12 @@ eq_biomass_dieguez_aranda_2009("Pinus pinaster", "AGB")
 #>  @ equation  : chr "dieguez-aranda-2009"
 #>  @ species   : chr "Pinus pinaster"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  6 obs. of  2 variables:
+#>  @ expression: 'data.frame': 6 obs. of  2 variables:
 #>  .. $ expression: chr  "0.3882 + 0.01149 * (d ^ 2) * h" "0.0079 * (d ^ 2.098) * (h ^ 0.466)" "3.202 - 0.01484 * (d ^ 2) - 0.4228 * h + 0.00279 * (d ^ 2) * h" "0.09781 * (d ^ 2.288) * (h ^ (-0.9648))" ...
 #>  .. $ species   : chr  "Pinus pinaster" "Pinus pinaster" "Pinus pinaster" "Pinus pinaster" ...
 #>  @ url       : chr "https://www.researchgate.net/publication/312219888_Herramientas_selvicolas_para_la_gestion_forestal_sostenible_en_Galicia"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 5
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 5
 #>  .. $ return_r2  : logi FALSE
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:6] "stem and thick branches" "bark" "thick branches" "medium branches" ...

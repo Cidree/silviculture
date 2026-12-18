@@ -1,9 +1,7 @@
-# Calculate Tree Volume
+# Calculate individual tree or log volume (`v`)
 
-This function calculates the volume of a tree or logs using different
-formulas: Pressler, Huber, Smalian, and Newton. The appropriate diameter
-and height parameters must be provided depending on the selected
-formula.
+Calculates the stem or log volume in cubic meters (`m^3`) using
+Pressler, Huber, Smalian, or Newton formulas.
 
 ## Usage
 
@@ -23,41 +21,42 @@ silv_tree_volume(
 
 - diameter_base:
 
-  A numeric vector. The diameter at the base of the tree (required for
-  Pressler, Smalian, and Newton formulas).
+  Numeric vector of base diameters in `cm` (required for `"pressler"` if
+  `diameter` is not supplied, `"smalian"`, and `"newton"`).
 
 - diameter_top:
 
-  A numeric vector. The diameter at the top of the tree (required for
-  Smalian and Newton formulas).
+  Numeric vector of top diameters in `cm` (required for `"smalian"` and
+  `"newton"`).
 
 - diameter_center:
 
-  A numeric vector. The diameter at the center of the tree (required for
-  Huber and Newton formulas).
+  Numeric vector of mid-section diameters in `cm` (required for
+  `"huber"` and `"newton"`).
 
 - diameter:
 
-  A numeric vector. The diameter at breast height (used in Pressler
-  formula if provided instead of `diameter_base`).
+  Numeric vector of diameters at breast height (DBH, `d`) in `cm` (used
+  by `"pressler"` when `diameter_base` is not supplied).
 
 - height:
 
-  A numeric vector. The tree or log height (required for all formulas).
+  Numeric vector of tree or log heights (`h`) in `m` (required for all
+  formulas; for `"pressler"`, the Pressler directrix height in `m`).
 
 - formula:
 
-  Character. The volume formula to use. Options: `"pressler"`,
-  `"huber"`, `"smalian"`, `"newton"`. Default is `"pressler"`.
+  Character. Volume formula to use: `"pressler"` (default), `"huber"`,
+  `"smalian"`, or `"newton"`.
 
 - ntrees:
 
-  A numeric vector with number of trees of the same dimensions. Default
-  is 1.
+  Numeric vector with the number of trees of the same dimensions (`N`).
+  Defaults to `1` if `NULL`.
 
 ## Value
 
-A numeric value representing the tree volume.
+A numeric vector of volumes (`v`) in `m^3`.
 
 ## Examples
 

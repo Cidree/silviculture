@@ -1,6 +1,8 @@
-# Calculates a bunch of forest metrics
+# Summarize forest inventory data
 
-Summarize forest inventory data calculating most typical variables
+Computes stand- and diameter-class-level dendrometric metrics from
+tree-level inventory data, with optional on-the-fly volume, biomass, and
+carbon predictions.
 
 ## Usage
 
@@ -35,99 +37,107 @@ silv_summary(
 
 - data:
 
-  A tibble of inventory data
+  A `data.frame` or `tibble` of tree-level inventory data.
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - height:
 
-  Numeric vector of tree heights
+  Numeric vector of total tree heights (`h`, from ground level to apex)
+  in `m`.
 
 - plot_size:
 
-  The size of the plot. See
-  [`silv_density_ntrees_ha()`](https://cidree.github.io/silviculture/reference/silv_density_ntrees_ha.md)
+  Numeric scalar or length-2 vector in `m` (radius if `"circular"`, side
+  lengths if `"rectangular"`). Not required when `plot_shape = "snfi"`.
+  See
+  [`silv_density_ntrees_ha()`](https://cidree.github.io/silviculture/reference/silv_density_ntrees_ha.md).
 
 - .groups:
 
-  A character vector with variables to group by (e.g. plot id, tree
-  species, etc)
+  Character vector of column names to group by (e.g.,
+  `c("plot_id", "species")`).
 
 - plot_shape:
 
-  The shape of the sampling plot. Either `circular` or `rectangular`
+  Character. Sampling plot design: `"circular"` (default),
+  `"rectangular"`, or `"snfi"` (concentric SNFI plots).
 
 - dmin:
 
-  The minimum inventory diameter in centimeters
+  Numeric scalar. Minimum diameter at breast height (DBH, `d`) threshold
+  in `cm` (default: `7.5`).
 
 - dmax:
 
-  The maximum inventory diameter in centimeters. Values that are greater
-  than `dmax` are included in the greatest class
+  Numeric scalar. Maximum DBH (`d`) threshold in `cm`. Values greater
+  than `dmax` are included in the upper class.
 
 - class_length:
 
-  The length of the class in centimeters
+  Numeric scalar. Diameter class width in `cm` (default: `5`).
 
 - include_lowest:
 
-  Logical. If TRUE (the default), the intervals are `[dim1, dim2)`. If
-  FALSE, the intervals are `(dim1, dim2]`
+  Logical. If `TRUE` (the default), class intervals are left-closed
+  `[d1, d2)`. If `FALSE`, intervals are right-closed `(d1, d2]`.
 
-  \[dim1, dim2)`. If FALSE, the intervals are `(dim1, dim2\]:
-  R:dim1,%20dim2)%60.%20If%20FALSE,%20the%20intervals%20are%20%60(dim1,%20dim2
+  \[d1, d2)`. If `FALSE`, intervals are right-closed `(d1, d2\]:
+  R:d1,%20d2)%60.%20If%20%60FALSE%60,%20intervals%20are%20right-closed%20%60(d1,%20d2
 
 - which_h0:
 
-  The method to calculate the dominant height. See
-  [`silv_stand_dominant_height()`](https://cidree.github.io/silviculture/reference/silv_stand_dominant_height.md)
+  Character. Method to calculate dominant height (`h0`): `"assman"`
+  (default) or `"hart"`. See
+  [`silv_stand_dominant_height()`](https://cidree.github.io/silviculture/reference/silv_stand_dominant_height.md).
 
 - which_spacing:
 
-  A character with the name of the index (either `hart` or
-  `hart-brecking`). See
-  [`silv_density_hart()`](https://cidree.github.io/silviculture/reference/silv_density_hart.md)
+  Character. Hart spacing index formula: `"hart"` (default) or
+  `"hart-becking"`. See
+  [`silv_density_hart()`](https://cidree.github.io/silviculture/reference/silv_density_hart.md).
 
 - volume:
 
-  Unquoted column name with individual tree volume, optional.
+  Unquoted column name with individual tree volume (`dm^3` or `m^3`),
+  optional.
 
 - volume_units:
 
-  Character. Units of the individual tree volume (`"dm3"` or `"m3"`).
-  Default is `"dm3"`.
+  Character. Units of `volume` (`"dm3"` or `"m3"`). Default is `"dm3"`.
 
 - biomass:
 
-  Unquoted column name with individual tree biomass (kg), optional.
+  Unquoted column name with individual tree biomass (`kg`), optional.
 
 - carbon:
 
-  Unquoted column name with individual tree carbon (kg), optional.
+  Unquoted column name with individual tree carbon (`kg`), optional.
 
 - predict_volume:
 
-  Logical. If TRUE, predicts tree volume using
+  Logical. If `TRUE`, predicts tree volume (`vcc`, `dm^3`) using
   [`silv_predict_snfi_volume()`](https://cidree.github.io/silviculture/reference/silv_predict_snfi_volume.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 - province:
 
-  Unquoted column name or scalar string/integer with the province
+  Unquoted column name or scalar string/integer with the SNFI province
   code/name.
 
 - species:
 
-  Unquoted column name with tree species identifier.
+  Unquoted column name with tree species identifier (scientific name or
+  SNFI code).
 
 - predict_biomass:
 
-  Logical. If TRUE, predicts tree biomass using
+  Logical. If `TRUE`, predicts tree biomass (`kg`) using
   [`silv_predict_biomass_auto()`](https://cidree.github.io/silviculture/reference/silv_predict_biomass_auto.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 - biomass_component:
 
@@ -135,27 +145,33 @@ silv_summary(
 
 - predict_carbon:
 
-  Logical. If TRUE, predicts tree carbon using
+  Logical. If `TRUE`, predicts tree carbon (`kg`) using
   [`silv_predict_carbon_auto()`](https://cidree.github.io/silviculture/reference/predict_carbon.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 ## Value
 
-an S7 `Inventory` list with 2 `tibbles`
+An S7 `Inventory` object containing two `tibbles`:
+
+- **dclass_metrics**: metrics summarized by `.groups` and diameter class
+  (`dclass` in `cm`, `height` in `m`, `ntrees`, `ntrees_ha` in
+  `trees/ha`, `h0` in `m`, `dg` in `cm`, `g_ha` in `m^2/ha`, plus
+  optional `v_ha` in `m^3/ha`, `w_ha` in `t/ha`, `c_ha` in `t/ha`).
+
+- **group_metrics**: stand metrics summarized by `.groups` (`d_mean`,
+  `d_median`, `d_sd`, `dg` in `cm`; `h_mean`, `h_median`, `h_sd`,
+  `h_lorey`, `h0` in `m`; `ntrees`, `ntrees_ha` in `trees/ha`; `g_ha` in
+  `m^2/ha`; `spacing` in `%`; `slenderness` as
+  `100 * h_mean [m] / dg [cm]`; plus optional `v_ha` in `m^3/ha`, `w_ha`
+  in `t/ha`, `c_ha` in `t/ha`).
+
+- **groups**: character vector of grouping columns.
 
 ## Details
 
-The function calculates many inventory parameters and returns two
-tibbles:
-
-- **dclass_metrics**: metrics summarized by .groups and diametric
-  classes
-
-- **group_metrics**: metrics summarized by .groups
-
-Volume is reported at stand level in \\m^3/\text{ha}\\ (`v_ha`). Biomass
-and carbon are reported at stand level in \\t/\text{ha}\\ (`w_ha`,
-`c_ha`).
+Volume is aggregated at stand level in \\m^3/\text{ha}\\ (`v_ha`).
+Biomass and carbon are aggregated at stand level in \\t/\text{ha}\\
+(`w_ha`, `c_ha`).
 
 ## Examples
 
@@ -168,7 +184,7 @@ silv_summary(
   .groups   = c("plot_id", "species")
  )
 #> <silviculture::Inventory>
-#>  @ dclass_metrics: tibble [57 × 9] (S3: tbl_df/tbl/data.frame)
+#>  @ dclass_metrics:  tibble [57 × 9] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id  : int [1:57] 7 7 7 7 7 7 7 8 8 8 ...
 #>  $ species  : int [1:57] 27 27 27 27 27 27 27 28 28 81 ...
 #>  $ dclass   : num [1:57] 50 55 35 45 60 25 120 55 60 10 ...
@@ -178,7 +194,7 @@ silv_summary(
 #>  $ h0       : num [1:57] 19.7 19.7 19.7 19.7 19.7 ...
 #>  $ dg       : num [1:57] 57.9 57.9 57.9 57.9 57.9 ...
 #>  $ g_ha     : num [1:57] 18.75 37.81 3.06 10.12 27 ...
-#>  @ group_metrics : tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
+#>  @ group_metrics :  tibble [14 × 16] (S3: tbl_df/tbl/data.frame)
 #>  $ plot_id    : int [1:14] 7 8 8 8 8 10 10 10 10 53 ...
 #>  $ species    : int [1:14] 27 28 81 83 294 27 72 81 83 27 ...
 #>  $ d_mean     : num [1:14] 54.7 57.5 15 14.3 14 ...

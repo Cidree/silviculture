@@ -1,6 +1,8 @@
-# Calculate Basal Area Smaller (BAS)
+# Calculate Basal Area of Smaller trees (`bas`)
 
-Calculates the Basal Area Smaller (BAS) for each tree in each plot.
+Calculates the Basal Area of Smaller trees (`bas`, in `m^2/ha`) for each
+tree within each plot, i.e., the cumulative expanded basal area of trees
+smaller in DBH than the subject tree.
 
 ## Usage
 
@@ -20,7 +22,7 @@ silv_tree_bas(
 
 - data:
 
-  A data frame containing tree measurements.
+  A data frame containing tree-level measurements.
 
 - plot_id:
 
@@ -28,25 +30,29 @@ silv_tree_bas(
 
 - tree_id:
 
-  Unquoted column name with the tree identifier.
+  Unquoted column name with the unique tree identifier within the plot.
 
 - diameter:
 
-  Unquoted column name with the DBH (optional).
+  Unquoted column name with tree DBH (`d`, default in `cm`). Optional if
+  `basal_area_ha` is supplied.
 
 - expansion_factor:
 
-  Unquoted column name with the expansion factor (optional).
+  Unquoted column name with the tree expansion factor (`expan`,
+  trees/ha). Optional if `basal_area_ha` is supplied.
 
 - basal_area_ha:
 
-  Unquoted column name with the basal area per hectare. If provided,
-  `diameter` and `expansion_factor` are ignored.
+  Unquoted column name with already expanded tree basal area (`g_ha`, in
+  `m^2/ha`). If provided, `expansion_factor` is ignored and `diameter`
+  is only used for sorting.
 
 - units:
 
-  The units of the diameter.
+  Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Default is `"cm"`.
 
 ## Value
 
-A numeric vector with the BAS for each tree.
+A numeric vector with `bas` values in `m^2/ha` for each tree.

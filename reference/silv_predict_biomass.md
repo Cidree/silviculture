@@ -21,26 +21,27 @@ silv_predict_biomass(
 
 - diameter:
 
-  A numeric vector of tree diameters at breast height (in cm).
+  A numeric vector of tree diameters at breast height (DBH, `d`, in
+  `cm`).
 
 - height:
 
-  A numeric vector of tree heights (in m).
+  A numeric vector of total tree heights (`h`, in `m`).
 
 - model:
 
-  A function. A function with the structure `eq_biomass_*()` with
-  additional arguments depending on the model used.
+  A `ModelBiomass` object created by one of the `eq_biomass_*()`
+  functions.
 
 - ntrees:
 
-  An optional numeric value indicating the number of trees in this
-  diameter-height class. Defaults to 1 if `NULL`.
+  An optional numeric vector indicating the number of trees (`N`) in
+  this diameter-height class. Defaults to `1` if `NULL`.
 
 - rcd:
 
-  An optional numeric vector of root collar diameters (in cm). Required
-  for
+  An optional numeric vector of root collar diameters (`rcd` / `d0`, in
+  `cm`). Required for
   [`eq_biomass_menendez_2022`](https://cidree.github.io/silviculture/reference/eq_biomass_menendez_2022.md),
   which uses root collar diameter instead of diameter at breast height.
   Defaults to `diameter` if `NULL`.
@@ -59,7 +60,7 @@ silv_predict_biomass(
 
 ## Value
 
-A numeric vector with predicted tree biomass (kg).
+A numeric vector with predicted tree dry biomass (`w`, in `kg`).
 
 ## Details
 
@@ -121,7 +122,7 @@ predicted_biomass <- silv_predict_biomass(
   model    = model
 )
 #> ! Cite this model using <https://doi.org/10.5424/fs/2011201-11643>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 print(predicted_biomass)
 #> [1]  83.66574 144.91233 220.75709
 
@@ -140,7 +141,7 @@ inventory$biomass_kg <- silv_predict_biomass(
   model    = model
 )
 #> ! Cite this model using <https://doi.org/10.5424/fs/2011201-11643>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 print(inventory)
 #>   tree_id        species dbh_cm height_m biomass_kg
 #> 1       1 Pinus pinaster   18.5     14.0    67.9861

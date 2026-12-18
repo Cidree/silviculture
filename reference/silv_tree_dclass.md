@@ -1,6 +1,7 @@
-# Classify diameters in classes
+# Classify diameters into diameter classes
 
-Classifies the measured diameters into classes of a specified length
+Classifies measured diameters at breast height (DBH, `d`) into diameter
+classes (`dclass`) of a specified width.
 
 ## Usage
 
@@ -19,37 +20,40 @@ silv_tree_dclass(
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - dmin:
 
-  The minimum inventory diameter in centimeters
+  Numeric scalar. Minimum diameter at breast height (DBH, `d`) threshold
+  in `cm` (default: `7.5`).
 
 - dmax:
 
-  The maximum inventory diameter in centimeters. Values that are greater
-  than `dmax` are included in the greatest class
+  Numeric scalar. Maximum DBH (`d`) threshold in `cm`. Values greater
+  than `dmax` are included in the upper class.
 
 - class_length:
 
-  The length of the class in centimeters
+  Numeric scalar. Diameter class width in `cm` (default: `5`).
 
 - include_lowest:
 
-  Logical. If TRUE (the default), the intervals are `[dim1, dim2)`. If
-  FALSE, the intervals are `(dim1, dim2]`
+  Logical. If `TRUE` (the default), class intervals are left-closed
+  `[d1, d2)`. If `FALSE`, intervals are right-closed `(d1, d2]`.
 
-  \[dim1, dim2)`. If FALSE, the intervals are `(dim1, dim2\]:
-  R:dim1,%20dim2)%60.%20If%20FALSE,%20the%20intervals%20are%20%60(dim1,%20dim2
+  \[d1, d2)`. If `FALSE`, intervals are right-closed `(d1, d2\]:
+  R:d1,%20d2)%60.%20If%20%60FALSE%60,%20intervals%20are%20right-closed%20%60(d1,%20d2
 
 - return_intervals:
 
-  If FALSE, it returns the intervals. Otherwise (the default), it
-  returns the class center
+  Logical. If `FALSE` (the default), returns numeric class centers in
+  `cm`. If `TRUE`, returns a factor of class intervals.
 
 ## Value
 
-A numeric vector
+A numeric vector of class centers (`dclass`) in `cm`, or a factor of
+class intervals if `return_intervals = TRUE`.
 
 ## Examples
 

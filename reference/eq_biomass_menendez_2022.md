@@ -19,13 +19,15 @@ eq_biomass_menendez_2022(species, return_r2 = FALSE, return_rmse = FALSE)
 
 - return_r2:
 
-  A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  A logical value. If TRUE, the function returns the coefficient of
+  determination (\\R^2\\) of the selected model instead of the biomass
+  value.
 
 - return_rmse:
 
   A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  error (RMSE, in `kg`) of the selected model instead of the biomass
+  value.
 
 ## Value
 
@@ -99,12 +101,12 @@ eq_biomass_menendez_2022("Fagus sylvatica")
 #>  @ equation  : chr "menendez-2022"
 #>  @ species   : chr "Fagus sylvatica"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  1 obs. of  2 variables:
+#>  @ expression: 'data.frame': 1 obs. of  2 variables:
 #>  .. $ expression: chr "0.0574 * ((rcd ^ 2) * h) ^ 0.8930"
 #>  .. $ species   : chr "Fagus sylvatica"
 #>  @ url       : chr "https://doi.org/10.1016/j.biombioe.2022.106453"
 #>  @ obs       : chr "AGB is the aboveground dry biomass or aerial biomass (kg), RCD is the root-collar-diameter (cm), h is the total"| __truncated__
-#>  @ params    :List of 5
+#>  @ params    : List of 5
 #>  .. $ return_r2  : logi FALSE
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr "agb"

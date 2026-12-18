@@ -33,15 +33,15 @@ silv_tree_summary(
 
 - data:
 
-  A data frame or tibble with tree-level records.
+  A `data.frame` or `tibble` with tree-level records.
 
 - diameter:
 
-  Unquoted column name with the tree diameter (in cm).
+  Unquoted column name with tree DBH (`d`) in `cm`.
 
 - height:
 
-  Unquoted column name with the tree height (in m), optional.
+  Unquoted column name with total tree height (`h`) in `m`, optional.
 
 - plot_id:
 
@@ -49,59 +49,66 @@ silv_tree_summary(
 
 - species:
 
-  Unquoted column name with the tree species identifier/name, optional.
+  Unquoted column name with tree species identifier (scientific name or
+  SNFI code), optional.
 
 - expan:
 
-  Unquoted column name with the expansion factor (trees/ha), optional.
+  Unquoted column name with the tree expansion factor (`trees/ha`),
+  optional.
 
 - plot_size:
 
-  Numeric. Size of the sampling plot (radius in meters if circular, area
-  in m² if rectangular).
+  Numeric scalar or length-2 vector in `m` (radius if `"circular"`, side
+  lengths if `"rectangular"`). Ignored when `plot_shape = "snfi"` or
+  `expan` is supplied.
 
 - plot_shape:
 
-  Character. Shape of the sampling plot (`"circular"` or
-  `"rectangular"`). Default is `"circular"`.
+  Character. Sampling plot geometry: `"circular"` (default),
+  `"rectangular"`, or `"snfi"` (concentric SNFI plots).
 
 - dmin:
 
-  Numeric. Minimum diameter for diametric classes (default: 7.5).
+  Numeric scalar. Minimum DBH threshold in `cm` for diameter classes
+  (default: `7.5`).
 
 - dmax:
 
-  Numeric. Maximum diameter for diametric classes (default: NULL).
+  Numeric scalar. Maximum DBH threshold in `cm` for diameter classes
+  (default: `NULL`).
 
 - class_length:
 
-  Numeric. Width of diametric classes (default: 5).
+  Numeric scalar. Width of diameter classes in `cm` (default: `5`).
 
 - include_lowest:
 
-  Logical. Whether to include lowest bound in classes (default: TRUE).
+  Logical. Whether to use left-closed intervals `[d1, d2)` (default:
+  `TRUE`).
 
 - compute_bal:
 
-  Logical. If TRUE and `plot_id` is supplied, computes BAL and BAS
-  (default: FALSE).
+  Logical. If `TRUE` and `plot_id` is supplied, computes `bal` and `bas`
+  in `m^2/ha` (default: `FALSE`).
 
 - predict_volume:
 
-  Logical. If TRUE, predicts SNFI volume (vcc, vsc, iavc) using
+  Logical. If `TRUE`, predicts SNFI tree volume (`vcc`, `vsc`, `vle` in
+  `dm^3`; `iavc` in `dm^3/year`) using
   [`silv_predict_snfi_volume()`](https://cidree.github.io/silviculture/reference/silv_predict_snfi_volume.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 - province:
 
-  Unquoted column name or scalar string/integer with the province
-  code/name for volume prediction.
+  Unquoted column name or scalar string/integer with the SNFI province
+  code/name.
 
 - predict_biomass:
 
-  Logical. If TRUE, predicts tree biomass using
+  Logical. If `TRUE`, predicts tree biomass (`biomass`, in `kg`) using
   [`silv_predict_biomass_auto()`](https://cidree.github.io/silviculture/reference/silv_predict_biomass_auto.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 - biomass_component:
 
@@ -109,13 +116,20 @@ silv_tree_summary(
 
 - predict_carbon:
 
-  Logical. If TRUE, predicts tree carbon content using
+  Logical. If `TRUE`, predicts tree carbon stock (`carbon`, in `kg`)
+  using
   [`silv_predict_carbon_auto()`](https://cidree.github.io/silviculture/reference/predict_carbon.md)
-  (default: FALSE).
+  (default: `FALSE`).
 
 ## Value
 
-The original data frame enriched with computed tree-level metrics.
+The input `data.frame` enriched with computed tree-level columns:
+`dclass` (`cm`), `g` (individual tree basal area in `m^2`), and (when
+applicable) `expan` (`trees/ha`), `g_ha` (`m^2/ha`), `slenderness`
+(`100 * height [m] / diameter [cm]`), `bal` and `bas` (`m^2/ha`), SNFI
+volume columns (`vcc`, `vsc`, `vle` in `dm^3`; `iavc` in `dm^3/year`;
+`snfi_version`), `biomass` (`kg`) and `biomass_model`, and `carbon`
+(`kg`) and `carbon_model`.
 
 ## Examples
 

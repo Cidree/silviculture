@@ -103,12 +103,12 @@ eq_biomass_ruiz_peinado_2012("Quercus suber", "AGB")
 #>  @ equation  : chr "ruiz-peinado-2012"
 #>  @ species   : chr "Quercus suber"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  4 obs. of  2 variables:
+#>  @ expression: 'data.frame': 4 obs. of  2 variables:
 #>  .. $ expression: chr  "0.00525 * d^2 * h + 0.278 * d * h" "0.0135 * d^2 * h" "0.127 * d * h" "0.0463 * d * h"
 #>  .. $ species   : chr  "Quercus suber" "Quercus suber" "Quercus suber" "Quercus suber"
 #>  @ url       : chr "http://dx.doi.org/10.5424/fs/2112211-02193"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 3
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 3
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:4] "stem" "thick branches" "medium branches" "small branches and leaves"
 #>  .. $ rmse       : num [1:4] 66.87 110.76 26.47 8.55

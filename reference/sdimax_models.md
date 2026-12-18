@@ -40,19 +40,19 @@ A `tibble` with 88 rows and 13 variables:
 
 - a0:
 
-  Numeric. Coeffient a0.
+  Numeric. Coefficient `a0`.
 
 - a1:
 
-  Numeric. Coeffient a1 (0 if not used/applicable).
+  Numeric. Coefficient `a1` (`0` if not used/applicable).
 
 - b0:
 
-  Numeric. Coeffient b0.
+  Numeric. Coefficient `b0`.
 
 - b1:
 
-  Numeric. Coeffient b1 (0 if not used/applicable).
+  Numeric. Coefficient `b1` (`0` if not used/applicable).
 
 - aic:
 

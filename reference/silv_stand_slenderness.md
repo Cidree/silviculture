@@ -1,8 +1,10 @@
-# Calculates the Stand Slenderness Index
+# Calculate stand slenderness index
 
-The Stand Slenderness Index is defined as the ratio of height to
-diameter, multiplied by 100. It can be applied to mean height and
-quadratic mean diameter, or dominant height and dominant diameter.
+The stand slenderness index is defined as `(H / D) * 100`, where `H` is
+height in `m` and `D` is diameter in `cm` (equivalent to the
+dimensionless ratio `H / D` expressed as a percentage). It can be
+applied to mean height and quadratic mean diameter (`dg`), or to
+dominant height (`Ho`) and dominant diameter (`Do`).
 
 ## Usage
 
@@ -14,15 +16,18 @@ silv_stand_slenderness(height, diameter)
 
 - height:
 
-  Numeric vector of tree heights
+  Numeric vector of total tree heights (`h`, from ground level to apex)
+  in `m`.
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 ## Value
 
-A numeric vector representing the slenderness index.
+A numeric vector representing the stand slenderness index (dimensionless
+`H / D` ratio scaled to `%`, i.e., `100 * height [m] / diameter [cm]`).
 
 ## Details
 

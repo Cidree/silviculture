@@ -1,6 +1,7 @@
-# Calculate Tree Crown Ratio
+# Calculate live crown ratio (`cr`)
 
-Calculate Tree Crown Ratio
+Computes the individual tree live crown ratio as
+`(height - height_base_crown) / height`.
 
 ## Usage
 
@@ -12,15 +13,17 @@ silv_tree_crown_ratio(height, height_base_crown)
 
 - height:
 
-  Total tree height.
+  Numeric vector of total tree heights (`h`) in `m`.
 
 - height_base_crown:
 
-  Height to the base of the live crown.
+  Numeric vector of heights to the base of the live crown (`hcb`) in
+  `m`.
 
 ## Value
 
-A numeric vector with the crown ratio.
+A numeric vector of dimensionless live crown ratios in `[0, 1]`
+(multiply by `100` to express as percentage).
 
 ## Examples
 

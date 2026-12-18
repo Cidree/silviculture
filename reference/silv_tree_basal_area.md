@@ -1,6 +1,7 @@
-# Calculates Basal Area
+# Calculate individual tree basal area (`g`)
 
-Calculates Basal Area in square meters.
+Calculates the cross-sectional trunk area (`g`) at breast height (1.30
+m) in square meters (`m^2`) for individual trees.
 
 ## Usage
 
@@ -12,15 +13,17 @@ silv_tree_basal_area(diameter, units = "cm")
 
 - diameter:
 
-  Numeric vector of diameters or diameter classes
+  Numeric vector of tree diameters at breast height (DBH, `d`, measured
+  at 1.30 m) or diameter class centers (`dclass`) in `cm`.
 
 - units:
 
-  The units of the diameter (one of `mm`, `cm`, `dm`, or `m`)
+  Character. Measurement units of `diameter` (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Default is `"cm"`.
 
 ## Value
 
-A numeric vector
+A numeric vector of individual tree basal areas (`g`) in `m^2`.
 
 ## Details
 

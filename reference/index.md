@@ -22,8 +22,6 @@ Functions for estimating forest variables from models or equations
   : List provinces supported by SNFI volume equations
 - [`silv_snfi_species()`](https://cidree.github.io/silviculture/reference/silv_snfi_species.md)
   : List species supported by SNFI volume equations
-- [`silv_biomass()`](https://cidree.github.io/silviculture/reference/silv_biomass.md)
-  **\[deprecated\]** : Calculate Tree Biomass
 
 ## Models and equations
 
@@ -51,89 +49,137 @@ Models and equations used in silv_predict\_\* functions
 Metrics to be calculated tree by tree
 
 - [`silv_tree_dclass()`](https://cidree.github.io/silviculture/reference/silv_tree_dclass.md)
-  : Classify diameters in classes
+  : Classify diameters into diameter classes
+
 - [`silv_tree_basal_area()`](https://cidree.github.io/silviculture/reference/silv_tree_basal_area.md)
-  : Calculates Basal Area
+  :
+
+  Calculate individual tree basal area (`g`)
+
 - [`silv_tree_volume()`](https://cidree.github.io/silviculture/reference/silv_tree_volume.md)
-  : Calculate Tree Volume
+  :
+
+  Calculate individual tree or log volume (`v`)
+
 - [`silv_tree_mean_dbh()`](https://cidree.github.io/silviculture/reference/silv_tree_mean_dbh.md)
-  : Calculate Mean DBH or derive it from Perimeter
+  :
+
+  Calculate mean DBH (`d`) or derive it from circumference
+
 - [`silv_tree_circumference()`](https://cidree.github.io/silviculture/reference/silv_tree_circumference.md)
-  : Calculate Tree Circumference
+  : Calculate normal trunk circumference
+
 - [`silv_tree_basal_area_ha()`](https://cidree.github.io/silviculture/reference/silv_tree_basal_area_ha.md)
-  : Calculate Tree Basal Area per Hectare
+  :
+
+  Calculate tree basal area per hectare (`ba_ha` / `g_ha`)
+
 - [`silv_tree_bal()`](https://cidree.github.io/silviculture/reference/silv_tree_bal.md)
-  : Calculate Basal Area Larger (BAL)
+  :
+
+  Calculate Basal Area of Larger trees (`bal`)
+
 - [`silv_tree_bas()`](https://cidree.github.io/silviculture/reference/silv_tree_bas.md)
-  : Calculate Basal Area Smaller (BAS)
+  :
+
+  Calculate Basal Area of Smaller trees (`bas`)
+
 - [`silv_tree_slenderness()`](https://cidree.github.io/silviculture/reference/silv_tree_slenderness.md)
-  : Calculate Tree Slenderness
+  : Calculate individual tree slenderness coefficient
+
 - [`silv_tree_expansion_factor()`](https://cidree.github.io/silviculture/reference/silv_tree_expansion_factor.md)
-  : Calculate Tree Expansion Factor
+  :
+
+  Calculate tree expansion factor (`expan`)
+
 - [`silv_tree_coordinates()`](https://cidree.github.io/silviculture/reference/silv_tree_coordinates.md)
-  : Calculate Relative and Absolute Tree Coordinates
+  : Calculate relative and absolute tree coordinates
+
 - [`silv_tree_crown_ratio()`](https://cidree.github.io/silviculture/reference/silv_tree_crown_ratio.md)
-  : Calculate Tree Crown Ratio
+  :
+
+  Calculate live crown ratio (`cr`)
+
 - [`silv_tree_summary()`](https://cidree.github.io/silviculture/reference/silv_tree_summary.md)
   : Tree-level inventory summary
-- [`silv_basal_area()`](https://cidree.github.io/silviculture/reference/silv_basal_area.md)
-  **\[deprecated\]** : Calculates Basal Area
-- [`silv_diametric_class()`](https://cidree.github.io/silviculture/reference/silv_diametric_class.md)
-  **\[deprecated\]** : Classify diameters in classes
-- [`silv_volume()`](https://cidree.github.io/silviculture/reference/silv_volume.md)
-  **\[deprecated\]** : Calculate Tree Volume
 
 ## Stand level metrics
 
 Metrics to be calculated per stand or plot of trees
 
 - [`silv_stand_basal_area()`](https://cidree.github.io/silviculture/reference/silv_stand_basal_area.md)
-  : Calculates Basal Area
+  :
+
+  Calculate stand basal area (`G`)
+
 - [`silv_stand_dominant_diameter()`](https://cidree.github.io/silviculture/reference/silv_stand_dominant_diameter.md)
-  : Calculates the dominant diameter
+  :
+
+  Calculate stand dominant diameter (`d0` / `Do`)
+
 - [`silv_stand_dominant_height()`](https://cidree.github.io/silviculture/reference/silv_stand_dominant_height.md)
-  : Calculates the dominant height
+  :
+
+  Calculate stand dominant height (`h0` / `Ho`)
+
 - [`silv_stand_lorey_height()`](https://cidree.github.io/silviculture/reference/silv_stand_lorey_height.md)
-  : Calculates Lorey's Height
+  :
+
+  Calculate Lorey's mean height (`h_lorey` / `hL`)
+
 - [`silv_stand_qmean_diameter()`](https://cidree.github.io/silviculture/reference/silv_stand_qmean_diameter.md)
-  : Calculates the quadratic mean diameter (QMD)
+  :
+
+  Calculate quadratic mean diameter (`dg`)
+
 - [`silv_stand_slenderness()`](https://cidree.github.io/silviculture/reference/silv_stand_slenderness.md)
-  : Calculates the Stand Slenderness Index
+  : Calculate stand slenderness index
+
 - [`silv_site_factor()`](https://cidree.github.io/silviculture/reference/silv_site_factor.md)
-  : Calculates the Site Factor (SF)
+  :
+
+  Calculate Site Factor / Stand Form (`SF`)
+
 - [`silv_summary()`](https://cidree.github.io/silviculture/reference/silv_summary.md)
-  : Calculates a bunch of forest metrics
+  : Summarize forest inventory data
+
 - [`silv_summary_species()`](https://cidree.github.io/silviculture/reference/silv_summary_species.md)
   : Summarize plot data by species
+
 - [`silv_summary_mortality()`](https://cidree.github.io/silviculture/reference/silv_summary_mortality.md)
   : Summarize plot data by mortality status
-- [`silv_dominant_height()`](https://cidree.github.io/silviculture/reference/silv_dominant_height.md)
-  **\[deprecated\]** : Calculates the dominant height
-- [`silv_lorey_height()`](https://cidree.github.io/silviculture/reference/silv_lorey_height.md)
-  **\[deprecated\]** : Calculates Lorey's Height
-- [`silv_ntrees_ha()`](https://cidree.github.io/silviculture/reference/silv_ntrees_ha.md)
-  **\[deprecated\]** : Calculates number of trees per hectare
-- [`silv_sqrmean_diameter()`](https://cidree.github.io/silviculture/reference/silv_sqrmean_diameter.md)
-  **\[deprecated\]** : Calculates the quadratic mean diameter (QMD)
 
 ## Stand density metrics
 
 Stand density and competition metrics
 
 - [`silv_density_ntrees_ha()`](https://cidree.github.io/silviculture/reference/silv_density_ntrees_ha.md)
-  : Calculates number of trees per hectare
+  :
+
+  Calculate number of trees per hectare (`N`)
+
 - [`silv_density_hart()`](https://cidree.github.io/silviculture/reference/silv_density_hart.md)
-  : Hart or Hart-Becking spacing index
+  :
+
+  Hart or Hart-Becking spacing index (`S`)
+
 - [`silv_density_sdi()`](https://cidree.github.io/silviculture/reference/silv_density_sdi.md)
-  : Calculates the Stand Density Index
+  :
+
+  Calculate Reineke's Stand Density Index (`SDI`)
+
 - [`silv_density_sdi_auto()`](https://cidree.github.io/silviculture/reference/silv_density_sdi_auto.md)
   : Predict Stand Density Index automatically
+
 - [`silv_density_sdimax()`](https://cidree.github.io/silviculture/reference/silv_density_sdimax.md)
-  : Calculates the Maximum Stand Density Index (SDImax)
+  :
+
+  Calculate Maximum Stand Density Index (`SDImax`)
+
 - [`silv_density_sdi_class()`](https://cidree.github.io/silviculture/reference/silv_density_sdi_class.md)
-  : Classifies the Stand Density Index
-- [`silv_spacing_index()`](https://cidree.github.io/silviculture/reference/silv_spacing_index.md)
-  **\[deprecated\]** : Hart or Hart-Becking spacing index
+  :
+
+  Classify Stand Density Index (`SDI`)
 
 ## Inventory Sample Size
 
@@ -143,9 +189,6 @@ Calculate and explore forest inventory sample size
   : Calculates sample size for a simple random sampling (SRS)
 - [`silv_sample_size_stratified()`](https://cidree.github.io/silviculture/reference/silv_sample_size_stratified.md)
   : Calculates sample size for a stratified sampling
-- [`silv_sample_size()`](https://cidree.github.io/silviculture/reference/silv_sample_size.md)
-  **\[deprecated\]** : Calculates sample size for a random sampling
-  inventory
 
 ## Treatments
 
@@ -190,3 +233,30 @@ S7 methods
 
 - [`plot()`](https://cidree.github.io/silviculture/reference/plot.md) :
   Plot an object
+
+## Deprecated functions
+
+Superseded functions kept for backward compatibility (scheduled for
+removal)
+
+- [`silv_diametric_class()`](https://cidree.github.io/silviculture/reference/silv_diametric_class.md)
+  **\[deprecated\]** : Classify diameters in classes
+- [`silv_basal_area()`](https://cidree.github.io/silviculture/reference/silv_basal_area.md)
+  **\[deprecated\]** : Calculates Basal Area
+- [`silv_volume()`](https://cidree.github.io/silviculture/reference/silv_volume.md)
+  **\[deprecated\]** : Calculate Tree Volume
+- [`silv_dominant_height()`](https://cidree.github.io/silviculture/reference/silv_dominant_height.md)
+  **\[deprecated\]** : Calculates the dominant height
+- [`silv_lorey_height()`](https://cidree.github.io/silviculture/reference/silv_lorey_height.md)
+  **\[deprecated\]** : Calculates Lorey's Height
+- [`silv_sqrmean_diameter()`](https://cidree.github.io/silviculture/reference/silv_sqrmean_diameter.md)
+  **\[deprecated\]** : Calculates the quadratic mean diameter (QMD)
+- [`silv_spacing_index()`](https://cidree.github.io/silviculture/reference/silv_spacing_index.md)
+  **\[deprecated\]** : Hart or Hart-Becking spacing index
+- [`silv_ntrees_ha()`](https://cidree.github.io/silviculture/reference/silv_ntrees_ha.md)
+  **\[deprecated\]** : Calculates number of trees per hectare
+- [`silv_biomass()`](https://cidree.github.io/silviculture/reference/silv_biomass.md)
+  **\[deprecated\]** : Calculate Tree Biomass
+- [`silv_sample_size()`](https://cidree.github.io/silviculture/reference/silv_sample_size.md)
+  **\[deprecated\]** : Calculates sample size for a random sampling
+  inventory

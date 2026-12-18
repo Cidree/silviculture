@@ -23,8 +23,9 @@ eq_biomass_montero_2005(species, component = "stem", return_r2 = FALSE)
 
 - return_r2:
 
-  A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  A logical value. If TRUE, the function returns the coefficient of
+  determination (\\R^2\\) of the selected model instead of the biomass
+  value.
 
 ## Value
 
@@ -117,12 +118,12 @@ eq_biomass_montero_2005("Pinus pinaster", "AGB")
 #>  @ equation  : chr "montero-2005"
 #>  @ species   : chr "Pinus pinaster"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  5 obs. of  2 variables:
+#>  @ expression: 'data.frame': 5 obs. of  2 variables:
 #>  .. $ expression: chr  "exp((0.191593 ^2) / 2) * exp(-3.43957) * (d ^ 2.56636)" "exp((0.324283 ^2) / 2) * exp(-23.0418) * (d ^ 6.52359)" "exp((0.744427 ^2) / 2) * exp(-6.66264) * (d ^ 2.63946)" "exp((0.527572 ^2) / 2) * exp(-4.66658) * (d ^ 2.38009)" ...
 #>  .. $ species   : chr  "Pinus pinaster" "Pinus pinaster" "Pinus pinaster" "Pinus pinaster" ...
 #>  @ url       : chr "https://gregoriomontero.wordpress.com/wp-content/uploads/2016/09/2005-01-monografc3ada-forestal-13-m-produccic3"| __truncated__
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 3
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 3
 #>  .. $ return_r2: logi FALSE
 #>  .. $ comp     : chr [1:5] "stem" "thick branches" "medium branches" "small branches" ...
 #>  .. $ r2       : num [1:5] 0.964 0.927 0.651 0.752 NA

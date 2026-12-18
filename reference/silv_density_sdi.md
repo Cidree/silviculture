@@ -1,7 +1,8 @@
-# Calculates the Stand Density Index
+# Calculate Reineke's Stand Density Index (`SDI`)
 
-The Stand Density Index (SDI) is the relationship between the average
-tree size and density of trees per hectare.
+Computes Reineke's Stand Density Index (`SDI`, dimensionless), relating
+stand density (`N`, trees/ha) and quadratic mean diameter (`dg`, cm)
+standardized to a reference diameter of `25.4 cm`.
 
 ## Usage
 
@@ -13,29 +14,32 @@ silv_density_sdi(ntrees, dg, beta = 1.605)
 
 - ntrees:
 
-  Numeric vector with number of trees of the diameter class per hectare.
-  If `ntrees = NULL`, the function will assume that each diameter
-  corresponds to only one tree
+  Numeric vector of tree counts or stand density (`N`, trees/ha) for
+  each observation or diameter class. If `ntrees = NULL`, each element
+  is assumed to represent one individual tree (`1`).
 
 - dg:
 
-  Numeric vector of quadratic mean diameters
+  Numeric vector of stand quadratic mean diameters (`dg`) in `cm`.
 
 - beta:
 
-  The Stand Density Index exponent (default is `1.605`).
+  Numeric scalar or vector. Stand Density Index exponent (default is
+  `1.605`, corresponding to Reineke's slope `r = -1.605`; sign is
+  handled automatically via `-abs(beta)`).
 
 ## Value
 
-A numeric vector representing the absolute SDI.
+A numeric vector representing the dimensionless absolute `SDI`.
 
 ## Details
 
-The SDI has different interpretations depending on the species,
-location, and also the management type (even-aged, uneven-aged...). The
-value of maximum SDI must be determined from the literature and used
-carefully. The `beta` exponent allows adjustments for different species
-or mixed stands.
+Calculated as \\SDI = N \cdot (25.4 / dg)^{-\|\beta\|}\\ where `N` is in
+`trees/ha` and `dg` is in `cm`. The SDI has different interpretations
+depending on the species, location, and management type (even-aged,
+uneven-aged...). The value of maximum SDI (`SDImax`) must be determined
+from the literature and used carefully. The `beta` exponent allows
+adjustments for different species or mixed stands.
 
 ## References
 

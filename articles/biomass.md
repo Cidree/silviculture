@@ -24,6 +24,12 @@ library(silviculture)
 
 ## Introduction
 
+Estimating individual tree biomass (`kg`) is essential for quantifying
+forest carbon stocks, bioenergy potential, and stand-level productivity.
+The `silviculture` package provides a unified, vectorized interface to
+published allometric biomass equations for Spanish forest species
+(`biomass_models`), structured around the `S7` object-oriented system.
+
 ## The ModelBiomass object
 
 Biomass models are bundled around the `S7` object-oriented system. We
@@ -84,19 +90,19 @@ and the third one is a *Pinus sylvestris*:
 ``` r
 
 eq_biomass_ruiz_peinado_2011(
-  c("Pinus pinaster", "Pinus sylvestris", "Pinus pinaser"),
+  c("Pinus pinaster", "Pinus sylvestris", "Pinus pinaster"),
   component = "AGB"
 )
 #> <silviculture::ModelBiomass>
 #>  @ equation  : chr "ruiz-peinado-2011"
-#>  @ species   : chr [1:3] "Pinus pinaster" "Pinus sylvestris" "Pinus pinaser"
+#>  @ species   : chr [1:3] "Pinus pinaster" "Pinus sylvestris" "Pinus pinaster"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  7 obs. of  2 variables:
+#>  @ expression: 'data.frame': 7 obs. of  2 variables:
 #>  .. $ expression: chr  "0.0278 * d^2.115 * h^0.618" "0.000381 * d^3.141" "0.0129 * d^2.320" "0.0154 * d^2 * h" ...
 #>  .. $ species   : chr  "Pinus pinaster" "Pinus pinaster" "Pinus pinaster" "Pinus sylvestris" ...
 #>  @ url       : chr "https://doi.org/10.5424/fs/2011201-11643"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 3
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 3
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:7] "stem" "thick and medium branches" "small branches and leaves" "stem" ...
 #>  .. $ rmse       : num [1:7] 14.47 7.04 7.67 34.01 12.63 ...
@@ -135,14 +141,16 @@ which is the main function for calculating the biomass. This functions
 takes a couple of main arguments that are necessary is most of the
 biomass models:
 
-- `diameter`: diameter of the tree in cm
+- `diameter`: diameter at breast height (DBH, `d`, measured at 1.30 m)
+  in `cm`.
 
-- `height`: height of the tree in cm. The height is needed in most of
+- `height`: total tree height (`h`) in `m`. Height is needed in most of
   the models, although there are some that use only the diameter.
 
 - `model`: here we introduce the `eq_biomass_*()` function.
 
-- `ntrees`: number of trees with the specified diameter and height.
+- `ntrees`: number of trees (`N`) with the specified diameter and
+  height.
 
 Let’s calculate the AGB of the three trees we saw before, but we will
 structure them in a data frame:
@@ -177,7 +185,7 @@ trees_tbl |>
     )
   )
 #> ! Cite this model using <https://doi.org/10.5424/fs/2011201-11643>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 #>                 sp dbh    h      agb
 #> 1   Pinus pinaster  40 23.0 580.2280
 #> 2 Pinus sylvestris  42 21.0 689.1023

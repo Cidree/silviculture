@@ -26,55 +26,58 @@ silv_sample_size_stratified(
 
 - data:
 
-  a `data.frame` of pilot inventory data
+  A `data.frame` of pilot inventory data.
 
 - x:
 
-  name of the variable in `data` that was measured (e.g. basal area,
-  volume)
+  Unquoted column name of the measured variable in `data` (e.g., basal
+  area in `m^2/ha`, volume in `m^3/ha`).
 
 - strata:
 
-  name of the variable in `data` with the name of the stratum
+  Unquoted column name of the stratum identifier.
 
 - total_area:
 
-  name of the variable in `data` with the area of the stratum
+  Unquoted column name of the stratum surface area in `m^2`.
 
 - plot_size:
 
-  a numeric vector of length one with plot size in squared meters
+  Numeric scalar with sampling plot area in `m^2`.
 
 - method:
 
-  a charater vector of length one with the id of the method. Available
-  options are `optimal`, `cost`, and `prop`. See details
+  Character scalar specifying the allocation method: `"optimal"`
+  (default), `"cost"`, or `"prop"`. See Details.
 
 - cost:
 
-  name of the variable in `data` with the average cost of measuring one
-  plot of the stratum. Used with `method = 'cost'` for sample size, and
-  for message output in other methods
+  Unquoted column name with the average cost of measuring one plot in
+  each stratum. Used when `method = "cost"` and for cost summaries in
+  other methods.
 
 - max_error:
 
-  maximum allowed relative error
+  Numeric scalar. Maximum allowed relative error as a proportion in
+  `(0, 1)` (default: `0.05`).
 
 - conf_level:
 
-  confidence level
+  Numeric scalar. Confidence level in `(0, 1)` (default: `0.95`).
 
 - max_iter:
 
-  maximum number of iteration to find the plot size
+  Integer scalar. Maximum number of convergence iterations (default:
+  `1000`).
 
 - currency:
 
-  currency to be shown in console output when using `method = 'cost'`
+  Character scalar. Currency label printed in console output when `cost`
+  is supplied (default: `"EUR"`).
 
 - quiet:
 
-  if `TRUE`, messages will be supressed
+  Logical. If `TRUE`, console messages are suppressed.
 
 ## Value
 
@@ -83,13 +86,13 @@ S7 `StratifiedSampleSize` object with:
 - **results**: `data.frame` with the main results by stratum
 
 - **strata_error**: `data.frame` with maximum absolute error \\\mp\\ C.I
-  (max_abs_error, x_min, x_max), and the esimator of the typical error
-  \\\mp\\ C.I (sampling error, x_ci_lo, x_ci_hi)
+  (`max_abs_error`, `x_min`, `x_max`), and the estimator of the sampling
+  error \\\mp\\ C.I (`sampling_error`, `x_ci_lo`, `x_ci_hi`)
 
 - **sampling_error**: `data.frame` with the maximum absolute error
-  \\\mp\\ C.I (max_abs_error, x_min, x_max), and the typical sampling
-  error of the weighted mean \\\mp\\ C.I (sampling error, x_ci_lo,
-  x_ci_hi)
+  \\\mp\\ C.I (`max_abs_error`, `x_min`, `x_max`), and the sampling
+  error of the weighted mean \\\mp\\ C.I (`sampling_error`, `x_ci_lo`,
+  `x_ci_hi`)
 
 - **sampling_opts**: `list` with function options
 
@@ -110,7 +113,7 @@ use three stratified sample size methods:
 
 - **Optimal Allocation with Constant Cost**: using `method = 'optimal'`.
   The sampling units are distributed within the different strata taking
-  into account the size (e.g. 100 ha vs 200 ha) and the heterogeinity
+  into account the size (e.g. 100 ha vs 200 ha) and the heterogeneity
   (e.g. differences in basal area). It minimizes the number of sampling
   units.
 
@@ -119,9 +122,9 @@ use three stratified sample size methods:
 s_j^2}{N}}\\
 
 - **Optimal Allocation with Variable Cost**: using `method = 'cost'`.
-  This method needs to know the cost of a sampling unit in each strata.
+  This method needs to know the cost of a sampling unit in each stratum.
   It will minimize the cost of the inventory, taking into account the
-  size, the heterogeinity, and the cost of the sampling unit of the
+  size, the heterogeneity, and the cost of the sampling unit of the
   strata.
 
 \\n = \frac{t^2\_{n-m} \cdot (\sum^{j = m}\_{j = 1} \cdot P_j \cdot s_j
@@ -156,7 +159,7 @@ Where:
 - **\\\epsilon\\**: maximum allowed absolute error. Calculated from `x`
   and `max_error`
 
-- **N**: the size of the pilot inventory
+- **m**: number of strata (`nrow(data_summ)`)
 
 ## Examples
 

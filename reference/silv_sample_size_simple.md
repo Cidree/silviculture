@@ -21,32 +21,34 @@ silv_sample_size_simple(
 
 - x:
 
-  vector of the variable measured in the pilot inventory (e.g. basal
-  area, volume)
+  Numeric vector of the measured variable in the pilot inventory (e.g.,
+  basal area in `m^2/ha`, volume in `m^3/ha`).
 
 - plot_size:
 
-  a numeric vector of length one with plot size in squared meters
+  Numeric scalar with sampling plot area in `m^2`.
 
 - total_area:
 
-  total area of the study area in squared meters
+  Numeric scalar with total surface area of the study area in `m^2`.
 
 - max_error:
 
-  maximum allowed relative error
+  Numeric scalar. Maximum allowed relative error as a proportion in
+  `(0, 1)` (default: `0.05`).
 
 - conf_level:
 
-  confidence level
+  Numeric scalar. Confidence level in `(0, 1)` (default: `0.95`).
 
 - max_iter:
 
-  maximum number of iteration to find the plot size
+  Integer scalar. Maximum number of convergence iterations (default:
+  `1000`).
 
 - quiet:
 
-  if `TRUE`, messages will be supressed
+  Logical. If `TRUE`, console messages are suppressed.
 
 ## Value
 
@@ -113,13 +115,13 @@ silv_sample_size_simple(
 #> • Sampling effort: 1.2 plots/ha
 #> 
 #> ℹ Calculations assume simple random sampling across the entire area.
-#> <silviculture::SampleSize>
-#>  @ sampling_res :List of 4
+#> <silviculture::SimpleSampleSize>
+#>  @ sampling_res : List of 4
 #>  .. $ min_plots      : num 18
 #>  .. $ ci_lo          : num 35.1
 #>  .. $ ci_up          : num 38.8
 #>  .. $ sampling_effort: num 1.2
-#>  @ sampling_opts:List of 5
+#>  @ sampling_opts: List of 5
 #>  .. $ pilot_plots: num [1:4] 33 37.5 42 35.2
 #>  .. $ plot_size  : num 625
 #>  .. $ total_area : num 150000

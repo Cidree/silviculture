@@ -1,7 +1,8 @@
-# Calculate Mean DBH or derive it from Perimeter
+# Calculate mean DBH (`d`) or derive it from circumference
 
-Calculates the mean diameter at breast height (DBH) from two
-perpendicular measurements or derives it from the perimeter.
+Calculates the arithmetic mean diameter at breast height (DBH, `d`) from
+two perpendicular cross-caliper measurements (`dbh_1`, `dbh_2`), or
+derives DBH from trunk circumference at 1.30 m (`perimeter`).
 
 ## Usage
 
@@ -13,23 +14,28 @@ silv_tree_mean_dbh(dbh1 = NULL, dbh2 = NULL, perimeter = NULL, units = "cm")
 
 - dbh1:
 
-  A numeric vector with the first DBH measurement.
+  Numeric vector with the first caliper DBH measurement (`d_1`, e.g., in
+  `cm`).
 
 - dbh2:
 
-  A numeric vector with the second DBH measurement.
+  Numeric vector with the second perpendicular caliper DBH measurement
+  (`d_2`, e.g., in `cm`).
 
 - perimeter:
 
-  A numeric vector with the perimeter measurement.
+  Numeric vector with trunk circumference at 1.30 m (e.g., in `cm`).
 
 - units:
 
-  The units of the inputs (one of `mm`, `cm`, `dm`, or `m`).
+  Character. Measurement units of inputs (`"mm"`, `"cm"`, `"dm"`, or
+  `"m"`). Kept for interface consistency; output is returned in the same
+  units as the input.
 
 ## Value
 
-A numeric vector with the mean DBH.
+A numeric vector with the mean DBH (`d`) in the same units as the
+inputs.
 
 ## Examples
 

@@ -13,15 +13,16 @@ lid_lhdi(z, interval = 0.5)
 
 - z:
 
-  coordinate Z (height) of the point
+  Numeric vector of LiDAR point heights above ground (`Z`) in `m`.
 
 - interval:
 
-  height of the intervals to calculate the metric
+  Numeric scalar. Height layer interval width in `m` (default: `0.5`).
 
 ## Value
 
-numeric
+A numeric scalar representing the dimensionless LiDAR Height Diversity
+Index (LHDI).
 
 ## References
 

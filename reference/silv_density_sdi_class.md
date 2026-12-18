@@ -1,7 +1,8 @@
-# Classifies the Stand Density Index
+# Classify Stand Density Index (`SDI`)
 
-Classifies the Stand Density Index (SDI) into density classes or
-calculates the relative SDI percentage based on USDA thresholds.
+Classifies Stand Density Index (`sdi`, dimensionless) into qualitative
+density classes or calculates relative SDI (`%` of `max_sdi`) based on
+USDA thresholds.
 
 ## Usage
 
@@ -13,29 +14,32 @@ silv_density_sdi_class(sdi, max_sdi, classify = TRUE)
 
 - sdi:
 
-  A numeric vector representing the Stand Density Index.
+  Numeric vector representing the dimensionless absolute Stand Density
+  Index (`SDI`).
 
 - max_sdi:
 
-  A numeric vector representing the maximum SDI for the species/site.
+  Numeric vector representing the dimensionless maximum SDI (`SDImax`)
+  for the species/site.
 
 - classify:
 
-  A logical value indicating whether to classify the values into density
-  classes (default is `TRUE`). If `FALSE`, it returns the relative SDI
-  as a percentage.
+  Logical. Whether to classify values into density classes (default is
+  `TRUE`). If `FALSE`, returns relative SDI as a percentage (`%`,
+  `0-100`).
 
 ## Value
 
-A character vector with the density classes if `classify = TRUE`, or a
-numeric vector with the relative SDI percentage if `classify = FALSE`.
+A character vector with density classes when `classify = TRUE`, or a
+numeric vector of relative SDI percentages (`%`) when
+`classify = FALSE`.
 
 ## Details
 
-The option `classify = TRUE` will use the `max_sdi` value to classify
-the SDI into four competitive and growth conditions: low density
-(\<24%), moderate density (24-35%), high density (34-55%), and extremely
-high density (\>55%).
+When `classify = TRUE`, relative SDI (`(sdi / max_sdi) * 100`, in `%`)
+is classified into four competitive and growth conditions: low density
+(`<= 24%`), moderate density (`> 24%` and `<= 34%`), high density
+(`> 34%` and `<= 55%`), and extremely high density (`> 55%`).
 
 ## References
 

@@ -28,26 +28,29 @@ silv_predict_biomass_components(
 
 - diameter:
 
-  A numeric vector of tree diameters at breast height (in cm).
+  A numeric vector of tree diameters at breast height (DBH, `d`, in
+  `cm`).
 
 - height:
 
-  An optional numeric vector of tree heights (in m). Defaults to `NULL`.
+  An optional numeric vector of total tree heights (`h`, in `m`).
+  Defaults to `NULL`.
 
 - model_fn:
 
-  A function or character string. The constructer function of the model
+  A function or character string. The constructor function of the model
   (e.g., `eq_biomass_ruiz_peinado_2011`) or the model ID string (e.g.,
   `"ruiz-peinado-2011"`).
 
 - ntrees:
 
-  An optional numeric vector indicating the number of trees in each
-  class. Defaults to `NULL`.
+  An optional numeric vector indicating the number of trees (`N`) in
+  each class. Defaults to `NULL`.
 
 - rcd:
 
-  An optional numeric vector of root collar diameters (in cm).
+  An optional numeric vector of root collar diameters (`rcd` / `d0`, in
+  `cm`).
 
 - bp:
 
@@ -59,8 +62,8 @@ silv_predict_biomass_components(
 
 ## Value
 
-A `data.frame` with the columns `species`, `diameter` (cm), `height` (m,
-if provided), and one additional numeric column (in kg) for each
+A `data.frame` with the columns `species`, `diameter` (`cm`), `height`
+(`m`, if provided), and one additional numeric column (in `kg`) for each
 individual biomass component available for the selected species and
 model.
 

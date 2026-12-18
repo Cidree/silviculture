@@ -33,26 +33,29 @@ silv_predict_biomass_auto(
 
 - diameter:
 
-  A numeric vector of tree diameters at breast height (in cm).
+  A numeric vector of tree diameters at breast height (DBH, `d`, in
+  `cm`).
 
 - height:
 
-  An optional numeric vector of tree heights (in m). Defaults to `NULL`.
+  An optional numeric vector of total tree heights (`h`, in `m`).
+  Defaults to `NULL`.
 
 - component:
 
   A character string specifying the tree component for biomass
-  calculation (e.g., "tree", "stem", "branches"). Defaults to `"tree"`.
+  calculation (e.g., `"tree"`, `"stem"`, `"branches"`). Defaults to
+  `"tree"`.
 
 - ntrees:
 
-  An optional numeric vector indicating the number of trees in each
-  class. Defaults to `NULL` (equivalent to 1 tree per entry).
+  An optional numeric vector indicating the number of trees (`N`) in
+  each class. Defaults to `NULL` (equivalent to `1` tree per entry).
 
 - rcd:
 
-  An optional numeric vector of root collar diameters (in cm). Required
-  for young plantation equations
+  An optional numeric vector of root collar diameters (`rcd` / `d0`, in
+  `cm`). Required for young plantation equations
   ([`eq_biomass_menendez_2022`](https://cidree.github.io/silviculture/reference/eq_biomass_menendez_2022.md)).
 
 - bp:
@@ -75,7 +78,8 @@ silv_predict_biomass_auto(
 
 A `data.frame` containing two columns:
 
-- `biomass`: Numeric vector of predicted biomass values (in kg).
+- `biomass`: Numeric vector of predicted dry biomass values (`w`, in
+  `kg`).
 
 - `biomass_model`: Character vector specifying the model ID used.
 
@@ -90,7 +94,7 @@ auto_results <- silv_predict_biomass_auto(species_vec, d_vec, h_vec)
 #> Warning: No compatible model was found in priority for species: "Quercus petraea" with
 #> component "tree".
 #> ! Cite this model using <https://doi.org/10.5424/fs/2011201-11643>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 print(auto_results)
 #>    biomass     biomass_model
 #> 1 110.7419 ruiz-peinado-2011
@@ -101,7 +105,7 @@ fallback_results <- silv_predict_biomass_auto(species_vec, d_vec, height = NULL)
 #> Warning: No compatible model was found in priority for species: "Quercus petraea" with
 #> component "tree".
 #> ! Cite this model using <https://gregoriomontero.wordpress.com/wp-content/uploads/2016/09/2005-01-monografc3ada-forestal-13-m-produccic3b3n-de-biomasa-y-fijacic3b3n-de-co2-por-los-bosques-espac3b1oles.pdf>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 print(fallback_results)
 #>    biomass biomass_model
 #> 1 89.13531  montero-2005
@@ -124,7 +128,7 @@ biomass_data <- silv_predict_biomass_auto(
 #> Warning: No compatible model was found in priority for species: "Quercus petraea" with
 #> component "tree".
 #> ! Cite this model using <https://doi.org/10.5424/fs/2011201-11643>
-#> ℹ Diameter is assumed to in centimeters, and height is assumed to be in meters
+#> ℹ Diameter is assumed to be in centimeters, and height is assumed to be in meters
 
 inventory_with_biomass <- cbind(inventory, biomass_data)
 print(inventory_with_biomass)

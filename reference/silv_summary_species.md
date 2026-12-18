@@ -1,8 +1,9 @@
 # Summarize plot data by species
 
-Calculates the number of trees, basal area, and optional volume,
-biomass, and carbon per hectare for each species in a plot, and
-optionally provides the top species formatted into columns.
+Calculates stand density (`N`, trees/ha), basal area (`G`, `m^2/ha`),
+and optional volume (`V`, `m^3/ha`), biomass (`W`, `t/ha`), and carbon
+(`C`, `t/ha`) per hectare for each species in a plot, optionally
+pivoting the top `N` species into wide columns.
 
 ## Usage
 
@@ -12,7 +13,7 @@ silv_summary_species(
   plot_id,
   species,
   expan = NULL,
-  g = NULL,
+  g_ha = NULL,
   diameter = NULL,
   volume = NULL,
   volume_units = "dm3",
@@ -26,56 +27,62 @@ silv_summary_species(
 
 - data:
 
-  A data frame or tibble of tree-level data
+  A `data.frame` or `tibble` of tree-level data.
 
 - plot_id:
 
-  Unquoted column name with the plot identifier
+  Unquoted column name with the plot identifier.
 
 - species:
 
-  Unquoted column name with the species identifier
+  Unquoted column name with the species identifier.
 
 - expan:
 
-  Unquoted column name with the expansion factor (trees/ha). If `NULL`,
-  it is assumed each row represents 1 tree/ha.
+  Unquoted column name with the tree expansion factor (`trees/ha`). If
+  `NULL`, each row is assumed to represent `1` tree/ha.
 
-- g:
+- g_ha:
 
-  Unquoted column name with the basal area per tree (m²/ha). If `NULL`,
-  `diameter` must be provided.
+  Unquoted column name with the expanded tree basal area per hectare
+  (`m^2/ha`, e.g., `g_ha` from
+  [`silv_tree_summary()`](https://cidree.github.io/silviculture/reference/silv_tree_summary.md)).
+  If `NULL`, `diameter` must be provided.
 
 - diameter:
 
-  Unquoted column name with the diameter (cm). Used to calculate basal
-  area if `g` is `NULL`.
+  Unquoted column name with tree DBH (`d`, in `cm`). Used to calculate
+  expanded basal area (`m^2/ha`) if `g_ha` is `NULL`.
 
 - volume:
 
-  Unquoted column name with individual tree volume, optional.
+  Unquoted column name with individual tree volume (`dm^3` or `m^3`),
+  optional.
 
 - volume_units:
 
-  Character. Units of the individual tree volume (`"dm3"` or `"m3"`).
+  Character. Units of individual tree `volume` (`"dm3"` or `"m3"`).
   Default is `"dm3"`.
 
 - biomass:
 
-  Unquoted column name with individual tree biomass (kg), optional.
+  Unquoted column name with individual tree biomass (`kg`), optional.
 
 - carbon:
 
-  Unquoted column name with individual tree carbon (kg), optional.
+  Unquoted column name with individual tree carbon (`kg`), optional.
 
 - top_n:
 
-  Number of top species to pivot into columns (default: 3). If `0`, no
-  pivoting is performed.
+  Integer. Number of top species (ranked by basal area) to pivot into
+  wide columns (`sp1`, `G_sp1`, `N_sp1`, ...; default: `3`). If `0`,
+  returns long format.
 
 ## Value
 
-A tibble with species-level summaries.
+A `tibble` with species-level summaries (`N_sp*` in `trees/ha`, `G_sp*`
+in `m^2/ha`, and optional `V_sp*` in `m^3/ha`, `W_sp*` in `t/ha`,
+`C_sp*` in `t/ha`).
 
 ## Examples
 

@@ -29,13 +29,15 @@ eq_biomass_manrique_2017(
 
 - return_r2:
 
-  A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  A logical value. If TRUE, the function returns the coefficient of
+  determination (\\R^2\\) of the selected model instead of the biomass
+  value.
 
 - return_rmse:
 
   A logical value. If TRUE, the function returns the root mean squared
-  error (RMSE) of the selected model instead of the biomass value.
+  error (RMSE, in `kg`) of the selected model instead of the biomass
+  value.
 
 ## Value
 
@@ -91,12 +93,12 @@ eq_biomass_manrique_2017("Quercus petraea", "AGB")
 #>  @ equation  : chr "manrique-2017"
 #>  @ species   : chr "Quercus petraea"
 #>  @ component : chr "AGB"
-#>  @ expression:'data.frame':  3 obs. of  2 variables:
+#>  @ expression: 'data.frame': 3 obs. of  2 variables:
 #>  .. $ expression: chr  "0.001333 * (d ^ 2) * h" "0.006531 * (d ^ 2) * h - 0.07298 * d * h" "0.023772 * (d ^ 2) * h"
 #>  .. $ species   : chr  "Quercus petraea" "Quercus petraea" "Quercus petraea"
 #>  @ url       : chr "https://7cfe.congresoforestal.es/sites/default/files/comunicaciones/772.pdf"
-#>  @ obs       : chr "Diameter is assumed to in centimeters, and height is assumed to be in meters"
-#>  @ params    :List of 5
+#>  @ obs       : chr "Diameter is assumed to be in centimeters, and height is assumed to be in meters"
+#>  @ params    : List of 5
 #>  .. $ return_r2  : logi FALSE
 #>  .. $ return_rmse: logi FALSE
 #>  .. $ comp       : chr [1:3] "stem and thick branches" "medium branches" "small branches"
