@@ -20,6 +20,7 @@ library(silviculture)
 
 ## Introduction
 
+Estimating individual tree biomass (`kg`) is essential for quantifying forest carbon stocks, bioenergy potential, and stand-level productivity. The `silviculture` package provides a unified, vectorized interface to published allometric biomass equations for Spanish forest species (`biomass_models`), structured around the `S7` object-oriented system.
 
 ## The ModelBiomass object
 
@@ -43,7 +44,7 @@ Now, how does the ModelBiomass look like? Imagine we will calculate the abovegro
 
 ```{r}
 eq_biomass_ruiz_peinado_2011(
-  c("Pinus pinaster", "Pinus sylvestris", "Pinus pinaser"),
+  c("Pinus pinaster", "Pinus sylvestris", "Pinus pinaster"),
   component = "AGB"
 )
 ``` 
@@ -70,13 +71,13 @@ The S7 object stores several data that will lately be used by `silv_predict_biom
 
 This function on its own is useless. We need to introduce it into `silv_predict_biomass()`, which is the main function for calculating the biomass. This functions takes a couple of main arguments that are necessary is most of the biomass models:
 
-* `diameter`: diameter of the tree in cm
+* `diameter`: diameter at breast height (DBH, `d`, measured at 1.30 m) in `cm`.
 
-* `height`: height of the tree in cm. The height is needed in most of the models, although there are some that use only the diameter.
+* `height`: total tree height (`h`) in `m`. Height is needed in most of the models, although there are some that use only the diameter.
 
 * `model`: here we introduce the `eq_biomass_*()` function.
 
-* `ntrees`: number of trees with the specified diameter and height.
+* `ntrees`: number of trees (`N`) with the specified diameter and height.
 
 Let's calculate the AGB of the three trees we saw before, but we will structure them in a data frame:
 

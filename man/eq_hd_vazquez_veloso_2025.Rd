@@ -17,7 +17,7 @@ species. It can be a column name if all the species are included in this model.
 See Details for available species. If not specified, it takes the value "All the species", which corresponds
 to a generic model applicable to all species.}
 
-\item{bioregion}{The biogeopgrahic region of the species. Available options are:
+\item{bioregion}{The biogeographic region of the species. Available options are:
 \code{mediterranean}, \code{atlantic}, \code{alpine}, and \code{macaronesian}. If not specified,
 it takes the value \code{mediterranean}, which is the most common region in Spain. You can check the
 distribution of regions here: https://ars.els-cdn.com/content/image/1-s2.0-S037811272500489X-gr1.jpg}

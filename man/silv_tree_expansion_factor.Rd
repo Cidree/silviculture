@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_expansion_factor}
 \alias{silv_tree_expansion_factor}
-\title{Calculate Tree Expansion Factor}
+\title{Calculate tree expansion factor (\code{expan})}
 \usage{
 silv_tree_expansion_factor(
   type = c("fixed_area", "snfi"),
@@ -13,21 +13,26 @@ silv_tree_expansion_factor(
 )
 }
 \arguments{
-\item{type}{Plot type, either \code{"fixed_area"} or \code{"snfi"}.}
+\item{type}{Character. Plot sampling design: \code{"fixed_area"} (default) or \code{"snfi"}.}
 
-\item{plot_area}{Plot area (required for \code{"fixed_area"}).}
+\item{plot_area}{Numeric vector with plot surface area in \code{m^2} (or \code{ha} if
+\code{a_units = "ha"}). Required when \code{type = "fixed_area"}.}
 
-\item{diameter}{Tree DBH (required for \code{"snfi"}).}
+\item{diameter}{Numeric vector of tree DBH (\code{d}, default in \code{cm}). Required
+when \code{type = "snfi"}, where concentric subplot radii are 5 m (\verb{7.5 <= d < 12.5} cm),
+10 m (\verb{12.5 <= d < 22.5} cm), 15 m (\verb{22.5 <= d < 42.5} cm), and 25 m (\code{d >= 42.5} cm).}
 
-\item{d_units}{Units of the diameter.}
+\item{d_units}{Character. Units of \code{diameter} (\code{"mm"}, \code{"cm"}, \code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 
-\item{a_units}{Units of the plot area (one of \code{m2} or \code{ha}).}
+\item{a_units}{Character. Units of \code{plot_area} (\code{"m2"} or \code{"ha"}). Default is \code{"m2"}.}
 }
 \value{
-A numeric vector with the expansion factor.
+A numeric vector with the tree expansion factor (\code{expan}, in \code{trees/ha}).
 }
 \description{
-Calculates the tree expansion factor according to the plot type (fixed area or SNFI concentric plots).
+Calculates the tree expansion factor (\code{expan}, number of trees per hectare
+represented by each sampled tree) for fixed-area plots or Spanish National
+Forest Inventory (SNFI) concentric circular plots.
 }
 \examples{
 silv_tree_expansion_factor(type = "fixed_area", plot_area = 500)

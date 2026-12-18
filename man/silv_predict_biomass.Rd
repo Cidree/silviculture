@@ -15,17 +15,16 @@ silv_predict_biomass(
 )
 }
 \arguments{
-\item{diameter}{A numeric vector of tree diameters at breast height (in cm).}
+\item{diameter}{A numeric vector of tree diameters at breast height (DBH, \code{d}, in \code{cm}).}
 
-\item{height}{A numeric vector of tree heights (in m).}
+\item{height}{A numeric vector of total tree heights (\code{h}, in \code{m}).}
 
-\item{model}{A function. A function with the structure \code{eq_biomass_*()} with
-additional arguments depending on the model used.}
+\item{model}{A \code{ModelBiomass} object created by one of the \verb{eq_biomass_*()} functions.}
 
-\item{ntrees}{An optional numeric value indicating the number of trees in
-this diameter-height class. Defaults to 1 if \code{NULL}.}
+\item{ntrees}{An optional numeric vector indicating the number of trees (\code{N}) in
+this diameter-height class. Defaults to \code{1} if \code{NULL}.}
 
-\item{rcd}{An optional numeric vector of root collar diameters (in cm). Required
+\item{rcd}{An optional numeric vector of root collar diameters (\code{rcd} / \code{d0}, in \code{cm}). Required
 for \code{\link{eq_biomass_menendez_2022}}, which uses root collar diameter
 instead of diameter at breast height. Defaults to \code{diameter} if \code{NULL}.}
 
@@ -37,7 +36,7 @@ for a subset of species in \code{\link{eq_biomass_menendez_2022}} (e.g.
 \item{quiet}{A logical value. If \code{TRUE}, suppresses any informational messages.}
 }
 \value{
-A numeric vector with predicted tree biomass (kg).
+A numeric vector with predicted tree dry biomass (\code{w}, in \code{kg}).
 }
 \description{
 Computes the biomass of a tree species using species-specific allometric

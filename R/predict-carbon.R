@@ -9,7 +9,7 @@
 #' the best available carbon model for each row based on a provided priority list. 
 #' If the exact species is not found, it attempts a genus-level fallback (e.g., "Pinus spp.").
 #'
-#' @param biomass A numeric vector of predicted biomass (in kg).
+#' @param biomass A numeric vector of predicted tree dry biomass (`w`, in `kg`).
 #' @param species A character vector of tree species (e.g., `"Pinus pinaster"`).
 #' @param component A character string or vector specifying the tree component 
 #'   (e.g., `"stem"`, `"roots"`, `"tree"`). Must match the `tree_component` column 
@@ -21,11 +21,11 @@
 #' @param quiet Logical. If `FALSE`, informs the user about genus fallbacks or missing species.
 #'
 #' @return 
-#' For `silv_predict_carbon()`: A numeric vector of predicted carbon (in kg). 
+#' For `silv_predict_carbon()`: A numeric vector of predicted carbon content (`c`, in `kg`). 
 #' Returns `NA` if the species/component combination is not supported by the model.
 #' 
 #' For `silv_predict_carbon_auto()`: A `data.frame` with two columns:
-#'   - `carbon`: The predicted carbon (in kg).
+#'   - `carbon`: The predicted carbon content (`c`, in `kg`).
 #'   - `carbon_model`: The model and species level used (e.g., `"montero-2005"` or `"montero-2005 (genus fallback)"`).
 #'
 #' @name predict_carbon

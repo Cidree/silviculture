@@ -6,7 +6,7 @@ Inventory <- S7::new_class(
   properties = list(
     dclass_metrics = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
     group_metrics = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
-    groups        = S7::new_property(S7::class_character, default = quote(data.frame()))
+    groups        = S7::new_property(S7::class_character, default = quote(character()))
   ),
 
   validator = function(self) {
@@ -23,45 +23,55 @@ Inventory <- S7::new_class(
 
 
 
-#' Calculates a bunch of forest metrics
+#' Summarize forest inventory data
 #'
-#' Summarize forest inventory data calculating most typical variables
+#' Computes stand- and diameter-class-level dendrometric metrics from tree-level
+#' inventory data, with optional on-the-fly volume, biomass, and carbon predictions.
 #'
-#' @param data A tibble of inventory data
+#' @param data A `data.frame` or `tibble` of tree-level inventory data.
 #' @template diameter
 #' @template height
-#' @param plot_size The size of the plot. See [silv_density_ntrees_ha()]
-#' @param .groups A character vector with variables to group by (e.g. plot id, tree
-#'    species, etc)
+#' @param plot_size Numeric scalar or length-2 vector in `m` (radius if `"circular"`,
+#'   side lengths if `"rectangular"`). Not required when `plot_shape = "snfi"`. See
+#'   [silv_density_ntrees_ha()].
+#' @param .groups Character vector of column names to group by (e.g., `c("plot_id", "species")`).
 #' @template dclass_params
-#' @param plot_shape The shape of the sampling plot. Either `circular` or `rectangular`
-#' @param which_h0 The method to calculate the dominant height. See [silv_stand_dominant_height()]
-#' @param which_spacing A character with the name of the index (either `hart` or `hart-brecking`).
-#'    See [silv_density_hart()]
-#' @param volume Unquoted column name with individual tree volume, optional.
-#' @param volume_units Character. Units of the individual tree volume (`"dm3"` or `"m3"`). Default is `"dm3"`.
-#' @param biomass Unquoted column name with individual tree biomass (kg), optional.
-#' @param carbon Unquoted column name with individual tree carbon (kg), optional.
-#' @param predict_volume Logical. If TRUE, predicts tree volume using [silv_predict_snfi_volume()] (default: FALSE).
-#' @param province Unquoted column name or scalar string/integer with the province code/name.
-#' @param species Unquoted column name with tree species identifier.
-#' @param predict_biomass Logical. If TRUE, predicts tree biomass using [silv_predict_biomass_auto()] (default: FALSE).
+#' @param plot_shape Character. Sampling plot design: `"circular"` (default),
+#'   `"rectangular"`, or `"snfi"` (concentric SNFI plots).
+#' @param which_h0 Character. Method to calculate dominant height (`h0`): `"assman"`
+#'   (default) or `"hart"`. See [silv_stand_dominant_height()].
+#' @param which_spacing Character. Hart spacing index formula: `"hart"` (default)
+#'   or `"hart-becking"`. See [silv_density_hart()].
+#' @param volume Unquoted column name with individual tree volume (`dm^3` or `m^3`), optional.
+#' @param volume_units Character. Units of `volume` (`"dm3"` or `"m3"`). Default is `"dm3"`.
+#' @param biomass Unquoted column name with individual tree biomass (`kg`), optional.
+#' @param carbon Unquoted column name with individual tree carbon (`kg`), optional.
+#' @param predict_volume Logical. If `TRUE`, predicts tree volume (`vcc`, `dm^3`)
+#'   using [silv_predict_snfi_volume()] (default: `FALSE`).
+#' @param province Unquoted column name or scalar string/integer with the SNFI province code/name.
+#' @param species Unquoted column name with tree species identifier (scientific name or SNFI code).
+#' @param predict_biomass Logical. If `TRUE`, predicts tree biomass (`kg`) using
+#'   [silv_predict_biomass_auto()] (default: `FALSE`).
 #' @param biomass_component Character. Tree component to predict for biomass (default: `"tree"`).
-#' @param predict_carbon Logical. If TRUE, predicts tree carbon using [silv_predict_carbon_auto()] (default: FALSE).
+#' @param predict_carbon Logical. If `TRUE`, predicts tree carbon (`kg`) using
+#'   [silv_predict_carbon_auto()] (default: `FALSE`).
 #'
 #' @include utils-not-exported.R
-#' @return an S7 `Inventory` list with 2 `tibbles`
+#' @return An S7 `Inventory` object containing two `tibbles`:
+#' - **dclass_metrics**: metrics summarized by `.groups` and diameter class (`dclass` in `cm`,
+#'   `height` in `m`, `ntrees`, `ntrees_ha` in `trees/ha`, `h0` in `m`, `dg` in `cm`,
+#'   `g_ha` in `m^2/ha`, plus optional `v_ha` in `m^3/ha`, `w_ha` in `t/ha`, `c_ha` in `t/ha`).
+#' - **group_metrics**: stand metrics summarized by `.groups` (`d_mean`, `d_median`, `d_sd`,
+#'   `dg` in `cm`; `h_mean`, `h_median`, `h_sd`, `h_lorey`, `h0` in `m`; `ntrees`,
+#'   `ntrees_ha` in `trees/ha`; `g_ha` in `m^2/ha`; `spacing` in `%`; `slenderness`
+#'   as `100 * h_mean [m] / dg [cm]`; plus optional `v_ha` in `m^3/ha`, `w_ha` in `t/ha`,
+#'   `c_ha` in `t/ha`).
+#' - **groups**: character vector of grouping columns.
 #' @export
 #'
 #' @details
-#' The function calculates many inventory parameters and returns two tibbles:
-#'
-#' - \bold{dclass_metrics}: metrics summarized by .groups and diametric classes
-#'
-#' - \bold{group_metrics}: metrics summarized by .groups
-#'
-#' Volume is reported at stand level in \eqn{m^3/\text{ha}} (`v_ha`).
-#' Biomass and carbon are reported at stand level in \eqn{t/\text{ha}} (`w_ha`, `c_ha`).
+#' Volume is aggregated at stand level in \eqn{m^3/\text{ha}} (`v_ha`).
+#' Biomass and carbon are aggregated at stand level in \eqn{t/\text{ha}} (`w_ha`, `c_ha`).
 #'
 #' @examples
 #' silv_summary(
@@ -231,29 +241,35 @@ silv_summary <- function(
   Inventory(
     dclass_metrics = dclass_group_metrics,
     group_metrics  = groups_metrics,
-    groups         = .groups
+    groups         = groups_vec
   )
 }
 
 
 #' Summarize plot data by species
 #'
-#' Calculates the number of trees, basal area, and optional volume, biomass, and carbon per hectare
-#' for each species in a plot, and optionally provides the top species formatted into columns.
+#' Calculates stand density (`N`, trees/ha), basal area (`G`, `m^2/ha`), and optional
+#' volume (`V`, `m^3/ha`), biomass (`W`, `t/ha`), and carbon (`C`, `t/ha`) per hectare
+#' for each species in a plot, optionally pivoting the top `N` species into wide columns.
 #'
-#' @param data A data frame or tibble of tree-level data
-#' @param plot_id Unquoted column name with the plot identifier
-#' @param species Unquoted column name with the species identifier
-#' @param expan Unquoted column name with the expansion factor (trees/ha). If `NULL`, it is assumed each row represents 1 tree/ha.
-#' @param g Unquoted column name with the basal area per tree (m²/ha). If `NULL`, `diameter` must be provided.
-#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g` is `NULL`.
-#' @param volume Unquoted column name with individual tree volume, optional.
-#' @param volume_units Character. Units of the individual tree volume (`"dm3"` or `"m3"`). Default is `"dm3"`.
-#' @param biomass Unquoted column name with individual tree biomass (kg), optional.
-#' @param carbon Unquoted column name with individual tree carbon (kg), optional.
-#' @param top_n Number of top species to pivot into columns (default: 3). If `0`, no pivoting is performed.
+#' @param data A `data.frame` or `tibble` of tree-level data.
+#' @param plot_id Unquoted column name with the plot identifier.
+#' @param species Unquoted column name with the species identifier.
+#' @param expan Unquoted column name with the tree expansion factor (`trees/ha`).
+#'   If `NULL`, each row is assumed to represent `1` tree/ha.
+#' @param g_ha Unquoted column name with the expanded tree basal area per hectare
+#'   (`m^2/ha`, e.g., `g_ha` from [silv_tree_summary()]). If `NULL`, `diameter` must be provided.
+#' @param diameter Unquoted column name with tree DBH (`d`, in `cm`). Used to calculate
+#'   expanded basal area (`m^2/ha`) if `g_ha` is `NULL`.
+#' @param volume Unquoted column name with individual tree volume (`dm^3` or `m^3`), optional.
+#' @param volume_units Character. Units of individual tree `volume` (`"dm3"` or `"m3"`). Default is `"dm3"`.
+#' @param biomass Unquoted column name with individual tree biomass (`kg`), optional.
+#' @param carbon Unquoted column name with individual tree carbon (`kg`), optional.
+#' @param top_n Integer. Number of top species (ranked by basal area) to pivot into
+#'   wide columns (`sp1`, `G_sp1`, `N_sp1`, ...; default: `3`). If `0`, returns long format.
 #'
-#' @return A tibble with species-level summaries.
+#' @return A `tibble` with species-level summaries (`N_sp*` in `trees/ha`, `G_sp*`
+#'   in `m^2/ha`, and optional `V_sp*` in `m^3/ha`, `W_sp*` in `t/ha`, `C_sp*` in `t/ha`).
 #' @export
 #'
 #' @examples
@@ -266,7 +282,7 @@ silv_summary_species <- function(
     plot_id,
     species,
     expan        = NULL,
-    g            = NULL,
+    g_ha         = NULL,
     diameter     = NULL,
     volume       = NULL,
     volume_units = "dm3",
@@ -280,7 +296,7 @@ silv_summary_species <- function(
   plot_id_sym  <- rlang::enquo(plot_id)
   species_sym  <- rlang::enquo(species)
   expan_sym    <- rlang::enquo(expan)
-  g_sym        <- rlang::enquo(g)
+  g_ha_sym     <- rlang::enquo(g_ha)
   diameter_sym <- rlang::enquo(diameter)
   volume_sym   <- rlang::enquo(volume)
   biomass_sym  <- rlang::enquo(biomass)
@@ -296,13 +312,13 @@ silv_summary_species <- function(
     data <- dplyr::mutate(data, .expan = !!expan_sym)
   }
   
-  if (rlang::quo_is_null(g_sym)) {
+  if (rlang::quo_is_null(g_ha_sym)) {
     if (rlang::quo_is_null(diameter_sym)) {
-      cli::cli_abort("Either {.arg g} or {.arg diameter} must be provided.")
+      cli::cli_abort("Either {.arg g_ha} or {.arg diameter} must be provided.")
     }
     data <- dplyr::mutate(data, .g = silv_stand_basal_area(diameter = !!diameter_sym, ntrees = .expan))
   } else {
-    data <- dplyr::mutate(data, .g = !!g_sym)
+    data <- dplyr::mutate(data, .g = !!g_ha_sym)
   }
 
   if (has_vol) {
@@ -363,21 +379,27 @@ silv_summary_species <- function(
 
 #' Summarize plot data by mortality status
 #'
-#' Calculates the number of trees, basal area, and optional volume, biomass, and carbon per hectare
-#' for live and dead trees in a plot.
+#' Calculates stand density (`N`, trees/ha), basal area (`G`, `m^2/ha`), and optional
+#' volume (`V`, `m^3/ha`), biomass (`W`, `t/ha`), and carbon (`C`, `t/ha`) per hectare
+#' partitioned between alive and dead trees in each plot.
 #'
-#' @param data A data frame or tibble of tree-level data
-#' @param plot_id Unquoted column name with the plot identifier
-#' @param dead Unquoted column name indicating if the tree is dead (e.g., TRUE/FALSE or 1/0)
-#' @param expan Unquoted column name with the expansion factor (trees/ha). If `NULL`, it is assumed each row represents 1 tree/ha.
-#' @param g Unquoted column name with the basal area per tree (m²/ha). If `NULL`, `diameter` must be provided.
-#' @param diameter Unquoted column name with the diameter (cm). Used to calculate basal area if `g` is `NULL`.
-#' @param volume Unquoted column name with individual tree volume, optional.
-#' @param volume_units Character. Units of the individual tree volume (`"dm3"` or `"m3"`). Default is `"dm3"`.
-#' @param biomass Unquoted column name with individual tree biomass (kg), optional.
-#' @param carbon Unquoted column name with individual tree carbon (kg), optional.
+#' @param data A `data.frame` or `tibble` of tree-level data.
+#' @param plot_id Unquoted column name with the plot identifier.
+#' @param dead Unquoted column name indicating whether the tree is dead (`TRUE`/`FALSE` or `1`/`0`).
+#' @param expan Unquoted column name with the tree expansion factor (`trees/ha`).
+#'   If `NULL`, each row is assumed to represent `1` tree/ha.
+#' @param g_ha Unquoted column name with the expanded tree basal area per hectare
+#'   (`m^2/ha`, e.g., `g_ha` from [silv_tree_summary()]). If `NULL`, `diameter` must be provided.
+#' @param diameter Unquoted column name with tree DBH (`d`, in `cm`). Used to calculate
+#'   expanded basal area (`m^2/ha`) if `g_ha` is `NULL`.
+#' @param volume Unquoted column name with individual tree volume (`dm^3` or `m^3`), optional.
+#' @param volume_units Character. Units of individual tree `volume` (`"dm3"` or `"m3"`). Default is `"dm3"`.
+#' @param biomass Unquoted column name with individual tree biomass (`kg`), optional.
+#' @param carbon Unquoted column name with individual tree carbon (`kg`), optional.
 #'
-#' @return A tibble with plot-level mortality summaries.
+#' @return A `tibble` with plot-level mortality summaries (`N_alive`/`N_dead` in `trees/ha`,
+#'   `G_alive`/`G_dead` in `m^2/ha`, and optional `V_alive`/`V_dead` in `m^3/ha`,
+#'   `W_alive`/`W_dead` in `t/ha`, `C_alive`/`C_dead` in `t/ha`).
 #' @export
 #'
 #' @examples
@@ -391,7 +413,7 @@ silv_summary_mortality <- function(
     plot_id,
     dead,
     expan        = NULL,
-    g            = NULL,
+    g_ha         = NULL,
     diameter     = NULL,
     volume       = NULL,
     volume_units = "dm3",
@@ -404,7 +426,7 @@ silv_summary_mortality <- function(
   plot_id_sym  <- rlang::enquo(plot_id)
   dead_sym     <- rlang::enquo(dead)
   expan_sym    <- rlang::enquo(expan)
-  g_sym        <- rlang::enquo(g)
+  g_ha_sym     <- rlang::enquo(g_ha)
   diameter_sym <- rlang::enquo(diameter)
   volume_sym   <- rlang::enquo(volume)
   biomass_sym  <- rlang::enquo(biomass)
@@ -420,13 +442,13 @@ silv_summary_mortality <- function(
     data <- dplyr::mutate(data, .expan = !!expan_sym)
   }
   
-  if (rlang::quo_is_null(g_sym)) {
+  if (rlang::quo_is_null(g_ha_sym)) {
     if (rlang::quo_is_null(diameter_sym)) {
-      cli::cli_abort("Either {.arg g} or {.arg diameter} must be provided.")
+      cli::cli_abort("Either {.arg g_ha} or {.arg diameter} must be provided.")
     }
     data <- dplyr::mutate(data, .g = silv_stand_basal_area(diameter = !!diameter_sym, ntrees = .expan))
   } else {
-    data <- dplyr::mutate(data, .g = !!g_sym)
+    data <- dplyr::mutate(data, .g = !!g_ha_sym)
   }
 
   if (has_vol) {

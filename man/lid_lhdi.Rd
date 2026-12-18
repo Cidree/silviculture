@@ -7,12 +7,12 @@
 lid_lhdi(z, interval = 0.5)
 }
 \arguments{
-\item{z}{coordinate Z (height) of the point}
+\item{z}{Numeric vector of LiDAR point heights above ground (\code{Z}) in \code{m}.}
 
-\item{interval}{height of the intervals to calculate the metric}
+\item{interval}{Numeric scalar. Height layer interval width in \code{m} (default: \code{0.5}).}
 }
 \value{
-numeric
+A numeric scalar representing the dimensionless LiDAR Height Diversity Index (LHDI).
 }
 \description{
 LiDAR metric that calculates the LiDAR Height Diversity Index, which

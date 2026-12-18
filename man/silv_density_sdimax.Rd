@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-stand-density.R
 \name{silv_density_sdimax}
 \alias{silv_density_sdimax}
-\title{Calculates the Maximum Stand Density Index (SDImax)}
+\title{Calculate Maximum Stand Density Index (\code{SDImax})}
 \usage{
 silv_density_sdimax(
   species,
@@ -12,22 +12,24 @@ silv_density_sdimax(
 )
 }
 \arguments{
-\item{species}{Character vector. Scientific names of the tree species.}
+\item{species}{Character vector of scientific names of the tree species.}
 
-\item{model}{Character. The source article or model database (default is \code{"rodriguez-prado-2020"}).}
+\item{model}{Character. Source article or model database (default is \code{"rodriguez-prado-2020"}).}
 
-\item{climatic_model}{Character. The specific climate-dependent model name (e.g. \code{"P1"}, \code{"MXT3"}).
+\item{climatic_model}{Character. Specific climate-dependent model name (e.g., \code{"P1"}, \code{"MXT3"}).
 Required if \code{clim_value} is provided, and must not be \code{"basic"}.}
 
-\item{clim_value}{Numeric vector. Values of the climatic variable corresponding to the selected
-climate model. If \code{NULL} (default), the reference model (\code{"basic"}) is calculated.}
+\item{clim_value}{Numeric vector of climatic variable values corresponding to
+\code{climatic_model} (units depend on the selected climatic predictor in
+\link{sdimax_models}). If \code{NULL} (default), the reference model (\code{"basic"}) is computed.}
 }
 \value{
-A numeric vector representing the SDImax for each species.
+A numeric vector representing the dimensionless \code{SDImax} for each species.
 }
 \description{
-The Maximum Stand Density Index (SDImax) represents the maximum stand carrying capacity,
-calculated using coefficients from Rodríguez de Prado (2020) by default.
+Computes the Maximum Stand Density Index (\code{SDImax}, dimensionless),
+representing maximum stand carrying capacity, using coefficients from
+Rodríguez de Prado (2020) by default.
 }
 \details{
 If \code{clim_value} is \code{NULL}, the function computes the reference SDImax (SDImaxREF)

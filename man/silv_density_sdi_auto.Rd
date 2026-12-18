@@ -17,48 +17,40 @@ silv_density_sdi_auto(
 )
 }
 \arguments{
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{dg}{Numeric vector of quadratic mean diameters}
+\item{dg}{Numeric vector of stand quadratic mean diameters (\code{dg}) in \code{cm}.}
 
-\item{species}{A character string or vector of tree species (e.g., \code{"Pinus sylvestris"}).}
+\item{species}{Character string or vector of scientific species names (e.g., \code{"Pinus sylvestris"}).}
 
-\item{country}{A character string or vector of the country (e.g., \code{"Spain"}).
+\item{country}{Character string or vector of country names (e.g., \code{"Spain"}).
 Defaults to \code{NULL} (no country specified).}
 
-\item{region}{A character string or vector of the region (e.g., \code{"Castilla y León"}).
+\item{region}{Character string or vector of region names (e.g., \code{"Castilla y León"}).
 Defaults to \code{NULL} (no region specified).}
 
-\item{classify}{A logical value indicating whether to automatically calculate \code{SDImax}
-and classify the values (default is \code{FALSE}).}
+\item{classify}{Logical. Whether to automatically calculate \code{SDImax} and
+classify relative stand density (default is \code{FALSE}).}
 
-\item{climatic_model}{Character. The specific climate-dependent model name (e.g. \code{"P1"}, \code{"MXT3"}).
-Passed to \code{\link{silv_density_sdimax}} when \code{classify = TRUE}.}
+\item{climatic_model}{Character. Specific climate-dependent model name (e.g., \code{"P1"}, \code{"MXT3"}).
+Passed to \code{\link[=silv_density_sdimax]{silv_density_sdimax()}} when \code{classify = TRUE}.}
 
-\item{clim_value}{Numeric vector. Values of the climatic variable corresponding to the selected
-climate model. Passed to \code{\link{silv_density_sdimax}} when \code{classify = TRUE}.}
+\item{clim_value}{Numeric vector of climatic variable values corresponding to
+\code{climatic_model} (e.g., precipitation in \code{mm} or temperature). Passed to
+\code{\link[=silv_density_sdimax]{silv_density_sdimax()}} when \code{classify = TRUE}.}
 
 \item{quiet}{Logical. If \code{FALSE}, informs the user about fallbacks to genus or default models.}
 }
 \value{
-A \code{data.frame} with the columns:
+A \code{data.frame} with columns:
 \itemize{
-\item \code{sdi}: The computed absolute Stand Density Index.
-\item \code{beta}: The beta exponent used for the calculation.
-\item \code{sdi_model}: The model used for beta exponent.
-\item \code{sdimax}: (If \code{classify = TRUE}) The maximum SDI for the species.
-\item \code{sdi_class}: (If \code{classify = TRUE}) The density classification.
-\item{quiet}{Logical. If \code{FALSE}, informs the user about fallbacks to genus or default models.}
-}
-\value{
-A \code{data.frame} with three columns:
-\itemize{
-\item \code{sdi}: The computed absolute Stand Density Index.
-\item \code{beta}: The beta exponent used for the calculation.
-\item \code{sdi_model}: The model used (e.g., \code{"del-rio-2006 (Spain, Castilla y León)"},
-\code{"reineke-1933 (-1.605)"}, etc.).
+\item \code{sdi}: Dimensionless absolute Stand Density Index (\code{SDI}).
+\item \code{beta}: Reineke beta exponent (slope) used in the calculation.
+\item \code{sdi_model}: Reference and geographic scope of the \code{beta} exponent used.
+\item \code{sdimax}: (If \code{classify = TRUE}) Dimensionless maximum SDI (\code{SDImax}) for the species.
+\item \code{sdi_class}: (If \code{classify = TRUE}) Qualitative density class based on relative SDI.
 }
 }
 \description{
@@ -86,6 +78,7 @@ silv_density_sdi_auto(
   dg = 23.4,
   species = "Pinus sylvestris",
   classify = TRUE
+)
 # Fallback to default
 silv_density_sdi_auto(
   ntrees = 800,

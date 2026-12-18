@@ -2,20 +2,23 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_basal_area}
 \alias{silv_tree_basal_area}
-\title{Calculates Basal Area}
+\title{Calculate individual tree basal area (\code{g})}
 \usage{
 silv_tree_basal_area(diameter, units = "cm")
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{units}{The units of the diameter (one of \code{mm}, \code{cm}, \code{dm}, or \code{m})}
+\item{units}{Character. Measurement units of \code{diameter} (\code{"mm"}, \code{"cm"},
+\code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 }
 \value{
-A numeric vector
+A numeric vector of individual tree basal areas (\code{g}) in \code{m^2}.
 }
 \description{
-Calculates Basal Area in square meters.
+Calculates the cross-sectional trunk area (\code{g}) at breast height (1.30 m) in
+square meters (\code{m^2}) for individual trees.
 }
 \details{
 The function uses the next formula:

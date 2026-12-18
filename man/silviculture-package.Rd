@@ -8,22 +8,24 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Perform common dendrometry operations such as inventory preparing, and inventory data analysis.
+Perform common forest inventory and silvicultural operations, including tree- and stand-level dendrometric summaries, stand density indices (SDI and SDImax), site quality metrics, allometric volume, biomass, and carbon predictions, thinning simulations, sample size estimation, and LiDAR-derived structural metrics.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://cidree.github.io/silviculture/}
+  \item \url{https://github.com/Cidree/silviculture}
+  \item Report bugs at \url{https://github.com/Cidree/silviculture/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Adrián Cidre González \email{adrian.cidre@gmail.com}
+\strong{Maintainer}: Adrián Cidre González \email{adrian.cidre@gmail.com} (\href{https://orcid.org/0000-0002-3310-3052}{ORCID})
 
 Authors:
 \itemize{
-  \item Adrián Cidre González \email{adrian.cidre@gmail.com}
-  \item Aitor Vázquez Veloso \email{aitor.vazquez.veloso@uva.es}
+  \item Adrián Cidre González \email{adrian.cidre@gmail.com} (\href{https://orcid.org/0000-0002-3310-3052}{ORCID})
+  \item Aitor Vázquez Veloso \email{aitor.vazquez.veloso@uva.es} (\href{https://orcid.org/0000-0003-0227-506X}{ORCID})
 }
 
 }

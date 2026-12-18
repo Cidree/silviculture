@@ -2,7 +2,7 @@
 
 
 StratifiedSampleSize <- S7::new_class(
-  name    = "SampleSize",
+  name    = "StratifiedSampleSize",
   package = "silviculture",
   properties = list(
     results        = S7::new_property(S7::class_data.frame, default = quote(data.frame())),
@@ -14,7 +14,7 @@ StratifiedSampleSize <- S7::new_class(
 
 
 SimpleSampleSize <- S7::new_class(
-  name    = "SampleSize",
+  name    = "SimpleSampleSize",
   package = "silviculture",
   properties = list(
     sampling_res  = S7::new_property(S7::class_list, default = quote(list())),
@@ -31,21 +31,21 @@ SimpleSampleSize <- S7::new_class(
 #' Calculates the sample size needed for a stratified inventory, estimated from 
 #' pilot inventory data.
 #'
-#' @param data a `data.frame` of pilot inventory data
-#' @param x name of the variable in `data` that was measured (e.g. basal area, volume)
-#' @param strata name of the variable in `data` with the name of the stratum
-#' @param total_area name of the variable in `data` with the area of the stratum
-#' @param plot_size a numeric vector of length one with plot size in squared meters
-#' @param method a charater vector of length one with the id of the method. Available
-#' options are `optimal`, `cost`, and `prop`. See details
-#' @param cost name of the variable in `data` with the average cost of measuring one plot
-#' of the stratum. Used with `method = 'cost'` for sample size, and for message output in
-#' other methods
-#' @param max_error maximum allowed relative error
-#' @param conf_level confidence level
-#' @param max_iter maximum number of iteration to find the plot size
-#' @param currency currency to be shown in console output when using `method = 'cost'`
-#' @param quiet if \code{TRUE}, messages will be supressed
+#' @param data A `data.frame` of pilot inventory data.
+#' @param x Unquoted column name of the measured variable in `data` (e.g., basal area in `m^2/ha`, volume in `m^3/ha`).
+#' @param strata Unquoted column name of the stratum identifier.
+#' @param total_area Unquoted column name of the stratum surface area in `m^2`.
+#' @param plot_size Numeric scalar with sampling plot area in `m^2`.
+#' @param method Character scalar specifying the allocation method: `"optimal"`
+#'   (default), `"cost"`, or `"prop"`. See Details.
+#' @param cost Unquoted column name with the average cost of measuring one plot
+#'   in each stratum. Used when `method = "cost"` and for cost summaries in other methods.
+#' @param max_error Numeric scalar. Maximum allowed relative error as a proportion
+#'   in `(0, 1)` (default: `0.05`).
+#' @param conf_level Numeric scalar. Confidence level in `(0, 1)` (default: `0.95`).
+#' @param max_iter Integer scalar. Maximum number of convergence iterations (default: `1000`).
+#' @param currency Character scalar. Currency label printed in console output when `cost` is supplied (default: `"EUR"`).
+#' @param quiet Logical. If `TRUE`, console messages are suppressed.
 #' 
 #' @importFrom stats var
 #' @importFrom utils tail
@@ -55,13 +55,13 @@ SimpleSampleSize <- S7::new_class(
 #' 
 #' * **results**: `data.frame` with the main results by stratum
 #' 
-#' * **strata_error**: `data.frame` with maximum absolute error \eqn{\mp} C.I (max_abs_error, 
-#' x_min, x_max), and the esimator of the typical error \eqn{\mp} C.I (sampling error, x_ci_lo, 
-#' x_ci_hi)
+#' * **strata_error**: `data.frame` with maximum absolute error \eqn{\mp} C.I (`max_abs_error`, 
+#' `x_min`, `x_max`), and the estimator of the sampling error \eqn{\mp} C.I (`sampling_error`, `x_ci_lo`, 
+#' `x_ci_hi`)
 #' 
-#' * **sampling_error**: `data.frame` with the maximum absolute error \eqn{\mp} C.I (max_abs_error, 
-#' x_min, x_max), and the typical sampling error of the weighted mean \eqn{\mp} C.I (sampling error, 
-#' x_ci_lo, x_ci_hi)
+#' * **sampling_error**: `data.frame` with the maximum absolute error \eqn{\mp} C.I (`max_abs_error`, 
+#' `x_min`, `x_max`), and the sampling error of the weighted mean \eqn{\mp} C.I (`sampling_error`, 
+#' `x_ci_lo`, `x_ci_hi`)
 #' 
 #' * **sampling_opts**: `list` with function options
 #' 
@@ -80,14 +80,14 @@ SimpleSampleSize <- S7::new_class(
 #' 
 #' - **Optimal Allocation with Constant Cost**: using `method = 'optimal'`. The sampling units
 #' are distributed within the different strata taking into account the size (e.g. 100 ha vs 200 
-#' ha) and the heterogeinity (e.g. differences in basal area). It minimizes the number of 
+#' ha) and the heterogeneity (e.g. differences in basal area). It minimizes the number of 
 #' sampling units.
 #' 
 #' \eqn{n = \frac{t^2_{n - m} \cdot (\sum^{j = m}_{j = 1} P_j \cdot s_j)^2 }{\epsilon^2 + \frac{t^2_{n - m} \cdot \sum^{j = m}_{j = 1} P_j \cdot s_j^2}{N}}}
 #' 
 #' - **Optimal Allocation with Variable Cost**: using `method = 'cost'`. This method needs to know
-#' the cost of a sampling unit in each strata. It will minimize the cost of the inventory,
-#' taking into account the size, the heterogeinity, and the cost of the sampling unit of the strata.
+#' the cost of a sampling unit in each stratum. It will minimize the cost of the inventory,
+#' taking into account the size, the heterogeneity, and the cost of the sampling unit of the strata.
 #' 
 #' \eqn{n = \frac{t^2_{n-m} \cdot (\sum^{j = m}_{j = 1} \cdot P_j \cdot s_j \cdot \sqrt{c_j}) \cdot (\sum^{j = m}_{j = 1} \cdot \frac{P_j \cdot s_j}{\sqrt{c_j}})}{\epsilon^2 + \frac{t^2_{n - m} \cdot \sum^{j = m}_{j = 1} P_j \cdot s_j^2}{N}}}
 #' 
@@ -113,7 +113,7 @@ SimpleSampleSize <- S7::new_class(
 #' 
 #' - **\eqn{\epsilon}**: maximum allowed absolute error. Calculated from `x` and `max_error`
 #' 
-#' - **N**: the size of the pilot inventory
+#' - **m**: number of strata (`nrow(data_summ)`)
 #' 
 #' @importFrom stats qt sd
 #'
@@ -185,7 +185,8 @@ silv_sample_size_stratified <- function(
   ## store cost as a new variable (needed for message)
   cost <- data_summ$cost
   ## population size
-  max_n <- sum(data_summ$area) / plot_size  
+  area_vals <- dplyr::pull(data_summ, {{ total_area }})
+  max_n <- sum(area_vals) / plot_size  
   ## add population size to each stratum
   data_summ <- cbind(data_summ, max_n = max_n * data_summ$prop)
   ## calculate Student's t for selected CI
@@ -250,7 +251,7 @@ silv_sample_size_stratified <- function(
   ) |> ceiling()
   data_summ <- cbind(data_summ, n = final_n)
   ## 2.5. Calculate effort (n_parc per hectare)
-  sampling_effort <- (final_n / data_summ$area * 10000) |> round(1)
+  sampling_effort <- (final_n / dplyr::pull(data_summ, {{ total_area }}) * 10000) |> round(1)
   data_summ <- cbind(data_summ, sampling_effort = sampling_effort)
   # 3. Calculate errors 
   ## 3.1. Typical error - estimation of SD of the estimation error (by stratum)
@@ -363,13 +364,13 @@ silv_sample_size_stratified <- function(
 #' Calculates the sample size needed for a SRS inventory, estimated from 
 #' pilot inventory data.
 #'
-#' @param x vector of the variable measured in the pilot inventory (e.g. basal area, volume)
-#' @param plot_size a numeric vector of length one with plot size in squared meters
-#' @param total_area total area of the study area in squared meters
-#' @param max_error maximum allowed relative error
-#' @param conf_level confidence level
-#' @param max_iter maximum number of iteration to find the plot size
-#' @param quiet if \code{TRUE}, messages will be supressed
+#' @param x Numeric vector of the measured variable in the pilot inventory (e.g., basal area in `m^2/ha`, volume in `m^3/ha`).
+#' @param plot_size Numeric scalar with sampling plot area in `m^2`.
+#' @param total_area Numeric scalar with total surface area of the study area in `m^2`.
+#' @param max_error Numeric scalar. Maximum allowed relative error as a proportion in `(0, 1)` (default: `0.05`).
+#' @param conf_level Numeric scalar. Confidence level in `(0, 1)` (default: `0.95`).
+#' @param max_iter Integer scalar. Maximum number of convergence iterations (default: `1000`).
+#' @param quiet Logical. If `TRUE`, console messages are suppressed.
 #'
 #' @returns SimpleSampleSize object
 #' @export
@@ -557,6 +558,8 @@ plot <- S7::new_generic("plot", "x", function(x, ..., min_error = .01, max_error
 #'
 #' @export
 S7::method(plot, SimpleSampleSize) <- function(x, ..., min_error = .01, max_error = .5) {
+
+  rlang::check_installed("ggplot2", reason = "to plot SimpleSampleSize objects")
 
   ## create intervals
   intervals_vec <- seq(min_error, max_error, by = 0.01)

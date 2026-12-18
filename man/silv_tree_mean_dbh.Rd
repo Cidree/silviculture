@@ -2,25 +2,28 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_mean_dbh}
 \alias{silv_tree_mean_dbh}
-\title{Calculate Mean DBH or derive it from Perimeter}
+\title{Calculate mean DBH (\code{d}) or derive it from circumference}
 \usage{
 silv_tree_mean_dbh(dbh1 = NULL, dbh2 = NULL, perimeter = NULL, units = "cm")
 }
 \arguments{
-\item{dbh1}{A numeric vector with the first DBH measurement.}
+\item{dbh1}{Numeric vector with the first caliper DBH measurement (\code{d_1}, e.g., in \code{cm}).}
 
-\item{dbh2}{A numeric vector with the second DBH measurement.}
+\item{dbh2}{Numeric vector with the second perpendicular caliper DBH measurement (\code{d_2}, e.g., in \code{cm}).}
 
-\item{perimeter}{A numeric vector with the perimeter measurement.}
+\item{perimeter}{Numeric vector with trunk circumference at 1.30 m (e.g., in \code{cm}).}
 
-\item{units}{The units of the inputs (one of \code{mm}, \code{cm}, \code{dm}, or \code{m}).}
+\item{units}{Character. Measurement units of inputs (\code{"mm"}, \code{"cm"}, \code{"dm"},
+or \code{"m"}). Kept for interface consistency; output is returned in the same
+units as the input.}
 }
 \value{
-A numeric vector with the mean DBH.
+A numeric vector with the mean DBH (\code{d}) in the same units as the inputs.
 }
 \description{
-Calculates the mean diameter at breast height (DBH) from two perpendicular
-measurements or derives it from the perimeter.
+Calculates the arithmetic mean diameter at breast height (DBH, \code{d}) from two
+perpendicular cross-caliper measurements (\code{dbh_1}, \code{dbh_2}), or derives DBH
+from trunk circumference at 1.30 m (\code{perimeter}).
 }
 \examples{
 silv_tree_mean_dbh(dbh1 = 20, dbh2 = 22)

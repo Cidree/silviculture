@@ -2,27 +2,32 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_site_factor}
 \alias{silv_site_factor}
-\title{Calculates the Site Factor (SF)}
+\title{Calculate Site Factor / Stand Form (\code{SF})}
 \usage{
 silv_site_factor(species, d0, h0)
 }
 \arguments{
-\item{species}{Character vector. Scientific names of the tree species.}
+\item{species}{Character vector of scientific names of the tree species (e.g., \code{"Pinus sylvestris"}).}
 
-\item{d0}{Numeric vector. Dominant diameter.}
+\item{d0}{Numeric vector of stand dominant diameters (\code{Do}) in \code{cm}.}
 
-\item{h0}{Numeric vector. Dominant height.}
+\item{h0}{Numeric vector of stand dominant heights (\code{Ho}) in \code{m}.}
 }
 \value{
-A numeric vector representing the Site Factor. \code{NA} for unsupported species.
+A numeric vector representing the Site Factor (\code{SF}, expected dominant
+height in \code{m} at reference diameter \code{d_ref}), or \code{NA_real_} for unsupported species.
 }
 \description{
-The site factor is a variable used in growth equations based on the
-dominant height and dominant dbh.
+Computes the Site Factor (\code{SF}, also known as Stand Form, in \code{m}), a
+diameter-height based site quality index used in growth models for mixed,
+uneven-aged, or unknown-age stands, following Aguirre et al. (2022).
 }
 \examples{
 silv_site_factor(species = "Pinus sylvestris", d0 = 25, h0 = 15)
 }
 \references{
-Aguirre, A., et al. (2022).
+Aguirre, A., Moreno-Fernández, D., Alberdi, I., Hernández, L., Adame, P.,
+Cañellas, I., & Montes, F. (2022). Mapping forest site quality at national
+level. Forest Ecology and Management, 508, 120043.
+\doi{10.1016/j.foreco.2022.120043}
 }

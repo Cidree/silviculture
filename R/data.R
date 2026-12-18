@@ -1,24 +1,48 @@
 #' Forest inventory samples
 #'
-#' Inventory data from Spanish National Forest Inventory
+#' Sample tree-level forest inventory data from the Spanish National Forest Inventory.
 #'
-#' @format A `tibble`
+#' @format A `tibble` with 162 rows and 4 variables:
+#' \describe{
+#'   \item{plot_id}{Integer. Unique plot identifier.}
+#'   \item{species}{Integer. Spanish National Forest Inventory (SNFI) numeric species code.}
+#'   \item{diameter}{Numeric. Tree diameter at breast height (DBH, `d`) in `cm`.}
+#'   \item{height}{Numeric. Total tree height (`h`) in `m`.}
+#' }
 "inventory_samples"
 
 
 #' Biomass models
 #'
-#' Biomass models available in \code{silviculture} package. If you would like
-#' to suggest new models, please open a new issue.
+#' Allometric biomass equations available in the `silviculture` package
+#' (output biomass in `kg`). If you would like to suggest new models, please
+#' open a new issue.
 #'
-#' @format A `tibble`
+#' @format A `tibble` with 427 rows and 15 variables:
+#' \describe{
+#'   \item{article_id}{Character. Short identifier of the source article (e.g., `"ruiz-peinado-2011"`).}
+#'   \item{title}{Character. Full title of the source article.}
+#'   \item{doi_url}{Character. DOI or reference URL of the source article.}
+#'   \item{country}{Character. Country where the study was conducted.}
+#'   \item{region}{Character. Region within the country.}
+#'   \item{species}{Character. Scientific name of the tree species (or functional group).}
+#'   \item{tree_age}{Character. Stand age group (`"mature"` or `"young"`).}
+#'   \item{stand_composition}{Character. Stand composition (`"pure"` or `"mixed"`).}
+#'   \item{biomass_group}{Character. Biomass group (`"AGB"` or `"BGB"`, or `NA` for pre-summed total tree).}
+#'   \item{tree_group}{Character. Structural tree group (e.g., `"stem"`, `"branches"`, `"roots"`, `"tree"`).}
+#'   \item{tree_component}{Character. Specific tree component (e.g., `"stem"`, `"thick branches"`, `"leaves"`, `"roots"`).}
+#'   \item{expression}{Character. R arithmetic expression predicting dry biomass in `kg` from `d` (`cm`), `h` (`m`), `rcd` (`cm`), or `bp` (`m^3`).}
+#'   \item{r2}{Numeric. Coefficient of determination (\eqn{R^2}) of the fitted model, if reported.}
+#'   \item{rmse}{Numeric. Root mean square error (RMSE, in `kg`) of the fitted model, if reported.}
+#'   \item{obs}{Character. Additional observations on input variables and units.}
+#' }
 "biomass_models"
 
 
 #' Carbon content models
 #'
 #' Carbon content percentages per biomass component available in the
-#' \code{silviculture} package, compiled from Díeguez-Aranda et al. (2009)
+#' `silviculture` package, compiled from Diéguez-Aranda et al. (2009)
 #' and Montero et al. (2005). If you would like to suggest new models, please
 #' open a new issue.
 #'
@@ -48,7 +72,7 @@
 #' }
 #'
 #' @references
-#' Díeguez-Aranda, U., Rojo Alboreca, A., Castedo-Dorado, F., Álvarez
+#' Diéguez-Aranda, U., Rojo Alboreca, A., Castedo-Dorado, F., Álvarez
 #' González, J.G., Barrio-Anta, M., Crecente-Campo, F., González González,
 #' J.M., Pérez-Cruzado, C., Rodríguez Soalleiro, R., López-Sánchez, C.A.,
 #' Balboa-Murias, M.A., Gorgoso Varela, J.J., Sánchez Rodríguez, F. (2009).
@@ -140,10 +164,10 @@
 #'   \item{country}{Character. Country where the study was conducted.}
 #'   \item{species}{Character. Tree species scientific name.}
 #'   \item{model_name}{Character. Name of the model/equation variant (e.g. "basic", "P1", "MXT3").}
-#'   \item{a0}{Numeric. Coeffient a0.}
-#'   \item{a1}{Numeric. Coeffient a1 (0 if not used/applicable).}
-#'   \item{b0}{Numeric. Coeffient b0.}
-#'   \item{b1}{Numeric. Coeffient b1 (0 if not used/applicable).}
+#'   \item{a0}{Numeric. Coefficient `a0`.}
+#'   \item{a1}{Numeric. Coefficient `a1` (`0` if not used/applicable).}
+#'   \item{b0}{Numeric. Coefficient `b0`.}
+#'   \item{b1}{Numeric. Coefficient `b1` (`0` if not used/applicable).}
 #'   \item{aic}{Numeric. Akaike Information Criterion.}
 #'   \item{pseudo_r2}{Numeric. Pseudo R-squared value.}
 #'   \item{q_index}{Numeric. Q index value.}
@@ -155,36 +179,24 @@
 
 #' Site Factor models
 #'
-#' Coefficients for calculating the Site Factor (SF) based on Aguirre et al. (2022).
-#' The site factor is a variable that can be used in growth equations and is based on
-#' the dominant height and dominant dbh.
+#' Coefficients for calculating the Site Factor (`SF`, also known as Stand Form,
+#' in `m`) based on Aguirre et al. (2022). The site factor is used in growth
+#' equations as an alternative to site index and is derived from dominant height
+#' (`h0` / `Ho`, in `m`) and dominant diameter (`d0` / `Do`, in `cm`).
 #'
 #' @format A `tibble` with 24 rows and 7 variables:
 #' \describe{
 #'   \item{species}{Character. Scientific name of the tree species.}
-#'   \item{species_code}{Numeric. Species numeric code.}
-#'   \item{d_ref}{Numeric. Reference diameter (Dref).}
+#'   \item{species_code}{Numeric. SNFI species numeric code.}
+#'   \item{d_ref}{Numeric. Reference dominant diameter (`Dref`) in `cm`.}
 #'   \item{model}{Character. Model shape and expanded parameter.}
-#'   \item{param_a}{Numeric. Parameter a.}
-#'   \item{param_b}{Numeric. Parameter b.}
-#'   \item{param_c}{Numeric. Parameter c.}
+#'   \item{param_a}{Numeric. Parameter `a`.}
+#'   \item{param_b}{Numeric. Parameter `b`.}
+#'   \item{param_c}{Numeric. Parameter `c`.}
 #' }
 #' @references
-#' Aguirre, A. et al. (2022).
+#' Aguirre, A., Moreno-Fernández, D., Alberdi, I., Hernández, L., Adame, P.,
+#' Cañellas, I., & Montes, F. (2022). Mapping forest site quality at national
+#' level. Forest Ecology and Management, 508, 120043.
+#' \doi{10.1016/j.foreco.2022.120043}
 "site_factor_models"
-#' SDI beta coefficients
-#'
-#' Specific beta coefficients for Reineke's Stand Density Index (SDI) per
-#' species, country, and region.
-#'
-#' @format A `tibble`
-#' \describe{
-#'   \item{article_id}{Character. Short identifier of the source article.}
-#'   \item{title}{Character. Full title of the source article.}
-#'   \item{doi_url}{Character. DOI URL of the source article.}
-#'   \item{country}{Character. Country where the study was conducted.}
-#'   \item{region}{Character. Region within the country.}
-#'   \item{species}{Character. Scientific name of the tree species.}
-#'   \item{beta}{Numeric. Beta coefficient for SDI calculation.}
-#' }
-"sdi_coefficients"

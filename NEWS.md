@@ -1,5 +1,5 @@
 
-# Development version
+# silviculture 0.3.0
 
 ## New functions
 
@@ -44,6 +44,12 @@
 
 - `silv_density_sdimax()`: computes Maximum Stand Density Index (SDImax) using
   Rodríguez de Prado (2020) models, including climate-dependent variants. (#25)
+
+- `silv_density_sdi_class()`: classifies Stand Density Index (SDI) into USDA
+  density classes or returns relative SDI percentages. (#26)
+
+- `silv_site_factor()`: calculates Site Factor / Stand Form (`SF`, in `m`)
+  from dominant diameter and dominant height following Aguirre et al. (2022).
 
 - `silv_stand_slenderness()`: computes the stand-level slenderness metric
   (H0/dg). (#28)
@@ -90,7 +96,33 @@
 - `silv_summary_mortality()`: extended with volume, biomass, and carbon columns
   split by alive/dead (`V_alive`/`V_dead`, `W_alive`/`W_dead`, `C_alive`/`C_dead`). (#29)
 
-- `Inventory` S7 class validator: now accounts for the `slenderness` field. (#28)
+- `Inventory` S7 class validator: now accounts for the `slenderness` field and
+  handles ungrouped (`NULL`) `groups` cleanly. (#28)
+
+- Standardized variable names, mathematical symbols, and measurement units across
+  function documentation, Roxygen templates, `vignettes/biomass.qmd`, and `README`
+  (including `dg` nomenclature, `Assmann`/`hart-becking` spelling, `R^2` vs
+  `RMSE` parameter descriptions, and full `biomass_models`/`inventory_samples`
+  column schemas).
+
+- Added `CITATION.cff` for GitHub repository citation integration and updated
+  `inst/CITATION` and `DESCRIPTION` metadata (ORCIDs, URLs, and dynamic package
+  version/year).
+
+- Added GitHub Actions workflows for automated multi-platform CRAN checks
+  (`R-CMD-check.yaml`, with Quarto support) and Codecov test coverage
+  (`test-coverage.yaml`).
+
+## Breaking changes in post-0.2.0 functions
+
+- `silv_summary_species()` and `silv_summary_mortality()`: renamed the
+  pre-computed basal area column argument from `g` to `g_ha` (`m^2/ha`) to
+  prevent unit confusion with individual-tree `g` (`m^2`) returned by
+  `silv_tree_summary()`.
+
+- `silv_tree_coordinates()`: updated azimuthal `bearing` trigonometry to the
+  standard clockwise-from-North forestry convention (`x = d * sin(b)`,
+  `y = d * cos(b)`).
 
 ## Bug fixes
 
@@ -107,10 +139,25 @@
 - `eq_hd_vazquez_veloso_2025()`: fixed the `b` coefficient referencing the
   wrong variable. (#13)
 
-- `lid_lhdi()`: fixed precision issue in LiDAR height diversity index. (#22)
+- Fixed `silv_tree_summary(predict_volume = TRUE)` passing `dbh` in `mm` to
+  `silv_predict_snfi_volume()` (which already multiplies `dbh` in `cm` by 10),
+  preventing volume inflation.
 
-- Fixed dominant height / diameter validation and basal area multiplier
-  calculation errors. (#22)
+- Fixed `silv_sample_size_stratified()` referencing a hardcoded `area` column
+  instead of the user-supplied `total_area` column, and separated S7 class
+  names (`StratifiedSampleSize` and `SimpleSampleSize`).
+
+- Fixed broken `@examples` syntax and duplicate `NAMESPACE` exports for
+  `silv_density_sdi_auto()` and `silv_density_sdi_class()`, and declared all
+  NSE variables in `utils::globalVariables()`.
+
+- Fixed `lid_lhdi()` documented precision issue and `vignettes/biomass.qmd`
+  height units (`m`, not `cm`).
+
+- Fixed vectorization in `eq_biomass_cudjoe_2024()`, `eq_biomass_dieguez_aranda_2009()`,
+  and `eq_biomass_montero_2005()` when `species` has length > 1, normalized
+  case-insensitive `species` matching in `eq_hd_vazquez_veloso_2025()`, and added
+  `units` validation to `silv_tree_mean_dbh()` and `silv_tree_circumference()`.
 
 ## Data updates
 
@@ -127,6 +174,12 @@
 
 - New dataset `sdimax_models` (88 x 13): reference ("basic") and
   climate-dependent SDImax parameters. (#25)
+
+- New dataset `site_factor_models` (24 x 7): Site Factor / Stand Form model
+  parameters from Aguirre et al. (2022).
+
+- Fixed typos and unit wording in `obs` metadata of `biomass_models` and
+  `carbon_models`, and removed Unicode ligature in `sdimax_models$title`.
 
 
 

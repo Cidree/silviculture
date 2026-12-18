@@ -5,10 +5,10 @@
 #' LiDAR metric that calculates the LiDAR Height Diversity Index, which
 #' can be used in \code{lidR} \code{*_metrics} functions
 #'
-#' @param z coordinate Z (height) of the point
-#' @param interval height of the intervals to calculate the metric
+#' @param z Numeric vector of LiDAR point heights above ground (`Z`) in `m`.
+#' @param interval Numeric scalar. Height layer interval width in `m` (default: `0.5`).
 #'
-#' @return numeric
+#' @return A numeric scalar representing the dimensionless LiDAR Height Diversity Index (LHDI).
 #' @export
 #'
 #' @references Listopad, C. M. C. S., Masters, R. E., Drake, J., Weishampel, J.,
@@ -61,13 +61,13 @@ lid_lhdi <- function(z, interval = 0.5) {
 #' The Fcov in LiDAR is defined as the proportion of first returns above a specified
 #' height threshold (default: 5 meters) relative to the total number of first returns.
 #'
-#' @param z A numeric vector representing the heights of LiDAR returns
-#' @param rn An integer vector indicating the return number for each LiDAR point.
-#' First returns are identified by a value of `1`
-#' @param th a numeric vector of length one specifying the height threshold
+#' @param z Numeric vector of LiDAR return heights above ground (`Z`) in `m`.
+#' @param rn Integer vector indicating the return number for each LiDAR point.
+#'   First returns are identified by `1L`.
+#' @param th Numeric scalar specifying the height threshold in `m` (default: `5`).
 #'
-#' @return A numeric value representing the forest fraction cover,
-#'   which is the proportion of first returns with heights greater than 5 meters.
+#' @return A numeric scalar representing the forest fraction cover (`Fcov`) as
+#'   a dimensionless proportion in `[0, 1]` (proportion of first returns above `th`).
 #' @examples
 #' # Example data
 #' z <- c(2, 6, 10, 4, 15)

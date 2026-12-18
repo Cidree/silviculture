@@ -2,31 +2,36 @@
 % Please edit documentation in R/metrics-stand-density.R
 \name{silv_density_sdi}
 \alias{silv_density_sdi}
-\title{Calculates the Stand Density Index}
+\title{Calculate Reineke's Stand Density Index (\code{SDI})}
 \usage{
 silv_density_sdi(ntrees, dg, beta = 1.605)
 }
 \arguments{
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{dg}{Numeric vector of quadratic mean diameters}
+\item{dg}{Numeric vector of stand quadratic mean diameters (\code{dg}) in \code{cm}.}
 
-\item{beta}{The Stand Density Index exponent (default is \code{1.605}).}
+\item{beta}{Numeric scalar or vector. Stand Density Index exponent (default is
+\code{1.605}, corresponding to Reineke's slope \code{r = -1.605}; sign is handled
+automatically via \code{-abs(beta)}).}
 }
 \value{
-A numeric vector representing the absolute SDI.
+A numeric vector representing the dimensionless absolute \code{SDI}.
 }
 \description{
-The Stand Density Index (SDI) is the relationship between the average tree size and
-density of trees per hectare.
+Computes Reineke's Stand Density Index (\code{SDI}, dimensionless), relating stand
+density (\code{N}, trees/ha) and quadratic mean diameter (\code{dg}, cm) standardized
+to a reference diameter of \verb{25.4 cm}.
 }
 \details{
-The SDI has different interpretations depending on the species, location, and also
-the management type (even-aged, uneven-aged...). The value of maximum SDI must
-be determined from the literature and used carefully. The \code{beta} exponent allows
-adjustments for different species or mixed stands.
+Calculated as \eqn{SDI = N \cdot (25.4 / dg)^{-|\beta|}} where \code{N} is in
+\code{trees/ha} and \code{dg} is in \code{cm}. The SDI has different interpretations depending
+on the species, location, and management type (even-aged, uneven-aged...).
+The value of maximum SDI (\code{SDImax}) must be determined from the literature
+and used carefully. The \code{beta} exponent allows adjustments for different
+species or mixed stands.
 }
 \examples{
 ## calculate SDI for a Pinus sylvestris stand (beta = 1.605)

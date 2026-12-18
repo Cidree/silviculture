@@ -141,9 +141,9 @@ test_that("silv_predict_snfi_volume handles full combination grid", {
     stringsAsFactors = FALSE
   )
 
-  # Run all combinations
+  # Run all combinations (suppress expected warning for missing species 28 in province 12)
   expect_no_error({
-    res <- silv_predict_snfi_volume(
+    res <- suppressWarnings(silv_predict_snfi_volume(
       province = grid$province,
       species  = grid$species,
       dbh      = 22,
@@ -151,7 +151,7 @@ test_that("silv_predict_snfi_volume handles full combination grid", {
       dnm      = 24,
       quality  = grid$quality,
       quiet    = TRUE
-    )
+    ))
     expect_equal(nrow(res), nrow(grid))
     expect_named(res, c("vcc", "vsc", "iavc", "vle", "snfi_version"))
     # Ensure there are no runtime crashes or class errors

@@ -8,23 +8,27 @@
 A \code{tibble} with 24 rows and 7 variables:
 \describe{
 \item{species}{Character. Scientific name of the tree species.}
-\item{species_code}{Numeric. Species numeric code.}
-\item{d_ref}{Numeric. Reference diameter (Dref).}
+\item{species_code}{Numeric. SNFI species numeric code.}
+\item{d_ref}{Numeric. Reference dominant diameter (\code{Dref}) in \code{cm}.}
 \item{model}{Character. Model shape and expanded parameter.}
-\item{param_a}{Numeric. Parameter a.}
-\item{param_b}{Numeric. Parameter b.}
-\item{param_c}{Numeric. Parameter c.}
+\item{param_a}{Numeric. Parameter \code{a}.}
+\item{param_b}{Numeric. Parameter \code{b}.}
+\item{param_c}{Numeric. Parameter \code{c}.}
 }
 }
 \usage{
 site_factor_models
 }
 \description{
-Coefficients for calculating the Site Factor (SF) based on Aguirre et al. (2022).
-The site factor is a variable that can be used in growth equations and is based on
-the dominant height and dominant dbh.
+Coefficients for calculating the Site Factor (\code{SF}, also known as Stand Form,
+in \code{m}) based on Aguirre et al. (2022). The site factor is used in growth
+equations as an alternative to site index and is derived from dominant height
+(\code{h0} / \code{Ho}, in \code{m}) and dominant diameter (\code{d0} / \code{Do}, in \code{cm}).
 }
 \references{
-Aguirre, A. et al. (2022).
+Aguirre, A., Moreno-Fernández, D., Alberdi, I., Hernández, L., Adame, P.,
+Cañellas, I., & Montes, F. (2022). Mapping forest site quality at national
+level. Forest Ecology and Management, 508, 120043.
+\doi{10.1016/j.foreco.2022.120043}
 }
 \keyword{datasets}

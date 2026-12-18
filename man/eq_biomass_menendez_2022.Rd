@@ -11,11 +11,11 @@ eq_biomass_menendez_2022(species, return_r2 = FALSE, return_rmse = FALSE)
 species. It can be a column name if all the species are included in this model.
 See Details for available species.}
 
-\item{return_r2}{A logical value. If TRUE, the function returns the root
-mean squared error (RMSE) of the selected model instead of the biomass value.}
+\item{return_r2}{A logical value. If TRUE, the function returns the coefficient
+of determination (\eqn{R^2}) of the selected model instead of the biomass value.}
 
 \item{return_rmse}{A logical value. If TRUE, the function returns the root
-mean squared error (RMSE) of the selected model instead of the biomass value.}
+mean squared error (RMSE, in \code{kg}) of the selected model instead of the biomass value.}
 }
 \value{
 A ModelBiomass object containing the configured model parameters and expressions.

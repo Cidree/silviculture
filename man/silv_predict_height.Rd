@@ -11,12 +11,12 @@ silv_predict_height(
 )
 }
 \arguments{
-\item{diameter}{Numeric vector with diameters in cm (DBH).}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d}) in \code{cm}.}
 
-\item{model}{A ModelHD object. An object configured via the \code{eq_hd_*()} family of functions.
+\item{model}{A \code{ModelHD} object configured via the \verb{eq_hd_*()} family of functions.
 Defaults to \code{eq_hd_vazquez_veloso_2025("All the species")}.}
 
-\item{quiet}{A logical value. If TRUE, suppresses any informational messages.}
+\item{quiet}{Logical. If \code{TRUE}, suppresses informational messages.}
 }
 \value{
 A numeric vector with predicted heights (m).
@@ -26,8 +26,8 @@ Estimates total tree height (m) using height-diameter (h-d) equations. Currently
 for Spain are available.
 }
 \details{
-The function estimates total tree height (in meters) using diameter at breast height (in centimeters),
-and may require additional information depending on the specific model. See each model’s documentation for details.
+The function estimates total tree height (\code{h}, in \code{m}) using diameter at breast height (\code{d}, in \code{cm}),
+and may require additional information depending on the specific model. See each model's documentation for details.
 }
 \examples{
 # 1. Predict height using the default model (Vázquez-Veloso 2025 generic model)

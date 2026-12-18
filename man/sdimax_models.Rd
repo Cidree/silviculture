@@ -13,10 +13,10 @@ A \code{tibble} with 88 rows and 13 variables:
 \item{country}{Character. Country where the study was conducted.}
 \item{species}{Character. Tree species scientific name.}
 \item{model_name}{Character. Name of the model/equation variant (e.g. "basic", "P1", "MXT3").}
-\item{a0}{Numeric. Coeffient a0.}
-\item{a1}{Numeric. Coeffient a1 (0 if not used/applicable).}
-\item{b0}{Numeric. Coeffient b0.}
-\item{b1}{Numeric. Coeffient b1 (0 if not used/applicable).}
+\item{a0}{Numeric. Coefficient \code{a0}.}
+\item{a1}{Numeric. Coefficient \code{a1} (\code{0} if not used/applicable).}
+\item{b0}{Numeric. Coefficient \code{b0}.}
+\item{b1}{Numeric. Coefficient \code{b1} (\code{0} if not used/applicable).}
 \item{aic}{Numeric. Akaike Information Criterion.}
 \item{pseudo_r2}{Numeric. Pseudo R-squared value.}
 \item{q_index}{Numeric. Q index value.}

@@ -2,23 +2,27 @@
 % Please edit documentation in R/metrics-stand-density.R
 \name{silv_density_ntrees_ha}
 \alias{silv_density_ntrees_ha}
-\title{Calculates number of trees per hectare}
+\title{Calculate number of trees per hectare (\code{N})}
 \usage{
 silv_density_ntrees_ha(ntrees, plot_size, plot_shape = "circular")
 }
 \arguments{
-\item{ntrees}{A numeric vector representing the number of trees in a sampling plot}
+\item{ntrees}{Numeric vector representing the number of measured trees in a
+sampling plot.}
 
-\item{plot_size}{A numeric vector of length one for circular radius in meters;
-or a numeric vector of length two for each side of a rectangular plot shape}
+\item{plot_size}{Numeric vector of length 1 giving the radius in \code{m} for
+\code{"circular"} plots, or numeric vector of length 2 giving the side lengths
+in \code{m} for \code{"rectangular"} plots.}
 
-\item{plot_shape}{The shape of the sampling plot. Either \code{circular} or \code{rectangular}}
+\item{plot_shape}{Character string specifying the sampling plot geometry.
+Either \code{"circular"} or \code{"rectangular"}.}
 }
 \value{
-A numeric vector
+A numeric vector of stand density (\code{N}) in \code{trees/ha}.
 }
 \description{
-Calculates number of trees per hectare for a given plot size and shape
+Calculates stand density (\code{N}, in \code{trees/ha}) from tree counts in a sampling
+plot of a given size and shape.
 }
 \examples{
 library(dplyr)

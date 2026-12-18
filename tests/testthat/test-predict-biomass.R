@@ -147,3 +147,27 @@ test_that("silv_predict_biomass_components works in wide format", {
   )
 })
 
+test_that("eq_biomass_* handle vectorized species inputs cleanly", {
+  mod_cudjoe <- eq_biomass_cudjoe_2024(c("Pinus sylvestris", "mixed"), "AGB")
+  expect_equal(mod_cudjoe@species, c("Pinus sylvestris", "Pinus sylvestris x Quercus petraea"))
+  res_cudjoe <- silv_predict_biomass(
+    diameter = c(20, 25),
+    height = c(14, 16),
+    model = mod_cudjoe,
+    quiet = TRUE
+  )
+  expect_length(res_cudjoe, 2)
+  expect_true(all(res_cudjoe > 0))
+
+  expect_error(
+    eq_biomass_dieguez_aranda_2009(c("Pinus pinaster", "Eucalyptus globulus"), "BGB"),
+    class = "rlang_error",
+    regexp = "does not include BGB equations"
+  )
+  expect_error(
+    eq_biomass_montero_2005(c("Abies pinsapo", "Laurus azorica"), "BGB"),
+    class = "rlang_error",
+    regexp = "does not include BGB equations"
+  )
+})
+

@@ -16,6 +16,8 @@ template:
 authors:
   Adrián Cidre González:
     href: https://adrian-cidre.com/
+  Aitor Vázquez Veloso:
+    href: https://orcid.org/0000-0003-0227-506X
 
 reference:
 
@@ -31,8 +33,7 @@ reference:
     - silv_predict_snfi_volume
     - silv_snfi_provinces
     - silv_snfi_species
-    - silv_biomass
-  
+
   - title: "Models and equations"
     desc: "Models and equations used in silv_predict_* functions"
     contents:
@@ -44,7 +45,7 @@ reference:
     - eq_biomass_montero_2005
     - eq_biomass_ruiz_peinado_2011
     - eq_biomass_ruiz_peinado_2012
-  
+
   - title: "Tree level metrics"
     desc: "Metrics to be calculated tree by tree"
     contents:
@@ -61,10 +62,7 @@ reference:
     - silv_tree_coordinates
     - silv_tree_crown_ratio
     - silv_tree_summary
-    - silv_basal_area
-    - silv_diametric_class
-    - silv_volume
-  
+
   - title: "Stand level metrics"
     desc: "Metrics to be calculated per stand or plot of trees"
     contents:
@@ -78,11 +76,7 @@ reference:
     - silv_summary
     - silv_summary_species
     - silv_summary_mortality
-    - silv_dominant_height
-    - silv_lorey_height
-    - silv_ntrees_ha
-    - silv_sqrmean_diameter
-  
+
   - title: "Stand density metrics"
     desc: "Stand density and competition metrics"
     contents:
@@ -91,17 +85,14 @@ reference:
     - silv_density_sdi
     - silv_density_sdi_auto
     - silv_density_sdimax
-    - silv_density_sdi_auto
     - silv_density_sdi_class
-    - silv_spacing_index
 
   - title: "Inventory Sample Size"
     desc: Calculate and explore forest inventory sample size
     contents:
     - silv_sample_size_simple
     - silv_sample_size_stratified
-    - silv_sample_size
-  
+
   - title: "Treatments"
     desc: Functions for forest treatments
     contents:
@@ -121,27 +112,34 @@ reference:
     - sdi_coefficients
     - sdimax_models
     - site_factor_models
-    - sdi_coefficients
     - snfi3_volume_coefficients
     - snfi4_volume_coefficients
     - inventory_samples
 
-  - title: Objects
+  - title: "Objects"
     desc: S7 methods
     contents:
     - plot
 
+  - title: "Deprecated functions"
+    desc: "Superseded functions kept for backward compatibility (scheduled for removal)"
+    contents:
+    - silv_diametric_class
+    - silv_basal_area
+    - silv_volume
+    - silv_dominant_height
+    - silv_lorey_height
+    - silv_sqrmean_diameter
+    - silv_spacing_index
+    - silv_ntrees_ha
+    - silv_biomass
+    - silv_sample_size
+
 navbar:
   title: "silviculture"
   bg: dark
-  left:
-    - icon: fa-home
-      href: index.html
-    - text: "Reference"
-      href: reference/index.html
-    - text: "News"
-      href: news/index.html
   structure:
+    left: [intro, reference, articles, news]
     right: [search, github]
   components:
     github:

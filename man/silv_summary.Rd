@@ -2,7 +2,7 @@
 % Please edit documentation in R/inventory-summary.R
 \name{silv_summary}
 \alias{silv_summary}
-\title{Calculates a bunch of forest metrics}
+\title{Summarize forest inventory data}
 \usage{
 silv_summary(
   data,
@@ -30,71 +30,86 @@ silv_summary(
 )
 }
 \arguments{
-\item{data}{A tibble of inventory data}
+\item{data}{A \code{data.frame} or \code{tibble} of tree-level inventory data.}
 
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{height}{Numeric vector of tree heights}
+\item{height}{Numeric vector of total tree heights (\code{h}, from ground level to
+apex) in \code{m}.}
 
-\item{plot_size}{The size of the plot. See \code{\link[=silv_density_ntrees_ha]{silv_density_ntrees_ha()}}}
+\item{plot_size}{Numeric scalar or length-2 vector in \code{m} (radius if \code{"circular"},
+side lengths if \code{"rectangular"}). Not required when \code{plot_shape = "snfi"}. See
+\code{\link[=silv_density_ntrees_ha]{silv_density_ntrees_ha()}}.}
 
-\item{.groups}{A character vector with variables to group by (e.g. plot id, tree
-species, etc)}
+\item{.groups}{Character vector of column names to group by (e.g., \code{c("plot_id", "species")}).}
 
-\item{plot_shape}{The shape of the sampling plot. Either \code{circular} or \code{rectangular}}
+\item{plot_shape}{Character. Sampling plot design: \code{"circular"} (default),
+\code{"rectangular"}, or \code{"snfi"} (concentric SNFI plots).}
 
-\item{dmin}{The minimum inventory diameter in centimeters}
+\item{dmin}{Numeric scalar. Minimum diameter at breast height (DBH, \code{d})
+threshold in \code{cm} (default: \code{7.5}).}
 
-\item{dmax}{The maximum inventory diameter in centimeters. Values that
-are greater than \code{dmax} are included in the greatest class}
+\item{dmax}{Numeric scalar. Maximum DBH (\code{d}) threshold in \code{cm}. Values
+greater than \code{dmax} are included in the upper class.}
 
-\item{class_length}{The length of the class in centimeters}
+\item{class_length}{Numeric scalar. Diameter class width in \code{cm} (default: \code{5}).}
 
-\item{include_lowest}{Logical. If TRUE (the default), the intervals are
-\verb{[dim1, dim2)}. If FALSE, the intervals are \verb{(dim1, dim2]}
+\item{include_lowest}{Logical. If \code{TRUE} (the default), class intervals are
+left-closed \verb{[d1, d2)}. If \code{FALSE}, intervals are right-closed \verb{(d1, d2]}.
 
-[dim1, dim2)\verb{. If FALSE, the intervals are }(dim1, dim2]: R:dim1,\%20dim2)\%60.\%20If\%20FALSE,\%20the\%20intervals\%20are\%20\%60(dim1,\%20dim2}
+[d1, d2)\verb{. If }FALSE\verb{, intervals are right-closed }(d1, d2]: R:d1,\%20d2)\%60.\%20If\%20\%60FALSE\%60,\%20intervals\%20are\%20right-closed\%20\%60(d1,\%20d2}
 
-\item{which_h0}{The method to calculate the dominant height. See \code{\link[=silv_stand_dominant_height]{silv_stand_dominant_height()}}}
+\item{which_h0}{Character. Method to calculate dominant height (\code{h0}): \code{"assman"}
+(default) or \code{"hart"}. See \code{\link[=silv_stand_dominant_height]{silv_stand_dominant_height()}}.}
 
-\item{which_spacing}{A character with the name of the index (either \code{hart} or \code{hart-brecking}).
-See \code{\link[=silv_density_hart]{silv_density_hart()}}}
+\item{which_spacing}{Character. Hart spacing index formula: \code{"hart"} (default)
+or \code{"hart-becking"}. See \code{\link[=silv_density_hart]{silv_density_hart()}}.}
 
-\item{volume}{Unquoted column name with individual tree volume, optional.}
+\item{volume}{Unquoted column name with individual tree volume (\code{dm^3} or \code{m^3}), optional.}
 
-\item{volume_units}{Character. Units of the individual tree volume (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
+\item{volume_units}{Character. Units of \code{volume} (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
 
-\item{biomass}{Unquoted column name with individual tree biomass (kg), optional.}
+\item{biomass}{Unquoted column name with individual tree biomass (\code{kg}), optional.}
 
-\item{carbon}{Unquoted column name with individual tree carbon (kg), optional.}
+\item{carbon}{Unquoted column name with individual tree carbon (\code{kg}), optional.}
 
-\item{predict_volume}{Logical. If TRUE, predicts tree volume using \code{\link[=silv_predict_snfi_volume]{silv_predict_snfi_volume()}} (default: FALSE).}
+\item{predict_volume}{Logical. If \code{TRUE}, predicts tree volume (\code{vcc}, \code{dm^3})
+using \code{\link[=silv_predict_snfi_volume]{silv_predict_snfi_volume()}} (default: \code{FALSE}).}
 
-\item{province}{Unquoted column name or scalar string/integer with the province code/name.}
+\item{province}{Unquoted column name or scalar string/integer with the SNFI province code/name.}
 
-\item{species}{Unquoted column name with tree species identifier.}
+\item{species}{Unquoted column name with tree species identifier (scientific name or SNFI code).}
 
-\item{predict_biomass}{Logical. If TRUE, predicts tree biomass using \code{\link[=silv_predict_biomass_auto]{silv_predict_biomass_auto()}} (default: FALSE).}
+\item{predict_biomass}{Logical. If \code{TRUE}, predicts tree biomass (\code{kg}) using
+\code{\link[=silv_predict_biomass_auto]{silv_predict_biomass_auto()}} (default: \code{FALSE}).}
 
 \item{biomass_component}{Character. Tree component to predict for biomass (default: \code{"tree"}).}
 
-\item{predict_carbon}{Logical. If TRUE, predicts tree carbon using \code{\link[=silv_predict_carbon_auto]{silv_predict_carbon_auto()}} (default: FALSE).}
+\item{predict_carbon}{Logical. If \code{TRUE}, predicts tree carbon (\code{kg}) using
+\code{\link[=silv_predict_carbon_auto]{silv_predict_carbon_auto()}} (default: \code{FALSE}).}
 }
 \value{
-an S7 \code{Inventory} list with 2 \code{tibbles}
+An S7 \code{Inventory} object containing two \code{tibbles}:
+\itemize{
+\item \strong{dclass_metrics}: metrics summarized by \code{.groups} and diameter class (\code{dclass} in \code{cm},
+\code{height} in \code{m}, \code{ntrees}, \code{ntrees_ha} in \code{trees/ha}, \code{h0} in \code{m}, \code{dg} in \code{cm},
+\code{g_ha} in \code{m^2/ha}, plus optional \code{v_ha} in \code{m^3/ha}, \code{w_ha} in \code{t/ha}, \code{c_ha} in \code{t/ha}).
+\item \strong{group_metrics}: stand metrics summarized by \code{.groups} (\code{d_mean}, \code{d_median}, \code{d_sd},
+\code{dg} in \code{cm}; \code{h_mean}, \code{h_median}, \code{h_sd}, \code{h_lorey}, \code{h0} in \code{m}; \code{ntrees},
+\code{ntrees_ha} in \code{trees/ha}; \code{g_ha} in \code{m^2/ha}; \code{spacing} in \verb{\%}; \code{slenderness}
+as \code{100 * h_mean [m] / dg [cm]}; plus optional \code{v_ha} in \code{m^3/ha}, \code{w_ha} in \code{t/ha},
+\code{c_ha} in \code{t/ha}).
+\item \strong{groups}: character vector of grouping columns.
+}
 }
 \description{
-Summarize forest inventory data calculating most typical variables
+Computes stand- and diameter-class-level dendrometric metrics from tree-level
+inventory data, with optional on-the-fly volume, biomass, and carbon predictions.
 }
 \details{
-The function calculates many inventory parameters and returns two tibbles:
-\itemize{
-\item \bold{dclass_metrics}: metrics summarized by .groups and diametric classes
-\item \bold{group_metrics}: metrics summarized by .groups
-}
-
-Volume is reported at stand level in \eqn{m^3/\text{ha}} (\code{v_ha}).
-Biomass and carbon are reported at stand level in \eqn{t/\text{ha}} (\code{w_ha}, \code{c_ha}).
+Volume is aggregated at stand level in \eqn{m^3/\text{ha}} (\code{v_ha}).
+Biomass and carbon are aggregated at stand level in \eqn{t/\text{ha}} (\code{w_ha}, \code{c_ha}).
 }
 \examples{
 silv_summary(

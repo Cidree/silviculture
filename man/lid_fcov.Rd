@@ -7,16 +7,16 @@
 lid_fcov(z, rn, th = 5)
 }
 \arguments{
-\item{z}{A numeric vector representing the heights of LiDAR returns}
+\item{z}{Numeric vector of LiDAR return heights above ground (\code{Z}) in \code{m}.}
 
-\item{rn}{An integer vector indicating the return number for each LiDAR point.
-First returns are identified by a value of \code{1}}
+\item{rn}{Integer vector indicating the return number for each LiDAR point.
+First returns are identified by \code{1L}.}
 
-\item{th}{a numeric vector of length one specifying the height threshold}
+\item{th}{Numeric scalar specifying the height threshold in \code{m} (default: \code{5}).}
 }
 \value{
-A numeric value representing the forest fraction cover,
-which is the proportion of first returns with heights greater than 5 meters.
+A numeric scalar representing the forest fraction cover (\code{Fcov}) as
+a dimensionless proportion in \verb{[0, 1]} (proportion of first returns above \code{th}).
 }
 \description{
 This function calculates the forest fraction cover (Fcov) from LiDAR data.

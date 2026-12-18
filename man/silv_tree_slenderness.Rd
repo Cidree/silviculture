@@ -2,24 +2,26 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_slenderness}
 \alias{silv_tree_slenderness}
-\title{Calculate Tree Slenderness}
+\title{Calculate individual tree slenderness coefficient}
 \usage{
 silv_tree_slenderness(diameter, height, d_units = "cm", h_units = "m")
 }
 \arguments{
-\item{diameter}{A numeric vector of tree DBH.}
+\item{diameter}{Numeric vector of tree DBH (\code{d}, default in \code{cm}).}
 
-\item{height}{A numeric vector of tree height.}
+\item{height}{Numeric vector of total tree height (\code{h}, default in \code{m}).}
 
-\item{d_units}{Units of the diameter.}
+\item{d_units}{Character. Units of \code{diameter} (\code{"mm"}, \code{"cm"}, \code{"dm"}, or \code{"m"}). Default is \code{"cm"}.}
 
-\item{h_units}{Units of the height.}
+\item{h_units}{Character. Units of \code{height} (\code{"mm"}, \code{"cm"}, \code{"dm"}, or \code{"m"}). Default is \code{"m"}.}
 }
 \value{
-A numeric vector with the tree slenderness.
+A numeric vector of dimensionless slenderness ratios (\code{h_cm / d_cm},
+numerically equivalent to \code{(h_m / d_cm) * 100}).
 }
 \description{
-Calculate Tree Slenderness
+Computes the individual tree slenderness coefficient (\code{h / d}) after
+converting \code{height} and \code{diameter} to the same length unit (\code{cm}).
 }
 \examples{
 silv_tree_slenderness(diameter = 20, height = 15)

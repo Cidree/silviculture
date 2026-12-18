@@ -1,14 +1,14 @@
 Package: silviculture
 Type: Package
 Title: Utility Functions for Forest Inventory and Silviculture
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: c(
-    person("Adrián", "Cidre González", , "adrian.cidre@gmail.com", role = c("aut", "cre")),
-    person("Aitor", "Vázquez Veloso", , "aitor.vazquez.veloso@uva.es", role = "aut")
+    person("Adrián", "Cidre González", , "adrian.cidre@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-3310-3052")),
+    person("Aitor", "Vázquez Veloso", , "aitor.vazquez.veloso@uva.es", role = "aut",
+           comment = c(ORCID = "0000-0003-0227-506X"))
   )
-Author: Adrián Cidre González [aut, cre], Aitor Vázquez Veloso [aut]
-Maintainer: Adrián Cidre González <adrian.cidre@gmail.com>
-Description: Perform common dendrometry operations such as inventory preparing, and inventory data analysis.
+Description: Perform common forest inventory and silvicultural operations, including tree- and stand-level dendrometric summaries, stand density indices (SDI and SDImax), site quality metrics, allometric volume, biomass, and carbon predictions, thinning simulations, sample size estimation, and LiDAR-derived structural metrics.
 License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
@@ -24,12 +24,14 @@ Imports:
 Depends: 
     R (>= 4.1.0)
 Suggests: 
+    ggplot2,
     knitr,
     quarto,
     rmarkdown,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-URL: https://cidree.github.io/silviculture/
+URL: https://cidree.github.io/silviculture/, https://github.com/Cidree/silviculture
+BugReports: https://github.com/Cidree/silviculture/issues
 Collate: 
     'data.R'
     'utils-not-exported.R'

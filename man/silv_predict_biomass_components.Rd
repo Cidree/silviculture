@@ -18,25 +18,25 @@ silv_predict_biomass_components(
 \arguments{
 \item{species}{A character vector specifying the scientific names of the tree species.}
 
-\item{diameter}{A numeric vector of tree diameters at breast height (in cm).}
+\item{diameter}{A numeric vector of tree diameters at breast height (DBH, \code{d}, in \code{cm}).}
 
-\item{height}{An optional numeric vector of tree heights (in m). Defaults to \code{NULL}.}
+\item{height}{An optional numeric vector of total tree heights (\code{h}, in \code{m}). Defaults to \code{NULL}.}
 
-\item{model_fn}{A function or character string. The constructer function of the model
+\item{model_fn}{A function or character string. The constructor function of the model
 (e.g., \code{eq_biomass_ruiz_peinado_2011}) or the model ID string (e.g., \code{"ruiz-peinado-2011"}).}
 
-\item{ntrees}{An optional numeric vector indicating the number of trees in
+\item{ntrees}{An optional numeric vector indicating the number of trees (\code{N}) in
 each class. Defaults to \code{NULL}.}
 
-\item{rcd}{An optional numeric vector of root collar diameters (in cm).}
+\item{rcd}{An optional numeric vector of root collar diameters (\code{rcd} / \code{d0}, in \code{cm}).}
 
 \item{bp}{An optional numeric vector of biomass packing values (in m\ifelse{html}{\out{<sup>3</sup>}}{$^3$}).}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppresses any informational messages.}
 }
 \value{
-A \code{data.frame} with the columns \code{species}, \code{diameter} (cm),
-\code{height} (m, if provided), and one additional numeric column (in kg) for each
+A \code{data.frame} with the columns \code{species}, \code{diameter} (\code{cm}),
+\code{height} (\code{m}, if provided), and one additional numeric column (in \code{kg}) for each
 individual biomass component available for the selected species and model.
 }
 \description{

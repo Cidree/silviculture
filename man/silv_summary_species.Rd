@@ -9,7 +9,7 @@ silv_summary_species(
   plot_id,
   species,
   expan = NULL,
-  g = NULL,
+  g_ha = NULL,
   diameter = NULL,
   volume = NULL,
   volume_units = "dm3",
@@ -19,34 +19,40 @@ silv_summary_species(
 )
 }
 \arguments{
-\item{data}{A data frame or tibble of tree-level data}
+\item{data}{A \code{data.frame} or \code{tibble} of tree-level data.}
 
-\item{plot_id}{Unquoted column name with the plot identifier}
+\item{plot_id}{Unquoted column name with the plot identifier.}
 
-\item{species}{Unquoted column name with the species identifier}
+\item{species}{Unquoted column name with the species identifier.}
 
-\item{expan}{Unquoted column name with the expansion factor (trees/ha). If \code{NULL}, it is assumed each row represents 1 tree/ha.}
+\item{expan}{Unquoted column name with the tree expansion factor (\code{trees/ha}).
+If \code{NULL}, each row is assumed to represent \code{1} tree/ha.}
 
-\item{g}{Unquoted column name with the basal area per tree (m²/ha). If \code{NULL}, \code{diameter} must be provided.}
+\item{g_ha}{Unquoted column name with the expanded tree basal area per hectare
+(\code{m^2/ha}, e.g., \code{g_ha} from \code{\link[=silv_tree_summary]{silv_tree_summary()}}). If \code{NULL}, \code{diameter} must be provided.}
 
-\item{diameter}{Unquoted column name with the diameter (cm). Used to calculate basal area if \code{g} is \code{NULL}.}
+\item{diameter}{Unquoted column name with tree DBH (\code{d}, in \code{cm}). Used to calculate
+expanded basal area (\code{m^2/ha}) if \code{g_ha} is \code{NULL}.}
 
-\item{volume}{Unquoted column name with individual tree volume, optional.}
+\item{volume}{Unquoted column name with individual tree volume (\code{dm^3} or \code{m^3}), optional.}
 
-\item{volume_units}{Character. Units of the individual tree volume (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
+\item{volume_units}{Character. Units of individual tree \code{volume} (\code{"dm3"} or \code{"m3"}). Default is \code{"dm3"}.}
 
-\item{biomass}{Unquoted column name with individual tree biomass (kg), optional.}
+\item{biomass}{Unquoted column name with individual tree biomass (\code{kg}), optional.}
 
-\item{carbon}{Unquoted column name with individual tree carbon (kg), optional.}
+\item{carbon}{Unquoted column name with individual tree carbon (\code{kg}), optional.}
 
-\item{top_n}{Number of top species to pivot into columns (default: 3). If \code{0}, no pivoting is performed.}
+\item{top_n}{Integer. Number of top species (ranked by basal area) to pivot into
+wide columns (\code{sp1}, \code{G_sp1}, \code{N_sp1}, ...; default: \code{3}). If \code{0}, returns long format.}
 }
 \value{
-A tibble with species-level summaries.
+A \code{tibble} with species-level summaries (\verb{N_sp*} in \code{trees/ha}, \verb{G_sp*}
+in \code{m^2/ha}, and optional \verb{V_sp*} in \code{m^3/ha}, \verb{W_sp*} in \code{t/ha}, \verb{C_sp*} in \code{t/ha}).
 }
 \description{
-Calculates the number of trees, basal area, and optional volume, biomass, and carbon per hectare
-for each species in a plot, and optionally provides the top species formatted into columns.
+Calculates stand density (\code{N}, trees/ha), basal area (\code{G}, \code{m^2/ha}), and optional
+volume (\code{V}, \code{m^3/ha}), biomass (\code{W}, \code{t/ha}), and carbon (\code{C}, \code{t/ha}) per hectare
+for each species in a plot, optionally pivoting the top \code{N} species into wide columns.
 }
 \examples{
 library(dplyr)

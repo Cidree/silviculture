@@ -15,19 +15,19 @@ silv_sample_size_simple(
 )
 }
 \arguments{
-\item{x}{vector of the variable measured in the pilot inventory (e.g. basal area, volume)}
+\item{x}{Numeric vector of the measured variable in the pilot inventory (e.g., basal area in \code{m^2/ha}, volume in \code{m^3/ha}).}
 
-\item{plot_size}{a numeric vector of length one with plot size in squared meters}
+\item{plot_size}{Numeric scalar with sampling plot area in \code{m^2}.}
 
-\item{total_area}{total area of the study area in squared meters}
+\item{total_area}{Numeric scalar with total surface area of the study area in \code{m^2}.}
 
-\item{max_error}{maximum allowed relative error}
+\item{max_error}{Numeric scalar. Maximum allowed relative error as a proportion in \verb{(0, 1)} (default: \code{0.05}).}
 
-\item{conf_level}{confidence level}
+\item{conf_level}{Numeric scalar. Confidence level in \verb{(0, 1)} (default: \code{0.95}).}
 
-\item{max_iter}{maximum number of iteration to find the plot size}
+\item{max_iter}{Integer scalar. Maximum number of convergence iterations (default: \code{1000}).}
 
-\item{quiet}{if \code{TRUE}, messages will be supressed}
+\item{quiet}{Logical. If \code{TRUE}, console messages are suppressed.}
 }
 \value{
 SimpleSampleSize object

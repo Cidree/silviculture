@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-tree-level.R
 \name{silv_tree_dclass}
 \alias{silv_tree_dclass}
-\title{Classify diameters in classes}
+\title{Classify diameters into diameter classes}
 \usage{
 silv_tree_dclass(
   diameter,
@@ -14,28 +14,32 @@ silv_tree_dclass(
 )
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{dmin}{The minimum inventory diameter in centimeters}
+\item{dmin}{Numeric scalar. Minimum diameter at breast height (DBH, \code{d})
+threshold in \code{cm} (default: \code{7.5}).}
 
-\item{dmax}{The maximum inventory diameter in centimeters. Values that
-are greater than \code{dmax} are included in the greatest class}
+\item{dmax}{Numeric scalar. Maximum DBH (\code{d}) threshold in \code{cm}. Values
+greater than \code{dmax} are included in the upper class.}
 
-\item{class_length}{The length of the class in centimeters}
+\item{class_length}{Numeric scalar. Diameter class width in \code{cm} (default: \code{5}).}
 
-\item{include_lowest}{Logical. If TRUE (the default), the intervals are
-\verb{[dim1, dim2)}. If FALSE, the intervals are \verb{(dim1, dim2]}
+\item{include_lowest}{Logical. If \code{TRUE} (the default), class intervals are
+left-closed \verb{[d1, d2)}. If \code{FALSE}, intervals are right-closed \verb{(d1, d2]}.
 
-[dim1, dim2)\verb{. If FALSE, the intervals are }(dim1, dim2]: R:dim1,\%20dim2)\%60.\%20If\%20FALSE,\%20the\%20intervals\%20are\%20\%60(dim1,\%20dim2}
+[d1, d2)\verb{. If }FALSE\verb{, intervals are right-closed }(d1, d2]: R:d1,\%20d2)\%60.\%20If\%20\%60FALSE\%60,\%20intervals\%20are\%20right-closed\%20\%60(d1,\%20d2}
 
-\item{return_intervals}{If FALSE, it returns the intervals. Otherwise (the
-default), it returns the class center}
+\item{return_intervals}{Logical. If \code{FALSE} (the default), returns numeric
+class centers in \code{cm}. If \code{TRUE}, returns a factor of class intervals.}
 }
 \value{
-A numeric vector
+A numeric vector of class centers (\code{dclass}) in \code{cm}, or a factor of
+class intervals if \code{return_intervals = TRUE}.
 }
 \description{
-Classifies the measured diameters into classes of a specified length
+Classifies measured diameters at breast height (DBH, \code{d}) into diameter classes
+(\code{dclass}) of a specified width.
 }
 \examples{
 library(dplyr)

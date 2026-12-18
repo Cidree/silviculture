@@ -2,7 +2,7 @@
 % Please edit documentation in R/metrics-stand-level.R
 \name{silv_stand_dominant_height}
 \alias{silv_stand_dominant_height}
-\title{Calculates the dominant height}
+\title{Calculate stand dominant height (\code{h0} / \code{Ho})}
 \usage{
 silv_stand_dominant_height(
   diameter,
@@ -12,35 +12,39 @@ silv_stand_dominant_height(
 )
 }
 \arguments{
-\item{diameter}{Numeric vector of diameters or diameter classes}
+\item{diameter}{Numeric vector of tree diameters at breast height (DBH, \code{d},
+measured at 1.30 m) or diameter class centers (\code{dclass}) in \code{cm}.}
 
-\item{height}{Numeric vector of tree heights}
+\item{height}{Numeric vector of total tree heights (\code{h}, from ground level to
+apex) in \code{m}.}
 
-\item{ntrees}{Numeric vector with number of trees of the diameter class per
-hectare. If \code{ntrees = NULL}, the function will assume that each diameter
-corresponds to only one tree}
+\item{ntrees}{Numeric vector of tree counts or stand density (\code{N}, trees/ha)
+for each observation or diameter class. If \code{ntrees = NULL}, each element is
+assumed to represent one individual tree (\code{1}).}
 
-\item{which}{The method to calculate the dominant height (see details)}
+\item{which}{Character. Method to calculate dominant height: \code{"assman"} (default,
+Assmann's definition) or \code{"hart"}. See Details.}
 }
 \value{
-A numeric vector
+A numeric vector of dominant heights (\code{h0}) in \code{m}.
 }
 \description{
-Calculates the dominant height using the Assman equation or the Hart equation
+Calculates stand dominant height (\code{h0} / \code{Ho}, in \code{m}) using the Assmann
+or Hart definition.
 }
 \details{
-The dominant height \eqn{H_0} is the mean height of dominant trees, which is
-less affected than overall mean height by thinning or other treatments.
+The dominant height \eqn{H_0} (\code{Ho}, in \code{m}) is the mean height of dominant
+trees, which is less affected than overall mean height by thinning or other treatments.
 \itemize{
-\item \bold{Assman}: calculates the \eqn{H_0} as the mean height of the 100 thickest
-trees per hectare
-\item \bold{Hart}: calculates the \eqn{H_0} as the mean height of the 100 tallest
-trees per hectare
+\item \bold{Assmann} (\code{which = "assman"}): calculates \eqn{H_0} as the mean height
+of the 100 thickest trees per hectare.
+\item \bold{Hart} (\code{which = "hart"}): calculates \eqn{H_0} as the mean height of the
+100 tallest trees per hectare.
 }
 
 When \code{ntrees = NULL}, the function will assume that each diameter and height
-belongs to only one tree. If you have data aggregated by hectare, you'll use the
-number of trees per hectare in this argument.
+belongs to only one tree. If you have data aggregated by hectare, supply the
+number of trees per hectare (\code{trees/ha}) in this argument.
 }
 \examples{
 ## calculate h0 for inventory data grouped by plot_id and species
