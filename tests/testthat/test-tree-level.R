@@ -110,12 +110,14 @@ test_that("silv_tree_mean_dbh works", {
   expect_equal(silv_tree_mean_dbh(dbh1 = 20, dbh2 = 22), 21)
   expect_equal(silv_tree_mean_dbh(perimeter = 20*pi), 20)
   expect_error(silv_tree_mean_dbh(dbh1 = 20))
+  expect_error(silv_tree_mean_dbh(dbh1 = 20, dbh2 = 22, units = "km"))
 })
 
 # 5. silv_tree_circumference ---------------------------------------------------
 test_that("silv_tree_circumference works", {
   expect_equal(silv_tree_circumference(20), 20 * pi)
   expect_error(silv_tree_circumference(-5))
+  expect_error(silv_tree_circumference(20, units = "km"))
 })
 
 # 6. silv_tree_basal_area_ha ---------------------------------------------------

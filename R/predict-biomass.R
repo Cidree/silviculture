@@ -534,7 +534,7 @@ eq_biomass_dieguez_aranda_2009 <- function(species, component = "stem", return_r
     if (component %in% c("tree", "all")) {
       cli::cli_abort("Model {.val dieguez-aranda-2009} does not include total-tree ('tree' / 'all') equations.")
     }
-    if (component %in% c("BGB", "roots") && species %in% c("Eucalyptus globulus", "Eucalyptus nitens", "Pinus pinaster")) {
+    if (component %in% c("BGB", "roots") && any(species %in% c("Eucalyptus globulus", "Eucalyptus nitens", "Pinus pinaster"))) {
       cli::cli_abort("Model {.val dieguez-aranda-2009} does not include BGB equations for {.val {species}}.")
     }
     cli::cli_abort(
@@ -661,7 +661,7 @@ eq_biomass_montero_2005 <- function(species, component = "stem", return_r2 = FAL
   }  
   ## 1.4. Check if there's a matching model
   if (nrow(sel_component) == 0 || all(is.na(sel_component$expression))) {
-    if (component %in% c("BGB", "roots") && species %in% c("Abies pinsapo", "Erica arborea", "Eucalyptus spp.", "Ilex canariensis", "Laurus azorica", "Myrica faya")) {
+    if (component %in% c("BGB", "roots") && any(species %in% c("Abies pinsapo", "Erica arborea", "Eucalyptus spp.", "Ilex canariensis", "Laurus azorica", "Myrica faya"))) {
       cli::cli_abort("Model {.val montero-2005} does not include BGB equations for {.val {species}}.")
     }
     if (nrow(sel_component) == 0) {
@@ -961,7 +961,7 @@ eq_biomass_cudjoe_2024 <- function(species, component = "AGB", return_rmse = FAL
 
   # 0. Handle errors 
   ## rename mixed to Excel file name
-  if (species == "mixed") species <- "Pinus sylvestris x Quercus petraea"
+  species[species == "mixed"] <- "Pinus sylvestris x Quercus petraea"
   
   # 1. Select equation
   ## 1.1. Filter model

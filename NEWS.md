@@ -109,6 +109,10 @@
   `inst/CITATION` and `DESCRIPTION` metadata (ORCIDs, URLs, and dynamic package
   version/year).
 
+- Added GitHub Actions workflows for automated multi-platform CRAN checks
+  (`R-CMD-check.yaml`, with Quarto support) and Codecov test coverage
+  (`test-coverage.yaml`).
+
 ## Breaking changes in post-0.2.0 functions
 
 - `silv_summary_species()` and `silv_summary_mortality()`: renamed the
@@ -149,6 +153,11 @@
 
 - Fixed `lid_lhdi()` documented precision issue and `vignettes/biomass.qmd`
   height units (`m`, not `cm`).
+
+- Fixed vectorization in `eq_biomass_cudjoe_2024()`, `eq_biomass_dieguez_aranda_2009()`,
+  and `eq_biomass_montero_2005()` when `species` has length > 1, normalized
+  case-insensitive `species` matching in `eq_hd_vazquez_veloso_2025()`, and added
+  `units` validation to `silv_tree_mean_dbh()` and `silv_tree_circumference()`.
 
 ## Data updates
 

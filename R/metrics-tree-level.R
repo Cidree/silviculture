@@ -256,6 +256,10 @@ silv_tree_mean_dbh <- function(
   perimeter = NULL,
   units = "cm"
 ) {
+  valid_units <- c("mm", "cm", "dm", "m")
+  if (!is.character(units) || length(units) != 1L || !units %in% valid_units) {
+    cli::cli_abort("Invalid {.arg units}. Use one of {.val {valid_units}}")
+  }
   
   if (!is.null(perimeter)) {
     assert_positive_numeric(perimeter, "perimeter")
@@ -289,6 +293,10 @@ silv_tree_circumference <- function(
   diameter,
   units = "cm"
 ) {
+  valid_units <- c("mm", "cm", "dm", "m")
+  if (!is.character(units) || length(units) != 1L || !units %in% valid_units) {
+    cli::cli_abort("Invalid {.arg units}. Use one of {.val {valid_units}}")
+  }
   assert_positive_numeric(diameter, "diameter")
   return(diameter * pi)
 }

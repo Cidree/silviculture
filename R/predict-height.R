@@ -145,20 +145,18 @@ eq_hd_vazquez_veloso_2025 <- function(species,
                             mixture   = "pure") {
 
   # 1. Build parameters
-  ## 1.1. Species
-  selected_params <- h_d_aitor_tbl[tolower(h_d_aitor_tbl$species_name) %in% tolower(species), ]  # TODO: rename h_d_aitor_tbl
-  ## 1.2. Mange non-available species
-  na_species <- species[!species %in% selected_params$species_name]
+  ## 1.1. Match species case-insensitively to canonical names
+  matched_idx <- match(tolower(species), tolower(h_d_aitor_tbl$species_name))
+  na_species  <- unique(species[is.na(matched_idx)])
   if (length(na_species) > 0) {
-    cli::cli_warn("The species {na_species} is not available. Using a generic model.")
-    ## add generic model to the table
-    selected_params <- rbind(
-      selected_params, 
-      h_d_aitor_tbl[h_d_aitor_tbl$species_name == "All the species", ]
-    )
-    ## replace non-available species for "All the species"
-    species[!species %in% selected_params$species_name] <- "All the species"
+    cli::cli_warn("The species {.val {na_species}} {?is/are} not available. Using a generic model.")
   }
+  species <- ifelse(
+    is.na(matched_idx),
+    "All the species",
+    h_d_aitor_tbl$species_name[matched_idx]
+  )
+  selected_params <- h_d_aitor_tbl[h_d_aitor_tbl$species_name %in% unique(species), ]
   ## 1.3. Bioregion
   bioregion_a <- switch(
     bioregion,
